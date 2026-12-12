@@ -81,8 +81,8 @@ svg { flex: none; }
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 1.05rem; }
 .brand svg { width: 26px; height: 26px; }
-.brand svg path:first-child { fill: var(--accent); }
-.brand .tick { fill: none; stroke: var(--surface); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand svg path:first-child { fill: #fa582d; }
+.brand .tick { fill: none; stroke: #ffffff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .topbar-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -304,13 +304,22 @@ pre.solution {
 .count::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--c, var(--sev-info)); }
 .count.ok::before { background: #0aac23; border-radius: 50%; }
 .dev-del {
-  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-  width: 22px; height: 22px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; color: var(--ink-3);
-  font-size: 1rem; line-height: 1; opacity: 0; transition: opacity .15s;
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; color: var(--ink-3);
+  display: grid; place-items: center;
 }
-.device-list li:hover .dev-del, .dev-del:focus-visible { opacity: 1; }
-.dev-del:hover { background: var(--bad-wash); color: var(--bad); }
-@media (hover: none) { .dev-del { opacity: 1; } }
+.dev-del svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dev-del:hover, .dev-del:focus-visible { background: var(--bad-wash); color: var(--bad); }
+.dev-btn { padding-right: 34px; }
+.dev-btn .ct { margin-right: 2px; }
+.form-actions { display: grid; gap: 8px; }
+.btn-remove {
+  font: inherit; font-size: 0.84rem; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  color: var(--ink-2); background: transparent; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px;
+}
+.btn-remove svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.btn-remove:hover { color: var(--bad); border-color: var(--bad); background: var(--bad-wash); }
 
 /* ---------- security features ---------- */
 .features { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
@@ -360,7 +369,7 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
   .layout { grid-template-columns: 1fr; padding: 16px; }
   .sidebar { position: static; max-height: none; overflow: visible; }
   .form-card { grid-template-columns: 1fr 1fr; }
-  .form-card .card-title, .btn-primary, .form-error, .privacy, .features { grid-column: 1 / -1; }
+  .form-card .card-title, .form-actions, .form-error, .privacy, .features { grid-column: 1 / -1; }
   .feature-rows { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 }
 @media (max-width: 640px) {

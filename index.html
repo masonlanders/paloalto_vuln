@@ -7,7 +7,7 @@
   <meta name="description" content="Check a Palo Alto Networks firewall or Panorama build against published PAN-OS security advisories, with remediation steps.">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%232f5bd3'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23fa582d'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
   <header class="topbar">
@@ -76,7 +76,13 @@
           <div id="feature-rows" class="feature-rows"></div>
         </details>
 
-        <button type="submit" class="btn-primary">Check advisories</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Check advisories</button>
+          <button type="button" id="remove-device" class="btn-remove" title="Remove this firewall from the list">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg>
+            Remove this firewall
+          </button>
+        </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <p class="privacy">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z"/></svg>

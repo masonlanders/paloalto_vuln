@@ -334,7 +334,7 @@
           '<span class="ct">' + (r ? sevCountsHtml(countStatuses(r)) : "") + "</span>" +
           '<span class="sb">' + esc(sub) + "</span>" +
         "</button>" +
-        (devices.length > 1 ? '<button type="button" class="dev-del" data-del="' + d.id + '" aria-label="Remove ' + esc(displayName(d)) + '">×</button>' : "") +
+        '<button type="button" class="dev-del" data-del="' + d.id + '" title="Remove ' + esc(displayName(d)) + '" aria-label="Remove ' + esc(displayName(d)) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button>' +
         "</li>";
     }).join("");
   }
@@ -635,16 +635,27 @@
     showActive();
     form.panos.focus();
   });
+  function removeDevice(id) {
+    var d = devices.filter(function (x) { return x.id === id; })[0];
+    if (!d || !confirm("Remove " + displayName(d) + " from the list?")) return;
+    devices = devices.filter(function (x) { return x.id !== id; });
+    delete results[id];
+    if (!devices.length) {
+      // Removing the last firewall starts over with an empty one.
+      nextId = 1;
+      devices = [newDevice()];
+      results = {};
+    }
+    if (activeId === id || !devices.some(function (x) { return x.id === activeId; })) activeId = devices[0].id;
+    writeForm(active());
+    save();
+    showActive();
+  }
+  $("remove-device").addEventListener("click", function () { removeDevice(activeId); });
+
   $("device-list").addEventListener("click", function (e) {
     var del = e.target.closest("[data-del]");
-    if (del) {
-      devices = devices.filter(function (d) { return d.id !== del.dataset.del; });
-      delete results[del.dataset.del];
-      if (activeId === del.dataset.del) { activeId = devices[0].id; writeForm(active()); }
-      save();
-      showActive();
-      return;
-    }
+    if (del) { removeDevice(del.dataset.del); return; }
     var b = e.target.closest("[data-id]");
     if (b && b.dataset.id !== activeId) selectDevice(b.dataset.id);
   });
