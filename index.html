@@ -27,8 +27,8 @@
     <aside class="sidebar">
       <div class="card fleet-card">
         <div class="card-head">
-          <h2 class="card-title">Firewalls</h2>
-          <button type="button" id="add-device" class="btn-add" title="Add another firewall">
+          <h2 class="card-title">Devices</h2>
+          <button type="button" id="add-device" class="btn-add" title="Add a firewall or Panorama">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add
           </button>
         </div>
@@ -44,6 +44,7 @@
         <div class="field">
           <label for="platform">Hardware model</label>
           <select id="platform" name="platform" required></select>
+          <small id="life-hint" class="hint life-hint" hidden></small>
         </div>
 
         <div class="field">
@@ -54,33 +55,33 @@
           <small class="hint">Dashboard › General Information › Software Version</small>
         </div>
 
-        <div class="field">
+        <div class="field" id="content-field" data-firewall-only>
           <label for="content">Apps &amp; Threats version <span class="opt">optional</span></label>
           <input id="content" name="content" placeholder="9183-10399" spellcheck="false" autocapitalize="off">
         </div>
 
-        <fieldset class="field">
-          <legend>GlobalProtect portal or gateway?</legend>
-          <div class="seg" role="radiogroup">
+        <div class="field" id="gp-field" data-firewall-only>
+          <span class="flabel-strong" id="gp-label">GlobalProtect portal or gateway?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="gp-label">
             <label><input type="radio" name="globalprotect" value="yes" checked><span>In use</span></label>
             <label><input type="radio" name="globalprotect" value="no"><span>Not used</span></label>
           </div>
-        </fieldset>
+        </div>
 
         <details class="features" id="features">
           <summary>
             <span>Security features <span class="opt">optional</span></span>
             <span id="features-count" class="opt"></span>
           </summary>
-          <p class="hint">Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.</p>
+          <p class="hint" id="features-hint">Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.</p>
           <div id="feature-rows" class="feature-rows"></div>
         </details>
 
         <div class="form-actions">
           <button type="submit" class="btn-primary">Check advisories</button>
-          <button type="button" id="remove-device" class="btn-remove" title="Remove this firewall from the list">
+          <button type="button" id="remove-device" class="btn-remove" title="Remove this device from the list">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg>
-            Remove this firewall
+            Remove this device
           </button>
         </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
@@ -94,9 +95,10 @@
     <main class="main">
       <section id="intro">
         <div class="hero">
-          <h1>Is your Palo Alto firewall exposed?</h1>
-          <p>Enter a device's model and PAN-OS build to see which published security advisories apply to it, which build fixes them,
+          <h1>Are your Palo Alto devices exposed?</h1>
+          <p>Enter a firewall or Panorama model and its PAN-OS build to see which published security advisories apply to it, which build fixes them,
             and what to do in the meantime.</p>
+          <p id="hero-sync" class="hero-sync"></p>
         </div>
         <div class="card">
           <div class="card-head">
@@ -124,11 +126,27 @@
       </section>
 
       <footer class="site-footer">
-        <p>Advisory data comes from <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a> and refreshes every 6 hours.
+        <dl id="sync-facts" class="sync-facts"></dl>
+        <p>Advisory data comes from <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a> and is re-checked every 6 hours.
+          Hardware dates come from Palo Alto's <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates">end-of-life list</a>.
           This is an independent tool, not affiliated with Palo Alto Networks. Confirm results against the linked advisory before acting on them.</p>
       </footer>
     </main>
   </div>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dialog-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg>
+      </div>
+      <h2 id="confirm-title">Remove device?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn-ghost" autofocus>Cancel</button>
+        <button value="confirm" class="btn-danger">Remove</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="js/match.js"></script>
   <script src="js/app.js"></script>

@@ -92,6 +92,13 @@ eq(M.requiresGlobalProtect(adv("CVE-2024-3400")), true, "3400 GP-gated");
   eq(M.evaluate(adv("CVE-2025-0108"), dev({ panos: "11.1.4-h7", features: { mgmtExposed: true } })).risk, "elevated", "mgmt exposed");
 })();
 
+// Firewall-only vs Panorama-only advisories.
+eq(M.applicability(adv("CVE-2026-0263")), "firewall", "0263: Panorama not affected");
+eq(M.applicability(adv("CVE-2026-0343")), null, "0343 applies to both");
+eq(status("CVE-2026-0263", { panos: "11.1.4-h7", platform: "M-600", features: { pqc: true } }), "not-exposed", "Panorama skips firewall-only CVE");
+eq(M.applicability({ problem: "This issue applies only to Panorama in panorama mode.", configuration: "" }), "panorama", "Panorama-only text");
+eq(M.applicability({ problem: "NOTE: PAN-OS 10.2 and PAN-OS 11.0 versions for Panorama are not impacted by these issues.", configuration: "" }), null, "version-specific note ignored");
+
 // Whole feed: every PAN-OS advisory evaluates without throwing, for several builds.
 ["8.1.20", "9.1.17", "10.1.14-h4", "10.2.9-h1", "11.1.4-h7", "11.2.4", "12.1.2"].forEach(function (b) {
   ["PA-400", "PA-7000", "VM-Series", "Panorama"].forEach(function (p) {

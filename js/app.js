@@ -20,7 +20,7 @@
     { group: "PA-5500 Series", models: [["PA-5500", "PA-5500 Series (any model)"]] },
     { group: "PA-7500 Series", models: ["PA-7500"] },
     { group: "Earlier models", models: [
-      ["PA-200", "PA-200"], ["PA-220", "PA-220 / PA-220R"], ["PA-500-legacy", "PA-500 (original, end-of-life)"],
+      ["PA-200", "PA-200"], ["PA-220", "PA-220"], ["PA-220R", "PA-220R"], ["PA-500-legacy", "PA-500 (original)"],
       ["PA-820", "PA-820"], ["PA-850", "PA-850"],
       ["PA-3020", "PA-3020"], ["PA-3050", "PA-3050"], ["PA-3060", "PA-3060"],
       ["PA-3220", "PA-3220"], ["PA-3250", "PA-3250"], ["PA-3260", "PA-3260"],
@@ -28,9 +28,63 @@
       ["PA-5220", "PA-5220"], ["PA-5250", "PA-5250"], ["PA-5260", "PA-5260"], ["PA-5280", "PA-5280"],
       ["PA-7050", "PA-7050"], ["PA-7080", "PA-7080"]] },
     { group: "Virtual and container", models: [["VM-Series", "VM-Series"], ["CN-Series", "CN-Series"]] },
-    { group: "Panorama", models: [["M-200", "Panorama M-200"], ["M-300", "Panorama M-300"], ["M-600", "Panorama M-600"],
-      ["M-700", "Panorama M-700"], ["Panorama", "Panorama virtual appliance"]] }
+    { group: "Panorama", models: [["M-300", "Panorama M-300"], ["M-700", "Panorama M-700"], ["M-200", "Panorama M-200"],
+      ["M-600", "Panorama M-600"], ["M-500", "Panorama M-500"], ["M-100", "Panorama M-100"], ["Panorama", "Panorama virtual appliance"]] }
   ];
+
+  // Hardware end-of-sale / end-of-life dates, from Palo Alto's published list:
+  // https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates
+  // (checked Dec 2026). Models not listed have no announced dates.
+  var LIFECYCLE_SOURCE = "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates";
+  var LIFECYCLE = {};
+  [
+    [["PA-410", "PA-415", "PA-440", "PA-445", "PA-450", "PA-455", "PA-460"], "2027-03-22", "2032-03-21"],
+    [["PA-5450"], "2026-11-22", "2031-11-21"],
+    [["PA-7050", "PA-7080"], "2025-12-31", "2030-12-31"],
+    [["PA-220R"], "2025-01-31", "2030-01-31"],
+    [["PA-820", "PA-850"], "2024-08-31", "2029-08-31"],
+    [["M-200", "M-600"], "2024-02-15", "2029-02-15"],
+    [["PA-3220", "PA-3250", "PA-3260", "PA-5220", "PA-5250", "PA-5260", "PA-5280"], "2023-08-31", "2028-08-31"],
+    [["PA-220"], "2023-01-31", "2028-01-31"],
+    [["M-500"], "2020-02-29", "2025-02-28"],
+    [["PA-3020", "PA-3050", "PA-3060"], "2019-10-31", "2024-10-31"],
+    [["PA-5020", "PA-5050", "PA-5060"], "2019-01-31", "2024-01-31"],
+    [["PA-200", "PA-500-legacy", "M-100"], "2018-10-31", "2023-10-31"]
+  ].forEach(function (row) { row[0].forEach(function (m) { LIFECYCLE[m] = { eos: row[1], eol: row[2] }; }); });
+
+  /** { state: "eol" | "eos" | "eos-soon", eos, eol } or null when nothing is announced. */
+  function lifecycle(model) {
+    var l = LIFECYCLE[model];
+    if (!l) return null;
+    var today = new Date().toISOString().slice(0, 10);
+    var state = l.eol <= today ? "eol" : l.eos <= today ? "eos" : "eos-soon";
+    return { state: state, eos: l.eos, eol: l.eol };
+  }
+
+  function lifeBadge(model) {
+    var l = lifecycle(model);
+    if (!l) return "";
+    var txt = { eol: "End of life", eos: "End of sale", "eos-soon": "EoS " + l.eos.slice(0, 7) }[l.state];
+    return '<span class="life life-' + l.state + '" title="End of sale ' + fmtDay(l.eos) + " · End of life " + fmtDay(l.eol) + '">' + txt + "</span>";
+  }
+
+  function lifeNotice(model) {
+    var l = lifecycle(model);
+    if (!l) return "";
+    var name = esc(labelFor(model));
+    var msg = {
+      eol: "<b>" + name + " reached end of life on " + fmtDay(l.eol) + ".</b> Palo Alto no longer provides software updates, security fixes or support for it. Plan a replacement. Some fixes below may not be installable on this hardware.",
+      eos: "<b>" + name + " is end of sale</b> since " + fmtDay(l.eos) + ". It stays supported until end of life on <b>" + fmtDay(l.eol) + "</b>; plan its replacement before then.",
+      "eos-soon": "<b>" + name + " reaches end of sale on " + fmtDay(l.eos) + "</b>, and end of life on " + fmtDay(l.eol) + "."
+    }[l.state];
+    return '<div class="notice notice-' + l.state + '"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg><p>' + msg +
+      ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a></p></div>';
+  }
+
+  function fmtDay(ymd) {
+    var d = new Date(ymd + "T12:00:00");
+    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
 
   // The original PA-500 shares a series number with the new one; the matcher only needs "PA-500".
   function platformForMatch(value) { return value === "PA-500-legacy" ? "PA-500" : value; }
@@ -129,10 +183,28 @@
   var results = {};   // device id -> evaluateAll() output
   var nextId = 1;
 
+  // Panorama manages firewalls but passes no traffic: only admin-access questions apply to it.
+  var PANORAMA_FEATURES = ["saml", "cas"];
+
   var FEATURE_ROWS = [
     { key: "threatPrevention", label: "Threat Prevention subscription", hint: "Needed for signature-based protection" },
-    { key: "mgmtExposed", label: "Management interface reachable from untrusted networks", hint: "Internet or user networks, not just an admin subnet" }
-  ].concat(M.FEATURES.map(function (f) { return { key: f.key, label: f.label, hint: f.hint }; }));
+    { key: "mgmtExposed", label: "Management interface reachable from untrusted networks", hint: "Internet or user networks, not just an admin subnet", panorama: true }
+  ].concat(M.FEATURES.map(function (f) { return { key: f.key, label: f.label, hint: f.hint, panorama: PANORAMA_FEATURES.indexOf(f.key) !== -1 }; }));
+
+  function isPanoramaModel(platform) { return M.isPanorama(platformForMatch(platform)); }
+
+  /** Show only the questions that apply to the selected model. */
+  function applyDeviceKind(platform) {
+    var pano = isPanoramaModel(platform);
+    document.querySelectorAll("[data-firewall-only]").forEach(function (el) { el.hidden = pano; });
+    FEATURE_ROWS.forEach(function (f) {
+      var row = document.getElementById("row-" + f.key);
+      if (row) row.hidden = pano && !f.panorama;
+    });
+    $("features-hint").textContent = pano
+      ? "Panorama passes no traffic, so only questions about admin access apply. Each answer settles advisories that depend on it."
+      : "Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.";
+  }
 
   function newDevice(base) {
     var n = devices.length + 1;
@@ -143,23 +215,26 @@
       panos: "",
       content: base ? base.content : "",
       globalprotect: true,
-      features: {},
-      _defaultName: "Firewall " + n
+      features: {}
     };
   }
 
-  function displayName(d) { return d.name || d._defaultName || "Firewall"; }
+  // Unnamed devices are called "Firewall 2" or "Panorama 2" after their model and list position.
+  function defaultName(d, platform) {
+    return (M.isPanorama(platformForMatch(platform || d.platform)) ? "Panorama " : "Firewall ") + (devices.indexOf(d) + 1);
+  }
+  function displayName(d) { return d.name || defaultName(d); }
   function active() { return devices.filter(function (d) { return d.id === activeId; })[0] || devices[0]; }
 
   function fillFeatureRows() {
     $("feature-rows").innerHTML = FEATURE_ROWS.map(function (f) {
       var nm = "f-" + f.key;
-      return '<fieldset class="frow"><legend>' + esc(f.label) + (f.hint ? "<small>" + esc(f.hint) + "</small>" : "") + "</legend>" +
-        '<div class="tri" role="radiogroup" aria-label="' + esc(f.label) + '">' +
+      return '<div class="frow" id="row-' + f.key + '"><div class="flabel" id="lbl-' + f.key + '">' + esc(f.label) + (f.hint ? "<small>" + esc(f.hint) + "</small>" : "") + "</div>" +
+        '<div class="tri" role="radiogroup" aria-labelledby="lbl-' + f.key + '">' +
         '<label><input type="radio" name="' + nm + '" value="" checked><span title="Unknown">?</span></label>' +
         '<label><input type="radio" name="' + nm + '" value="yes"><span>Yes</span></label>' +
         '<label><input type="radio" name="' + nm + '" value="no"><span>No</span></label>' +
-        "</div></fieldset>";
+        "</div></div>";
     }).join("");
   }
 
@@ -174,9 +249,12 @@
     d.platform = fd.get("platform");
     d.panos = String(fd.get("panos") || "").trim().replace(/^pan-?os\s*/i, "");
     d.content = String(fd.get("content") || "").trim();
-    d.globalprotect = fd.get("globalprotect") === "yes";
+    var pano = isPanoramaModel(d.platform);
+    d.globalprotect = pano ? false : fd.get("globalprotect") === "yes";
+    if (pano) d.content = "";
     d.features = {};
     FEATURE_ROWS.forEach(function (f) {
+      if (pano && !f.panorama) return;
       var v = fd.get("f-" + f.key);
       if (v === "yes") d.features[f.key] = true;
       else if (v === "no") d.features[f.key] = false;
@@ -186,8 +264,10 @@
 
   function writeForm(d) {
     form.name.value = d.name || "";
-    form.name.placeholder = d._defaultName || "e.g. HQ edge";
+    form.name.placeholder = defaultName(d);
     selectPlatform(d.platform);
+    applyDeviceKind($("platform").value);
+    updateLifeHint();
     form.panos.value = d.panos || "";
     form.content.value = d.content || "";
     form.querySelector('input[name="globalprotect"][value="' + (d.globalprotect === false ? "no" : "yes") + '"]').checked = true;
@@ -219,7 +299,7 @@
       var f = {};
       Object.keys(o.f || {}).forEach(function (k) { f[k] = !!o.f[k]; });
       return { id: "d" + (nextId++), name: o.n || "", platform: o.hw || "PA-3410", panos: o.v || "", content: o.c || "",
-               globalprotect: o.gp !== 0, features: f, _defaultName: "Firewall " + (i + 1) };
+               globalprotect: o.gp !== 0, features: f };
     });
   }
 
@@ -333,6 +413,7 @@
           '<span class="nm">' + esc(displayName(d)) + "</span>" +
           '<span class="ct">' + (r ? sevCountsHtml(countStatuses(r)) : "") + "</span>" +
           '<span class="sb">' + esc(sub) + "</span>" +
+          (lifecycle(d.platform) && lifecycle(d.platform).state !== "eos-soon" ? '<span class="sb2">' + lifeBadge(d.platform) + "</span>" : "") +
         "</button>" +
         '<button type="button" class="dev-del" data-del="' + d.id + '" title="Remove ' + esc(displayName(d)) + '" aria-label="Remove ' + esc(displayName(d)) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4"/></svg></button>' +
         "</li>";
@@ -359,7 +440,8 @@
       };
       return '<tr data-id="' + d.id + '" aria-current="' + (d.id === activeId) + '" tabindex="0">' +
         '<td class="nm">' + esc(displayName(d)) + (elevated ? ' <span class="risk-flag">Mgmt exposed</span>' : "") + "</td>" +
-        "<td>" + esc(labelFor(d.platform)) + '</td><td class="mono">' + esc(d.panos) + "</td>" +
+        '<td><span class="mdl">' + esc(labelFor(d.platform)) + '</span><span class="mono ver">' + esc(d.panos) + "</span>" +
+          (lifeBadge(d.platform) ? '<span class="lb">' + lifeBadge(d.platform) + "</span>" : "") + "</td>" +
         cell("CRITICAL") + cell("HIGH") + cell("MEDIUM") + cell("LOW") +
         '<td class="num' + (c.conditional ? "" : " zero") + '">' + c.conditional + "</td>" +
         '<td class="mono">' + esc(target) + "</td></tr>";
@@ -367,8 +449,8 @@
 
     var th = function (k) { return '<th class="num"><span class="sevh" style="--c:var(--sev-' + k.toLowerCase() + ')">' + cap(k) + "</span></th>"; };
     el.innerHTML = '<div class="card-head"><h2 class="card-title">Fleet overview</h2><span class="muted">' + Object.keys(unique).length + " unique advisories affect the fleet</span></div>" +
-      '<div class="hero-num' + (critHigh ? "" : " clear") + '"><span class="n">' + critHigh + " of " + checked.length + '</span><span class="l">firewalls have critical or high advisories</span></div>' +
-      '<div class="table-wrap"><table class="fleet-table"><thead><tr><th>Firewall</th><th>Model</th><th>PAN-OS</th>' +
+      '<div class="hero-num' + (critHigh ? "" : " clear") + '"><span class="n">' + critHigh + " of " + checked.length + '</span><span class="l">devices have critical or high advisories</span></div>' +
+      '<div class="table-wrap"><table class="fleet-table"><thead><tr><th>Device</th><th>Model · PAN-OS</th>' +
       th("CRITICAL") + th("HIGH") + th("MEDIUM") + th("LOW") + '<th class="num">Depends</th><th>Upgrade to</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
     el.hidden = false;
     var t = $("detail-title");
@@ -391,13 +473,13 @@
       return '<div class="item' + (v ? "" : " zero") + '"><span class="v">' + v + "</span>" + sevBadge(k) + "</div>";
     }).join("");
 
+    var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
+    if (device.content) parts.push("Content " + esc(device.content));
+    if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
+
     $("summary").innerHTML =
-      '<div class="device-line">' +
-        '<span class="tag"><b>' + esc(labelFor(device.platform)) + "</b></span>" +
-        '<span class="tag">PAN-OS <b>' + esc(device.panos) + "</b></span>" +
-        (device.content ? '<span class="tag">Content <b>' + esc(device.content) + "</b></span>" : "") +
-        '<span class="tag">GlobalProtect <b>' + (device.globalprotect ? "in use" : "not used") + "</b></span>" +
-      "</div>" +
+      '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>" +
+      lifeNotice(device.platform) +
       '<div class="hero-num' + (n ? "" : " clear") + '"><span class="n">' + n + '</span><span class="l">' +
         (n === 1 ? "advisory affects this device" : "advisories affect this device") + "</span></div>" +
       (n ? '<div class="segbar" role="img" aria-label="Affected advisories by severity: ' +
@@ -448,11 +530,11 @@
         " branch for these advisories. The branch may be end-of-life, so plan an upgrade to a supported branch " +
         "(see each advisory's solution table).</p>";
     }
-    html += '<ol class="steps">' +
+    html += '<details class="sub"><summary>Upgrade checklist</summary><ol class="steps">' +
       "<li>Review the items marked <em>Depends on config</em> to see whether their required configuration applies to you.</li>" +
       "<li>Until you upgrade, apply the listed workarounds and enable Threat Prevention signatures where offered.</li>" +
       "<li>Install the target build under Device › Software, following Palo Alto's upgrade path for your release.</li>" +
-      "<li>Run this check again with the new version.</li></ol>";
+      "<li>Run this check again with the new version.</li></ol></details>";
     el.className = "card upgrade";
     el.innerHTML = html;
   }
@@ -548,6 +630,30 @@
     }).join("");
   }
 
+  // ---------- data freshness ----------
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "—" : d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function renderSync(data, status) {
+    var checked = (status && status.checkedAt) || data.generatedAt;
+    var newest = advisories.reduce(function (m, a) { return !m || (a.updated || a.published) > (m.updated || m.published) ? a : m; }, null);
+    $("data-status").textContent = "Synced " + (checked ? ago(checked) : "—");
+    $("data-chip").title = "Last checked against security.paloaltonetworks.com: " + fmtStamp(checked);
+    $("data-chip").classList.add("live");
+    $("hero-sync").innerHTML = '<span class="dot"></span>Last synced with Palo Alto\'s security advisories <b>' + fmtStamp(checked) + "</b>" +
+      (newest ? '<span class="sep">·</span>Newest: <a href="' + esc(newest.url) + '" target="_blank" rel="noopener noreferrer">' + esc(newest.id) + "</a> (" + fmtDate(newest.updated || newest.published) + ")" : "");
+    var facts = [
+      ["Last synced", fmtStamp(checked)],
+      ["Advisory data last changed", fmtStamp(data.generatedAt)],
+      ["Newest advisory", newest ? esc(newest.id) + " · " + fmtDate(newest.updated || newest.published) : "—"],
+      ["Coverage", advisories.length + " PAN-OS advisories" + (data.feedTotal ? " of " + data.feedTotal + " published for all products" : "")]
+    ];
+    $("sync-facts").innerHTML = facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("");
+  }
+
   // ---------- flow ----------
 
   function evaluateDevice(d) {
@@ -622,6 +728,19 @@
   writeForm(devices[0]);
   renderDeviceList();
 
+  function updateLifeHint() {
+    var l = lifecycle($("platform").value), h = $("life-hint");
+    if (!l) { h.hidden = true; return; }
+    h.innerHTML = lifeBadge($("platform").value) + " " + (l.state === "eol" ? "Support ended " + fmtDay(l.eol)
+      : l.state === "eos" ? "Supported until " + fmtDay(l.eol) : "End of sale " + fmtDay(l.eos));
+    h.hidden = false;
+  }
+  $("platform").addEventListener("change", function () {
+    applyDeviceKind($("platform").value);
+    updateLifeHint();
+    form.name.placeholder = defaultName(active(), $("platform").value);
+  });
+
   form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
   form.addEventListener("change", function (e) {
     if (/^f-/.test(e.target.name)) $("features-count").textContent = featuresCountLabel(readForm(Object.assign({}, active())).features);
@@ -637,7 +756,17 @@
   });
   function removeDevice(id) {
     var d = devices.filter(function (x) { return x.id === id; })[0];
-    if (!d || !confirm("Remove " + displayName(d) + " from the list?")) return;
+    if (!d) return;
+    var dlg = $("confirm-dialog");
+    $("confirm-title").textContent = "Remove " + displayName(d) + "?";
+    $("confirm-text").innerHTML = "<b>" + esc(labelFor(d.platform)) + (d.panos ? " · PAN-OS " + esc(d.panos) : "") + "</b> will be removed from your list, " +
+      (devices.length === 1 ? "and the page will start over with an empty device." : "along with its security feature answers.");
+    dlg.returnValue = "";
+    dlg.onclose = function () { if (dlg.returnValue === "confirm") doRemove(id); };
+    dlg.showModal();
+  }
+
+  function doRemove(id) {
     devices = devices.filter(function (x) { return x.id !== id; });
     delete results[id];
     if (!devices.length) {
@@ -697,9 +826,11 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
       advisories = data.advisories || [];
-      $("data-status").textContent = advisories.length + " advisories · updated " + (data.generatedAt ? ago(data.generatedAt) : "—");
-      $("data-chip").title = data.generatedAt ? "Data refreshed " + new Date(data.generatedAt).toLocaleString() : "";
-      $("data-chip").classList.add("live");
+      renderSync(data, null);
+      fetch("data/status.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (st) { if (st) renderSync(data, st); })
+        .catch(function () { /* local copy without a sync record */ });
       fillBuilds();
       renderLatest();
       var loaded = load();

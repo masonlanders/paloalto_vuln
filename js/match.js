@@ -204,6 +204,28 @@
     return /management (web )?interface/i.test((adv.title || "") + " " + (adv.problem || "").slice(0, 600));
   }
 
+  /**
+   * "firewall" when the advisory says Panorama is not affected (or applies only to firewalls),
+   * "panorama" when it applies only to Panorama, else null.
+   */
+  function applicability(adv) {
+    var sentences = String((adv.problem || "") + "\n" + (adv.configuration || "")).split(/(?<=\.)\s+|\n+/);
+    var result = null;
+    sentences.forEach(function (st) {
+      // "Panorama, Cloud NGFW, and Prisma Access are not impacted by this vulnerability."
+      var m = /^(.*?)\b(?:is|are) not (?:affected|impacted)\b(.*)$/i.exec(st);
+      if (m && /\bPanorama\b/.test(m[1]) && !/firewall|PA-Series|VM-Series/i.test(m[1]) &&
+          !/\d+\.\d+/.test(m[1]) && !/\bby CVE-/i.test(m[2])) result = "firewall";
+      // "This issue is applicable only to PAN-OS firewalls ..." with no mention of Panorama.
+      if (/\b(?:applicable|applies)\s+(?:only\s+)?to\b/i.test(st)) {
+        var fw = /firewall|PA-Series|VM-Series|CN-Series/i.test(st), pano = /\bPanorama\b/.test(st);
+        if (fw && !pano && /\bonly\b/i.test(st)) result = result || "firewall";
+        if (pano && !fw && /\bonly\b/i.test(st)) result = "panorama";
+      }
+    });
+    return result;
+  }
+
   // ---- Remediation: pick the fixed build to upgrade to ----
 
   function fixedTargets(fixedText) {
@@ -298,6 +320,19 @@
       return out;
     }
 
+    // 2b) Firewall-only or Panorama-only advisories, from their applicability statements.
+    var scope = applicability(adv);
+    if (onPanorama && scope === "firewall") {
+      out.status = "not-exposed";
+      out.reasons.push("The advisory says Panorama is not affected.");
+      return out;
+    }
+    if (!onPanorama && scope === "panorama") {
+      out.status = "not-exposed";
+      out.reasons.push("The advisory applies only to Panorama.");
+      return out;
+    }
+
     // 3) GlobalProtect requirement.
     var needsGP = (rangeRes && rangeRes.needsGP) || requiresGlobalProtect(adv);
     if (needsGP) {
@@ -360,7 +395,7 @@
   }
 
   root.PanMatch = {
-    parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, compareVersions: cmp, formatVersion: fmt,
+    parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, applicability: applicability, compareVersions: cmp, formatVersion: fmt,
     evalRange: evalRange, evaluate: evaluate, evaluateAll: evaluateAll,
     recommendFix: recommendFix, fixedTargets: fixedTargets, threatCoverage: threatCoverage,
     requiresGlobalProtect: requiresGlobalProtect, SEV_ORDER: SEV_ORDER

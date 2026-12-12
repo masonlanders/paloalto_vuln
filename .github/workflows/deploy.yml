@@ -29,6 +29,10 @@ jobs:
       - name: Fetch advisories
         run: python3 scripts/fetch_advisories.py
 
+      # When this run last checked the feed, even if nothing changed. Published, not committed.
+      - name: Record sync time
+        run: python3 -c "import json,time; json.dump({'checkedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}, open('data/status.json','w'))"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

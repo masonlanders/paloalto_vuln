@@ -19,7 +19,12 @@ BASE = "https://security.paloaltonetworks.com"
 UA = "paloalto-vuln-dashboard (+https://github.com/masonlanders/paloalto_vuln)"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "advisories.json")
 PAGE_SIZE = 100
-KEEP_PRODUCTS = {"PAN-OS", "Panorama"}
+def is_panos_product(name):
+    """PAN-OS on firewalls and Panorama, under any of the feed's spellings
+    ("PAN-OS", "PAN-OS 11.1", "PAN-OS Firewall", "PAN-OS " with a stray space).
+    Plugins are versioned separately from PAN-OS, so they're left out."""
+    n = name.strip()
+    return n == "Panorama" or (n.startswith("PAN-OS") and "plugin" not in n.lower())
 
 
 def get_json(url, tries=4):
@@ -78,7 +83,7 @@ def build(item, previous):
     # Per-product rows: "PAN-OS 11.1" -> affected / fixed range strings.
     branches = []
     for ver, aff, fix in zip(item.get("version", []), item.get("affected", []), item.get("fixed", [])):
-        branches.append({"product": ver, "affected": aff, "fixed": fix})
+        branches.append({"product": ver.strip(), "affected": aff, "fixed": fix})
 
     return {
         "id": aid,
@@ -88,12 +93,12 @@ def build(item, previous):
         "baseScore": item.get("baseScore"),
         "threatSeverity": item.get("threatSeverity"),
         "threatScore": item.get("threatScore"),
-        "products": item.get("product", []),
+        "products": [p.strip() for p in item.get("product", [])],
         "published": item.get("date"),
         "updated": item.get("updated"),
         "branches": branches,
         # Exact list of affected builds, e.g. "PAN-OS 11.1.4-h7".
-        "affectedList": [v for v in item.get("affected_list", []) if v.startswith(("PAN-OS", "Panorama"))],
+        "affectedList": [v.strip() for v in item.get("affected_list", []) if v.strip().startswith(("PAN-OS", "Panorama"))],
         "problem": text_of(item.get("problem")),
         "solution": text_of(item.get("solution")),
         "workaround": text_of(item.get("work_around")),
@@ -104,12 +109,14 @@ def build(item, previous):
 
 def main():
     previous = load_previous()
-    items = [i for i in list_all() if KEEP_PRODUCTS & set(i.get("product", []))]
+    all_items = list_all()
+    items = [i for i in all_items if any(is_panos_product(p) for p in i.get("product", []))]
+    print(f"{len(all_items)} advisories in the feed, {len(items)} affect PAN-OS")
     with ThreadPoolExecutor(max_workers=6) as pool:
         advisories = list(pool.map(lambda i: build(i, previous), items))
     advisories.sort(key=lambda a: a["published"] or "", reverse=True)
 
-    out = {"source": f"{BASE}/json/", "count": len(advisories), "advisories": advisories}
+    out = {"source": f"{BASE}/json/", "feedTotal": len(all_items), "count": len(advisories), "advisories": advisories}
     # Only bump generatedAt when content changed, so the daily job doesn't commit noise.
     old = None
     try:
@@ -117,7 +124,7 @@ def main():
             old = json.load(f)
     except (FileNotFoundError, ValueError):
         pass
-    if old and old.get("advisories") == advisories:
+    if old and old.get("advisories") == advisories and old.get("feedTotal") == len(all_items):
         print(f"no change ({len(advisories)} advisories)")
         return
     out["generatedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
