@@ -1,6 +1,7 @@
 :root {
   /* Palo Alto-style palette: brand orange on warm charcoal neutrals.
-     --brand is decorative; --accent is the text-safe orange for links and buttons (5:1 on white). */
+     One orange everywhere (#fa582d). It is never used for small text on light surfaces
+     (3.2:1); content on orange fills is charcoal (5.7:1). */
   --brand: #fa582d;
   --bg: #f5f5f4;
   --surface: #ffffff;
@@ -10,8 +11,8 @@
   --ink-3: #737373;
   --line: rgba(20, 20, 20, 0.08);
   --line-strong: rgba(20, 20, 20, 0.16);
-  --accent: #c7401a;
-  --accent-ink: #ffffff;
+  --accent: #fa582d;
+  --accent-ink: #141414;
   --accent-wash: #f6f3f1;
   --focus: #fa582d;
   --bar: #141414;
@@ -50,7 +51,7 @@
     --ink-3: #8e8e8c;
     --line: rgba(255, 255, 255, 0.10);
     --line-strong: rgba(255, 255, 255, 0.18);
-    --accent: #ff7a52;
+    --accent: #fa582d;
     --accent-ink: #141414;
     --accent-wash: #221e1c;
     --focus: #ff7a52;
@@ -73,7 +74,7 @@
 html { scroll-padding-top: 80px; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 3px; }
-a:hover { color: var(--accent); }
+a:hover { text-decoration-color: var(--brand); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 svg { flex: none; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -309,9 +310,9 @@ pre.solution {
 .btn-add {
   font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px;
-  color: var(--accent); background: var(--accent-wash); border: 0; border-radius: 7px; padding: 5px 10px;
+  color: var(--ink); background: var(--accent-wash); border: 0; border-radius: 7px; padding: 5px 10px;
 }
-.btn-add svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.btn-add svg { width: 13px; height: 13px; stroke: var(--brand); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .btn-add:hover { filter: brightness(0.97); }
 .device-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .device-list li { position: relative; }
@@ -565,7 +566,7 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .how { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 860px; }
 .how li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
 .how b { color: var(--ink); font-weight: 600; }
-.how-n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 700; }
+.how-n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #141414; font-size: 0.75rem; font-weight: 700; }
 .nw { white-space: nowrap; }
 
 /* ---------- CVE lookup ---------- */
@@ -719,4 +720,4 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 /* Red is reserved for "affected" and severity; orange is never placed next to it.
    IDs and links are neutral, with orange only on hover/underline. */
 .latest a.id, .alerts .id, .alerts-list .id, .ld-id { color: var(--ink); }
-.alerts .id:hover, .alerts-list .id:hover, .latest a.id:hover { color: var(--accent); }
+.alerts .id:hover, .alerts-list .id:hover, .latest a.id:hover { text-decoration: underline 2px var(--brand); text-underline-offset: 3px; }
