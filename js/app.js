@@ -729,13 +729,21 @@
     return '<span class="count" style="--c:var(--sev-' + (worst ? worst.toLowerCase() : "info") + ')">' + c.affected + "</span>";
   }
 
+  // Small square in the device's worst severity: green when clear, gray before a check.
+  function healthDot(r) {
+    if (!r) return '<i class="hd" aria-hidden="true"></i>';
+    var c = countStatuses(r), worst = SEVS.filter(function (k) { return c.bySev[k]; })[0];
+    var v = !c.affected ? "var(--good)" : "var(--sev-" + (worst ? worst.toLowerCase() : "info") + ")";
+    return '<i class="hd" aria-hidden="true" style="--c:' + v + '"></i>';
+  }
+
   function renderDeviceList() {
     $("device-list").innerHTML = devices.map(function (d) {
       var r = results[d.id];
       var sub = labelFor(d.platform) + (d.panos ? " · " + d.panos : " · no version yet");
       return "<li>" +
         '<button type="button" class="dev-btn" data-id="' + d.id + '" aria-current="' + (d.id === activeId) + '">' +
-          '<span class="nm">' + esc(displayName(d)) + "</span>" +
+          '<span class="nm">' + healthDot(r) + esc(displayName(d)) + "</span>" +
           '<span class="ct">' + (r ? sevCountsHtml(countStatuses(r)) : "") + "</span>" +
           '<span class="sb">' + esc(sub) + "</span>" +
           (lifecycle(d.platform) && lifecycle(d.platform).state !== "eos-soon" ? '<span class="sb2">' + lifeBadge(d.platform) + "</span>" : "") +
