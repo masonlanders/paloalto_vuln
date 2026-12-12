@@ -134,7 +134,7 @@
   function selectPlatform(value) {
     if (HW_ITEMS.some(function (it) { return it.value === value; })) { setPlatform(value); return; }
     var m = /^PA-(\d+)$/.exec(value || "");
-    if (!m) return;
+    if (!m) { setPlatform("PA-3410"); return; }
     var series = Math.floor(+m[1] / 100) * 100;
     var hit = HW_ITEMS.filter(function (it) {
       var o = /^PA-(\d+)/.exec(it.value);
@@ -173,7 +173,10 @@
     }).join("");
   }
 
-  function sevClass(sev) { return "sev-" + String(sev || "none").toLowerCase(); }
+  // Severity comes from the feed and lands in class/style attributes: only known values pass.
+  var SEV_KEYS = { CRITICAL: "critical", HIGH: "high", MEDIUM: "medium", LOW: "low", INFORMATIONAL: "info", NONE: "info" };
+  function sevKey(sev) { return SEV_KEYS[String(sev || "").toUpperCase()] || "info"; }
+  function sevClass(sev) { return "sev-" + sevKey(sev); }
   var SEV_SHORT = { INFORMATIONAL: "Info", NONE: "None" };
 
   function sevBadge(sev, score) {
@@ -321,11 +324,22 @@
     });
   }
 
+  // Device lists come from the URL or localStorage, so treat them as untrusted:
+  // known models and feature names only, short strings, and a sane device count.
+  var MAX_DEVICES = 50;
+  function str(v, max) { return typeof v === "string" ? v.slice(0, max) : ""; }
+
   function deserialize(list) {
-    return (list || []).map(function (o, i) {
+    if (!Array.isArray(list)) return [];
+    var known = {};
+    FEATURE_ROWS.forEach(function (f) { known[f.key] = true; });
+    return list.slice(0, MAX_DEVICES).filter(function (o) { return o && typeof o === "object"; }).map(function (o) {
       var f = {};
-      Object.keys(o.f || {}).forEach(function (k) { f[k] = !!o.f[k]; });
-      return { id: "d" + (nextId++), name: o.n || "", platform: o.hw || "PA-3410", panos: o.v || "", content: o.c || "",
+      if (o.f && typeof o.f === "object") {
+        Object.keys(o.f).forEach(function (k) { if (known[k] === true) f[k] = !!o.f[k]; });
+      }
+      var hw = str(o.hw, 40);
+      return { id: "d" + (nextId++), name: str(o.n, 40), platform: hw || "PA-3410", panos: str(o.v, 24), content: str(o.c, 24),
                globalprotect: o.gp !== 0, features: f };
     });
   }
@@ -500,13 +514,8 @@
       return '<div class="item' + (v ? "" : " zero") + '"><span class="v">' + v + "</span>" + sevBadge(k) + "</div>";
     }).join("");
 
-    var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
-    if (device.content) parts.push("Content " + (/^latest/i.test(device.content) ? "latest" : esc(device.content)));
-    if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
-
     $("summary").innerHTML =
-      '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>" +
-      lifeNotice(device.platform) +
+      '<span class="eyebrow">What applies to this device</span>' +
       '<div class="hero-num' + (n ? "" : " clear") + '"><span class="n">' + n + '</span><span class="l">' +
         (n === 1 ? "advisory affects this device" : "advisories affect this device") + "</span></div>" +
       (n ? '<div class="segbar" role="img" aria-label="Affected advisories by severity: ' +
@@ -518,52 +527,64 @@
         "<span><b>" + c.unaffected + "</b> not affected</span></p>";
   }
 
-  function buildChip(v) {
-    return '<span class="build">' + esc(v) + ' <button type="button" class="copy" data-copy="' + esc(v) + '">Copy</button></span>';
+
+
+  function deviceLine(device) {
+    var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
+    if (device.content) parts.push("Content " + (/^latest/i.test(device.content) ? "latest" : esc(device.content)));
+    if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
+    return '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>" +
+      lifeNotice(device.platform);
   }
 
+  var CHECKLIST = '<details class="sub"><summary>Upgrade checklist</summary><ol class="steps">' +
+    "<li>Review the items marked <em>Depends on config</em> to see whether their required configuration applies to you.</li>" +
+    "<li>Until you upgrade, apply the listed workarounds and enable Threat Prevention signatures where offered.</li>" +
+    "<li>Install the target build under Device › Software, following Palo Alto's upgrade path for your release.</li>" +
+    "<li>Run this check again with the new version.</li></ol></details>";
+
+  /** The first thing a reader sees: what to do, in one sentence. */
   function renderUpgrade(results, device) {
+    var md = matchDevice(device);
     var actionable = results.filter(function (r) {
       return r.result.status === "affected" || r.result.status === "conditional";
     });
     var el = $("upgrade");
+    var html = deviceLine(device);
     if (!actionable.length) {
       el.className = "card upgrade ok";
-      el.innerHTML = '<h2 class="card-title">No upgrade needed</h2><p>No published advisory that affects PAN-OS ' + esc(device.panos) +
-        " applies to this device. Keep content updates current and check again when new advisories are published.</p>";
+      el.innerHTML = html + '<div class="action"><span class="eyebrow">Recommended action</span>' +
+        '<h2 class="action-title">No upgrade needed</h2>' +
+        "<p>No published advisory applies to PAN-OS " + esc(device.panos) + " on this device. Keep content updates on and check again after new advisories.</p></div>";
       return;
     }
-    var rec = recommendUpgrade(actionable, device);
-    var html = '<h2 class="card-title">Recommended remediation</h2>';
+    var rec = recommendUpgrade(actionable, md);
+    html += '<div class="action"><span class="eyebrow">Recommended action</span>';
     if (rec.best && rec.best.score) {
-      var b = rec.best;
-      html += '<div class="target-row"><span class="target-label">Upgrade to</span>' + buildChip(M.formatVersion(b.c.v)) +
-        '<span class="muted">or later</span>' + (b.c.eta ? '<span class="eta">Not released yet · ETA ' + esc(b.c.eta) + "</span>" : "") + "</div>";
-      html += "<p>Fixes <b>" + b.score + " of " + actionable.length + "</b> advisories that affect this device or depend on its configuration.";
+      var b = rec.best, target = M.formatVersion(b.c.v);
+      html += '<h2 class="action-title">Upgrade to <span class="build">PAN-OS ' + esc(target) + "</span> or later" +
+        ' <button type="button" class="copy" data-copy="' + esc(target) + '">Copy</button></h2>';
+      if (b.c.eta) html += '<p><span class="eta">Not released yet · ETA ' + esc(b.c.eta) + "</span></p>";
+      html += "<p>This fixes <b>" + b.score + " of the " + actionable.length + "</b> advisories that apply to this device.";
       if (b.remaining.length) {
         html += " Still open on that build: " + b.remaining.map(function (r) {
           return '<a href="#adv-' + esc(r.adv.id) + '">' + esc(r.adv.id) + "</a>";
-        }).join(", ") + ". Check those advisories for a later build or another branch.";
+        }).join(", ") + "; check those for a later build or another branch.";
       }
       html += "</p>";
       if (b.c.eta) {
         html += rec.available && rec.available.score
-          ? '<p class="alt">Available today: <b class="mono">' + esc(M.formatVersion(rec.available.c.v)) + "</b>, which fixes " +
+          ? '<p class="alt">Available today: <b class="mono">PAN-OS ' + esc(M.formatVersion(rec.available.c.v)) + "</b>, which fixes " +
             rec.available.score + " of them.</p>"
           : '<p class="alt">No released build fixes these yet. Apply the workarounds and signatures below until it ships.</p>';
       }
     } else {
-      html += "<p>No fixed build is published on the PAN-OS " + esc(M.parseVersion(device.panos).branch) +
-        " branch for these advisories. The branch may be end-of-life, so plan an upgrade to a supported branch " +
-        "(see each advisory's solution table).</p>";
+      html += '<h2 class="action-title">Move to a supported PAN-OS branch</h2>' +
+        "<p>No fixed build is published on the PAN-OS " + esc(M.parseVersion(device.panos).branch) +
+        " branch for these advisories. The branch may be end-of-life; each advisory's solution table lists the fixed releases.</p>";
     }
-    html += '<details class="sub"><summary>Upgrade checklist</summary><ol class="steps">' +
-      "<li>Review the items marked <em>Depends on config</em> to see whether their required configuration applies to you.</li>" +
-      "<li>Until you upgrade, apply the listed workarounds and enable Threat Prevention signatures where offered.</li>" +
-      "<li>Install the target build under Device › Software, following Palo Alto's upgrade path for your release.</li>" +
-      "<li>Run this check again with the new version.</li></ol></details>";
     el.className = "card upgrade";
-    el.innerHTML = html;
+    el.innerHTML = html + CHECKLIST + "</div>";
   }
 
   function coverageBox(cov) {
@@ -593,8 +614,8 @@
   function row(r) {
     var a = r.adv, res = r.result;
     var scores = [];
-    if (a.threatScore != null) scores.push("CVSS-BT " + a.threatScore);
-    if (a.baseScore != null) scores.push("Base " + a.baseScore + " (" + esc(cap(a.baseSeverity || "")) + ")");
+    if (a.threatScore != null) scores.push("CVSS-BT " + esc(a.threatScore));
+    if (a.baseScore != null) scores.push("Base " + esc(a.baseScore) + " (" + esc(cap(a.baseSeverity || "")) + ")");
 
     var subs = "";
     if (a.configuration && !/no special configuration/i.test(a.configuration)) {
@@ -605,7 +626,7 @@
     if (a.problem) subs += '<details class="sub"><summary>Description</summary>' + paragraphs(a.problem) + "</details>";
 
     var boxes = fixBox(res) + coverageBox(res.coverage);
-    var c = "var(--sev-" + String(a.severity || "info").toLowerCase().replace("informational", "info").replace("none", "info") + ")";
+    var c = "var(--sev-" + sevKey(a.severity) + ")";
 
     return '<details class="adv st-' + res.status + '" id="adv-' + esc(a.id) + '">' +
       '<summary style="--c:' + c + '">' +
@@ -701,8 +722,8 @@
     ["summary", "upgrade"].forEach(function (id) { $(id).hidden = false; });
     document.querySelector(".toolbar").hidden = false;
     lastResults = r;
+    renderUpgrade(r, d);
     renderSummary(r, d);
-    renderUpgrade(r, matchDevice(d));
     renderFilters();
     renderList();
     $("intro").hidden = true;
@@ -772,9 +793,9 @@
     var top = keys[0];
     CONTENT_ITEMS = [{
       value: "Latest", label: "Latest", group: "Up to date",
-      meta: "Auto-updates on" + (top ? " · at least " + esc(top) + " as of " + fmtDate(seen[top].published) : "")
+      meta: "Auto-updates on" + (top ? " · at least " + top + " as of " + fmtDate(seen[top].published) : "")
     }].concat(keys.map(function (k) {
-      return { value: k, label: k, group: "Named in advisories", meta: esc(seen[k].id) + " · " + fmtDate(seen[k].published) };
+      return { value: k, label: k, group: "Named in advisories", meta: seen[k].id + " · " + fmtDate(seen[k].published) };
     }));
     contentCombo.refresh();
   }
@@ -859,6 +880,18 @@
     showActive();
   }
   $("remove-device").addEventListener("click", function () { removeDevice(activeId); });
+  $("forget").addEventListener("click", function () {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    history.replaceState(null, "", location.pathname);
+    nextId = 1;
+    devices = [newDevice()];
+    activeId = devices[0].id;
+    results = {};
+    writeForm(active());
+    showActive();
+    $("forget").textContent = "Cleared";
+    setTimeout(function () { $("forget").textContent = "Forget my devices"; }, 2000);
+  });
 
   $("device-list").addEventListener("click", function (e) {
     var del = e.target.closest("[data-del]");

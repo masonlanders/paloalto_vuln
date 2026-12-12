@@ -10,6 +10,7 @@ Standard library only, so it runs on a stock GitHub Actions runner.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -38,6 +39,24 @@ def get_json(url, tries=4):
                 raise
             print(f"retry {url}: {e}", file=sys.stderr)
             time.sleep(2 ** attempt)
+
+
+ID_RE = re.compile(r"^(CVE-\d{4}-\d{3,}|PAN-SA-\d{4}-\d{4})$")
+SEVERITIES = {"CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL", "NONE"}
+
+
+def as_score(v):
+    """CVSS scores must be numbers in 0-10; anything else is dropped."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if 0 <= f <= 10 else None
+
+
+def as_severity(v):
+    v = str(v or "").upper()
+    return v if v in SEVERITIES else None
 
 
 def text_of(entries):
@@ -88,11 +107,11 @@ def build(item, previous):
     return {
         "id": aid,
         "title": item.get("title", ""),
-        "severity": item.get("severity") or item.get("baseSeverity"),
-        "baseSeverity": item.get("baseSeverity"),
-        "baseScore": item.get("baseScore"),
-        "threatSeverity": item.get("threatSeverity"),
-        "threatScore": item.get("threatScore"),
+        "severity": as_severity(item.get("severity")) or as_severity(item.get("baseSeverity")),
+        "baseSeverity": as_severity(item.get("baseSeverity")),
+        "baseScore": as_score(item.get("baseScore")),
+        "threatSeverity": as_severity(item.get("threatSeverity")),
+        "threatScore": as_score(item.get("threatScore")),
         "products": [p.strip() for p in item.get("product", [])],
         "published": item.get("date"),
         "updated": item.get("updated"),
@@ -111,6 +130,11 @@ def main():
     previous = load_previous()
     all_items = list_all()
     items = [i for i in all_items if any(is_panos_product(p) for p in i.get("product", []))]
+    # IDs end up in URLs and element ids, so only Palo Alto's own formats are accepted.
+    bad = [i.get("ID") for i in items if not ID_RE.match(str(i.get("ID", "")))]
+    if bad:
+        print(f"warn: skipping advisories with unexpected IDs: {bad}", file=sys.stderr)
+    items = [i for i in items if ID_RE.match(str(i.get("ID", "")))]
     print(f"{len(all_items)} advisories in the feed, {len(items)} affect PAN-OS")
     with ThreadPoolExecutor(max_workers=6) as pool:
         advisories = list(pool.map(lambda i: build(i, previous), items))

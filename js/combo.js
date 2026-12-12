@@ -58,10 +58,10 @@
           lastGroup = it.group;
         }
         // Long details go on a second line so the value itself never wraps.
-        var two = it.meta && it.meta.replace(/<[^>]*>/g, "").length > 14;
+        var two = it.meta && it.meta.length > 14;
         html += '<li class="combo-opt' + (it.value === current ? " selected" : "") + (two ? " two-line" : "") + '" role="option" id="' + id + "-" + i +
           '" data-i="' + i + '" aria-selected="' + (it.value === current) + '"><span>' + esc(it.label) + "</span>" +
-          (it.meta ? '<span class="combo-meta">' + it.meta + "</span>" : "") + "</li>";
+          (it.meta ? '<span class="combo-meta">' + esc(it.meta) + "</span>" : "") + "</li>";
       });
       if (!shown.length) html = '<li class="combo-empty" role="presentation">' + (opts.free ? "No known build matches. You can still use it." : "No match") + "</li>";
       list.innerHTML = html;

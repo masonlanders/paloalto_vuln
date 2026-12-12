@@ -7,10 +7,8 @@ on:
     - cron: "17 */6 * * *"   # every 6 hours
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# Nothing by default; each job asks only for what it needs.
+permissions: {}
 
 concurrency:
   group: pages
@@ -19,8 +17,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # commit refreshed advisory data
     steps:
       # This repo uses SHA-256 object IDs, which actions/checkout can't fetch; plain git can.
+      # The token lives only in this job's .git/config, which is never published (see "Stage site").
       - name: Check out
         env:
           TOKEN: ${{ github.token }}
@@ -29,19 +31,7 @@ jobs:
       - name: Fetch advisories
         run: python3 scripts/fetch_advisories.py
 
-      # When this run last checked the feed, even if nothing changed. Published, not committed.
-      - name: Record sync time
-        run: |
-          python3 - <<'PY'
-          import json, time
-          with open("data/status.json", "w") as f:
-              json.dump({"checkedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
-          PY
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
+      # Node is preinstalled on the runner, so no setup action is needed.
       - name: Test matcher
         run: node tests/match.test.js
 
@@ -50,26 +40,43 @@ jobs:
           if git diff --quiet -- data/; then echo "no data change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/advisories.json
           git commit -m "Refresh advisory data"
           git push
 
-      # Stamp asset URLs with this commit so browsers fetch new CSS/JS after each deploy.
-      - name: Cache-bust assets
-        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" index.html
+      # Publish only the site itself: no scripts, tests, workflow files or .git.
+      - name: Stage site
+        run: |
+          mkdir _site
+          cp -r index.html CNAME css js _site/
+          mkdir _site/data
+          cp data/advisories.json _site/data/
+          # When this run last checked the feed, even if nothing changed.
+          python3 - <<'PY'
+          import json, time
+          with open("_site/data/status.json", "w") as f:
+              json.dump({"checkedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+          PY
+          # Stamp asset URLs with this commit so browsers fetch new CSS/JS after each deploy.
+          sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" _site/index.html
 
-      - uses: actions/configure-pages@v5
+      # Third-party actions are pinned to exact commits; Dependabot proposes updates.
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # verify the deployment came from this workflow
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

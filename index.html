@@ -6,6 +6,9 @@
   <title>PAN-OS Advisory Check</title>
   <meta name="description" content="Check a Palo Alto Networks firewall or Panorama build against published PAN-OS security advisories, with remediation steps.">
   <meta name="color-scheme" content="light dark">
+  <!-- Only this site's own scripts and data; inline styles are needed for the severity bar widths. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="css/styles.css?v=__BUILD__">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23fa582d'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -97,7 +100,8 @@
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <p class="privacy">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z"/></svg>
-          Runs entirely in your browser. Nothing you enter is sent anywhere.
+          <span>Runs entirely in your browser. Nothing you enter is sent anywhere. Your devices are saved in this browser and in the page link, so anyone you share the link with sees them.
+            <button type="button" id="forget" class="link-btn">Forget my devices</button></span>
         </p>
       </form>
     </aside>
@@ -121,8 +125,8 @@
       <section id="results" aria-live="polite" hidden>
         <div id="fleet" class="card fleet" hidden></div>
         <h2 id="detail-title" class="section-title" hidden></h2>
-        <div id="summary" class="card summary"></div>
         <div id="upgrade" class="card upgrade"></div>
+        <div id="summary" class="card summary"></div>
 
         <div class="toolbar">
           <div id="filters" class="filters" role="group" aria-label="Show advisories"></div>
