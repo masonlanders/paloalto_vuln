@@ -39,14 +39,18 @@
   </header>
 
   <section id="alerts" class="alerts" aria-label="Latest critical and high PAN-OS advisories" hidden>
-    <div class="alerts-inner">
-      <div class="alerts-head">
+    <details class="alerts-inner" id="alerts-box">
+      <summary class="alerts-line">
         <span class="alerts-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8 1.3 13.6h13.4z"/><path d="M8 6.2v3.3M8 11.6v.4"/></svg></span>
-        <h2>Latest critical and high PAN-OS advisories</h2>
-        <span id="alerts-scope" class="alerts-scope"></span>
+        <span class="alerts-label">Latest</span>
+        <span id="alerts-top" class="alerts-top"></span>
+        <span class="alerts-more"><span id="alerts-more-text"></span><span class="alerts-hide">Hide</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>
+      </summary>
+      <div class="alerts-body">
+        <p id="alerts-scope" class="alerts-scope"></p>
+        <ul id="alerts-list" class="alerts-list"></ul>
       </div>
-      <ul id="alerts-list" class="alerts-list"></ul>
-    </div>
+    </details>
   </section>
 
   <div class="layout">

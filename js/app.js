@@ -657,28 +657,38 @@
     var checked = devices.filter(function (d) { return results[d.id]; });
     var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; })
       .sort(function (x, y) { return (y.published || "").localeCompare(x.published || ""); }).slice(0, 5);
+    function tagFor(a) {
+      if (!checked.length) return "";
+      var aff = 0, dep = 0;
+      checked.forEach(function (d) {
+        var r = results[d.id].filter(function (x) { return x.adv.id === a.id; })[0];
+        if (!r) return;
+        if (r.result.status === "affected") aff++;
+        else if (r.result.status === "conditional" || r.result.status === "unknown") dep++;
+      });
+      return aff ? '<span class="lf lf-bad">Affects ' + (checked.length === 1 ? "this device" : aff + " of " + checked.length) + "</span>"
+        : dep ? '<span class="lf lf-warn">Depends on config' + (checked.length > 1 ? " · " + dep : "") + "</span>"
+        : '<span class="lf lf-ok">Not affected</span>';
+    }
+    var top = items[0];
+    $("alerts-top").innerHTML = top ? sevBadge(top.severity, advScore(top)) +
+      '<a class="id" href="#" data-lookup="' + esc(top.id) + '">' + esc(top.id) + "</a>" +
+      '<span class="t">' + esc(String(top.title || "").trim()) + "</span>" +
+      '<span class="d">' + fmtDate(top.published) + "</span>" + tagFor(top) : "";
+    // Advisories affecting a checked device get called out even while collapsed.
+    var hits = items.slice(1).filter(function (a) { return /lf-bad/.test(tagFor(a)); }).length;
+    $("alerts-more-text").textContent = items.length > 1
+      ? (hits ? hits + " more affect" + (hits === 1 ? "s" : "") + " you" : (items.length - 1) + " more") : "";
+    $("alerts-more-text").parentNode.classList.toggle("hot", !!hits);
     $("alerts-scope").textContent = checked.length
-      ? "Checked against your " + (checked.length === 1 ? "device" : checked.length + " devices")
-      : "Add a device to see which affect you";
+      ? "The 5 newest critical and high advisories, checked against your " + (checked.length === 1 ? "device" : checked.length + " devices") + "."
+      : "The 5 newest critical and high advisories. Add a device to see which affect you.";
     $("alerts-list").innerHTML = items.map(function (a) {
-      var tag = "";
-      if (checked.length) {
-        var aff = 0, dep = 0;
-        checked.forEach(function (d) {
-          var r = results[d.id].filter(function (x) { return x.adv.id === a.id; })[0];
-          if (!r) return;
-          if (r.result.status === "affected") aff++;
-          else if (r.result.status === "conditional" || r.result.status === "unknown") dep++;
-        });
-        tag = aff ? '<span class="lf lf-bad">Affects ' + (checked.length === 1 ? "this device" : aff + " of " + checked.length) + "</span>"
-          : dep ? '<span class="lf lf-warn">Depends on config' + (checked.length > 1 ? " · " + dep : "") + "</span>"
-          : '<span class="lf lf-ok">Not affected</span>';
-      }
       return "<li>" + sevBadge(a.severity, advScore(a)) +
         '<a class="id" href="#" data-lookup="' + esc(a.id) + '" title="Check this advisory against your devices">' + esc(a.id) + "</a>" +
         '<span class="t" title="' + esc(a.title) + '">' + esc(String(a.title || "").trim()) + "</span>" +
         '<span class="d">Announced ' + fmtDate(a.published) + "</span>" +
-        '<span class="tagcell">' + tag + "</span></li>";
+        '<span class="tagcell">' + tagFor(a) + "</span></li>";
     }).join("");
     el.hidden = false;
   }
