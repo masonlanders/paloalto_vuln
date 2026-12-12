@@ -5,6 +5,10 @@
   var releases = [];   // newest build per PAN-OS branch (data/releases.json, from endoflife.date)
   var lastResults = [];
   var STORAGE_KEY = "panos-check:device";
+  var VISIT_KEY = "panos-check:visits";
+  var prevVisit = null;   // ISO time of the visit before this one; advisories after it are "new"
+  var onlyNew = false;
+  var feedInfo = null;    // advisories.json header (generatedAt etc.)
   var $ = function (id) { return document.getElementById(id); };
   var form = $("device-form");
 
@@ -85,6 +89,47 @@
     return '<div class="notice notice-' + l.state + '"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg><p>' + msg +
       ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a>' + reach + "</p></div>";
   }
+
+  // ---- which PAN-OS branches each model runs ----
+  // From Palo Alto's compatibility matrix (checked Dec 11, 2026):
+  // https://docs.paloaltonetworks.com/compatibility-matrix/reference/supported-os-releases-by-model
+  // The matrix covers 10.1 and later only; models no longer in it are left out (unknown).
+  var COMPAT_SOURCE = "https://docs.paloaltonetworks.com/compatibility-matrix/reference/supported-os-releases-by-model";
+  var ALL_BR = ["10.1", "10.2", "11.0", "11.1", "11.2", "12.1", "12.2"];
+  function brFrom(first, last) {
+    var a = ALL_BR.indexOf(first), b = ALL_BR.indexOf(last || "12.2");
+    return ALL_BR.slice(a, b + 1);
+  }
+  var MODEL_BRANCHES = {
+    "PA-410": { br: brFrom("10.1"), min: "10.1.2" },
+    "PA-415": { br: brFrom("11.0", "12.1") }, "PA-415-5G": { br: brFrom("11.1", "12.1") },
+    "PA-440": { br: brFrom("10.1") }, "PA-450": { br: brFrom("10.1") }, "PA-460": { br: brFrom("10.1") },
+    "PA-445": { br: brFrom("11.0") }, "PA-450R": { br: brFrom("11.1") }, "PA-455": { br: brFrom("11.1") },
+    "PA-455-5G": { br: brFrom("11.2"), min: "11.2.3" },
+    "PA-501": { br: brFrom("12.1"), min: "12.1.4-h2" }, "PA-505": { br: brFrom("12.1"), min: "12.1.3" },
+    "PA-510": { br: brFrom("12.1"), min: "12.1.3" }, "PA-520": { br: brFrom("12.1") },
+    "PA-520-5G": { br: brFrom("12.1"), min: "12.1.10" }, "PA-540": { br: brFrom("12.1") },
+    "PA-545-POE": { br: brFrom("12.1") }, "PA-550": { br: brFrom("12.1") }, "PA-555-POE": { br: brFrom("12.1") },
+    "PA-560": { br: brFrom("12.1") },
+    "PA-1410": { br: brFrom("11.0") }, "PA-1420": { br: brFrom("11.0") },
+    "PA-3410": { br: brFrom("10.2") }, "PA-3420": { br: brFrom("10.2") }, "PA-3430": { br: brFrom("10.2") }, "PA-3440": { br: brFrom("10.2") },
+    "PA-3500": { br: ["12.2"], min: "12.2.4" },
+    "PA-5410": { br: brFrom("10.2") }, "PA-5420": { br: brFrom("10.2") }, "PA-5430": { br: brFrom("10.2") },
+    "PA-5440": { br: brFrom("11.0") }, "PA-5445": { br: brFrom("11.1") }, "PA-5450": { br: brFrom("10.1") },
+    "PA-5500": { br: brFrom("12.1") },
+    "PA-7500": { br: ["11.1", "12.1", "12.2"] },
+    "PA-220": { br: brFrom("10.1", "10.2") }, "PA-220R": { br: brFrom("10.1", "10.2") },
+    "PA-820": { br: brFrom("10.1", "11.1") }, "PA-850": { br: brFrom("10.1", "11.1") },
+    "PA-3220": { br: brFrom("10.1", "11.1") }, "PA-3250": { br: brFrom("10.1", "11.1") }, "PA-3260": { br: brFrom("10.1", "11.1") },
+    "PA-5220": { br: brFrom("10.1", "11.2") }, "PA-5250": { br: brFrom("10.1", "11.2") }, "PA-5260": { br: brFrom("10.1", "11.2") }, "PA-5280": { br: brFrom("10.1", "11.2") },
+    "PA-7050": { br: brFrom("10.1", "11.2"), note: "depends on installed cards" }, "PA-7080": { br: brFrom("10.1", "11.2"), note: "depends on installed cards" },
+    "VM-Series": { br: brFrom("10.1"), note: "by VM model" }, "CN-Series": { br: brFrom("10.1", "11.2") },
+    "M-300": { br: brFrom("10.2", "12.1") }, "M-700": { br: brFrom("10.2", "12.1") },
+    "M-200": { br: ["9.1"].concat(brFrom("10.1", "11.2")) }, "M-600": { br: ["9.1"].concat(brFrom("10.1", "11.2")) },
+    "M-500": { br: ["9.1", "10.1"] }, "Panorama": { br: ["9.1"].concat(brFrom("10.1", "12.1")) }
+  };
+  function modelBranches(model) { return MODEL_BRANCHES[model] || null; }
+  function branchRange(mb) { var b = mb.br; return b.length === 1 ? b[0] : b[0] + "–" + b[b.length - 1]; }
 
   // ---- "reach out" contact form for end-of-sale / end-of-life hardware ----
   // Messages go through Web3Forms, which forwards them by email; the destination address is
@@ -628,7 +673,11 @@
       '<p class="others"><span><b>' + c.conditional + "</b> depend on configuration</span>" +
         "<span><b>" + c.unknown + "</b> need manual review</span>" +
         "<span><b>" + c["not-exposed"] + "</b> not exposed</span>" +
-        "<span><b>" + c.unaffected + "</b> not affected</span></p>";
+        "<span><b>" + c.unaffected + "</b> not affected</span>" +
+        (function () {
+          var n = results.filter(freshRelevant).length;
+          return n ? '<span class="fresh-note"><b>' + n + "</b> new or updated since your last visit</span>" : "";
+        })() + "</p>";
   }
 
 
@@ -637,7 +686,15 @@
     var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
     if (device.content) parts.push("Content " + (/^latest/i.test(device.content) ? "latest" : esc(device.content)));
     if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
-    return '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>";
+    var html = '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>";
+    var mb = modelBranches(device.platform), v = M.parseVersion(device.panos);
+    if (mb && v && mb.br.indexOf(v.branch) === -1 && branchNum(v.branch) >= 1001) {
+      html += '<p class="compat-warn">Palo Alto lists ' + esc(labelFor(device.platform)) + " as supporting PAN-OS " + esc(branchRange(mb)) +
+        ", not " + esc(v.branch) + ". Double-check the version you entered.</p>";
+    } else if (mb && v && mb.min && M.compareVersions(v, M.parseVersion(mb.min)) < 0) {
+      html += '<p class="compat-warn">' + esc(labelFor(device.platform)) + " needs PAN-OS " + esc(mb.min) + " or later.</p>";
+    }
+    return html;
   }
 
   // ---- recommended build: newest release on the device's branch, or the nearest supported branch ----
@@ -655,16 +712,25 @@
   function recommendedBuild(device) {
     var v = M.parseVersion(device.panos);
     if (!v || !releases.length) return "";
+    var mb = modelBranches(device.platform);
+    var fits = function (r) { return !mb || mb.br.indexOf(r.branch) !== -1; };
     var cur = releases.filter(function (r) { return r.branch === v.branch; })[0];
     var supported = releases.filter(branchSupported);
-    var target = cur && branchSupported(cur) ? cur : null, moved = false;
+    var target = cur && branchSupported(cur) && fits(cur) ? cur : null, moved = false;
     if (!target) {
-      // Nearest newer supported branch; fewer upgrade hops than jumping to the newest.
-      target = supported.filter(function (r) { return branchNum(r.branch) > branchNum(v.branch); })
+      // Nearest newer supported branch the model can run; fewer upgrade hops than jumping to the newest.
+      target = supported.filter(function (r) { return fits(r) && branchNum(r.branch) > branchNum(v.branch); })
         .sort(function (a, b) { return branchNum(a.branch) - branchNum(b.branch); })[0] || null;
       moved = !!target;
     }
-    if (!target) return "";
+    if (!target) {
+      if (!mb) return "";
+      // Nothing supported runs on this hardware.
+      return '<div class="rec-build"><span class="eyebrow">Recommended build</span>' +
+        "<p><b>" + esc(labelFor(device.platform)) + " can't run a PAN-OS branch that still gets fixes.</b> It supports PAN-OS " + esc(branchRange(mb)) +
+        ". Replacing the hardware is the only way to keep receiving security updates.</p>" +
+        '<p class="rb-links"><a href="' + COMPAT_SOURCE + '" target="_blank" rel="noopener noreferrer">Compatibility matrix ↗</a></p></div>';
+    }
     var res = M.evaluateAll(advisories, Object.assign({}, matchDevice(device), { panos: target.latest }));
     var c = countStatuses(res);
     var onIt = M.compareVersions(M.parseVersion(target.latest), v) === 0;
@@ -675,7 +741,8 @@
       '<span class="rb-meta">Newest on ' + esc(target.branch) + (target.latestDate ? " · released " + fmtDay(target.latestDate) : "") + "</span></div>";
     if (moved) {
       h += "<p>PAN-OS " + esc(v.branch) + " no longer gets fixes" + (cur && cur.eol ? " (end of life " + fmtDay(cur.eol) + ")" : "") +
-        ". " + esc(target.branch) + " is the nearest supported branch. Check that your model can run it first.</p>";
+        ". " + esc(target.branch) + " is the nearest supported branch" +
+        (mb ? " that " + esc(labelFor(device.platform)) + " can run." : ". Check that your model can run it first.") + "</p>";
     }
     var verdict = c.affected
       ? "Still affected by <b>" + c.affected + "</b> " + (c.affected === 1 ? "advisory" : "advisories") + " on that build."
@@ -684,9 +751,13 @@
     if (!c.affected && c.conditional) verdict += ", other than <b>" + c.conditional + "</b> that" + dep + " on configuration.";
     else if (c.affected && c.conditional) verdict += " <b>" + c.conditional + "</b> more" + dep + " on configuration.";
     h += "<p>" + (onIt ? "You're on it. " : behind ? "" : "Your build is newer than the latest listed. ") + verdict + "</p>";
+    if (mb && mb.br[mb.br.length - 1] === target.branch && branchNum(target.branch) < branchNum(releases[0].branch)) {
+      h += "<p>" + esc(target.branch) + " is the newest branch " + esc(labelFor(device.platform)) + " supports.</p>";
+    }
     h += '<p class="rb-links">' +
       (target.notes ? '<a href="' + esc(target.notes) + '" target="_blank" rel="noopener noreferrer">Release notes ↗</a>' : "") +
       '<a href="' + PREFERRED_URL + '" target="_blank" rel="noopener noreferrer">Palo Alto preferred releases ↗</a>' +
+      (mb ? '<a href="' + COMPAT_SOURCE + '" target="_blank" rel="noopener noreferrer">Compatibility matrix ↗</a>' : "") +
       '<span class="rb-note">Preferred releases need a support login. Build data: endoflife.date.</span></p>';
     return h + "</div>";
   }
@@ -856,6 +927,92 @@
 
   var CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 
+  // ---- "new since your last visit" ----
+  // A visit counts once per 6 hours, so reloading the page doesn't clear the badges.
+  function trackVisit() {
+    var now = new Date(), v = null;
+    try { v = JSON.parse(localStorage.getItem(VISIT_KEY)); } catch (e) { v = null; }
+    var iso = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/;
+    if (!v || typeof v !== "object" || !iso.test(v.last || "")) v = { last: null, prev: null };
+    if (v.prev && !iso.test(v.prev)) v.prev = null;
+    if (!v.last || now - new Date(v.last) > 6 * 3600e3) { v.prev = v.last; v.last = now.toISOString(); }
+    try { localStorage.setItem(VISIT_KEY, JSON.stringify(v)); } catch (e) { /* private mode */ }
+    prevVisit = v.prev;
+  }
+  function freshness(a) {
+    if (!prevVisit) return null;
+    var p = Date.parse(prevVisit);
+    if (Date.parse(a.published) > p) return "new";
+    if (a.updated && Date.parse(a.updated) > p) return "updated";
+    return null;
+  }
+  // New items worth flagging: ones that apply to the device (or might).
+  function freshRelevant(r) { return freshness(r.adv) && r.result.status !== "unaffected" && r.result.status !== "not-exposed"; }
+  function freshTag(a) {
+    var f = freshness(a);
+    return f ? '<span class="fresh fresh-' + f + '">' + (f === "new" ? "New" : "Updated") + "</span>" : "";
+  }
+
+  // ---- export: plain-text summary and CSV ----
+  function planText(res, d) {
+    var md = matchDevice(d);
+    var actionable = res.filter(function (r) { return r.result.status === "affected" || r.result.status === "conditional"; });
+    var aff = actionable.filter(function (r) { return r.result.status === "affected"; });
+    var cond = actionable.filter(function (r) { return r.result.status === "conditional"; });
+    var lines = ["PAN-OS advisory summary: " + displayName(d),
+      labelFor(d.platform) + " · PAN-OS " + d.panos + (d.content ? " · Content " + d.content : "") +
+        (isPanoramaModel(d.platform) ? "" : " · GlobalProtect " + (d.globalprotect ? "in use" : "not used")),
+      "Checked " + new Date().toLocaleString() + (feedInfo && feedInfo.generatedAt ? " · advisory data from " + new Date(feedInfo.generatedAt).toLocaleString() : ""),
+      ""];
+    if (!actionable.length) lines.push("Recommended action: no upgrade needed. No published advisory applies.");
+    else if (!aff.length) lines.push("Recommended action: review configuration. " + cond.length + " advisories apply only with specific features enabled.");
+    else {
+      var rec = recommendUpgrade(actionable, md);
+      lines.push(rec.best && rec.best.score
+        ? "Recommended action: upgrade to PAN-OS " + M.formatVersion(rec.best.c.v) + " or later" + (rec.best.c.eta ? " (ETA " + rec.best.c.eta + ")" : "") + "."
+        : "Recommended action: move to a supported PAN-OS branch.");
+    }
+    var sec = function (title, list) {
+      if (!list.length) return;
+      lines.push("", title + " (" + list.length + "):");
+      list.forEach(function (r) {
+        var a = r.adv, sc = advScore(a);
+        lines.push("- " + a.id + " [" + cap(a.severity || "") + (sc != null && +sc > 0 ? " " + sc : "") + "] " + String(a.title || "").trim() +
+          (r.result.fix ? " · fixed in " + r.result.fix.version : ""));
+      });
+    };
+    sec("Affected", aff);
+    sec("Depends on configuration", cond);
+    sec("Needs manual review", res.filter(function (r) { return r.result.status === "unknown"; }));
+    lines.push("", "Source: " + location.origin + location.pathname + " (data from security.paloaltonetworks.com)");
+    return lines.join("\n");
+  }
+
+  // Spreadsheet apps run cells that start with = + - @ as formulas; prefix those with '.
+  function csvCell(v) {
+    var t = v == null ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function fleetCsv() {
+    var rows = [["Device", "Model", "PAN-OS", "Advisory", "Title", "Severity", "Score", "Status", "Fixed in", "Published", "URL"]];
+    devices.forEach(function (d) {
+      (results[d.id] || []).forEach(function (r) {
+        var st = r.result.status;
+        if (st !== "affected" && st !== "conditional" && st !== "unknown") return;
+        var a = r.adv;
+        rows.push([displayName(d), labelFor(d.platform), d.panos, a.id, String(a.title || "").trim(), cap(a.severity || ""), advScore(a),
+          STATUS_LABEL[st], r.result.fix ? r.result.fix.version : "", (a.published || "").slice(0, 10), a.url]);
+      });
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function flash(btn, text) {
+    var old = btn.dataset.label || btn.textContent;
+    btn.dataset.label = old; btn.textContent = text;
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  }
+
   function row(r) {
     var a = r.adv, res = r.result;
     var scores = [];
@@ -876,7 +1033,7 @@
     return '<details class="adv st-' + res.status + '" id="adv-' + esc(a.id) + '">' +
       '<summary style="--c:' + c + '">' +
         sevBadge(a.severity, advScore(a)) +
-        '<div class="head"><div class="idrow"><span class="id">' + esc(a.id) + "</span><span>" + fmtDate(a.published) + "</span></div>" +
+        '<div class="head"><div class="idrow"><span class="id">' + esc(a.id) + "</span><span>" + fmtDate(a.published) + "</span>" + freshTag(a) + "</div>" +
           "<h3>" + esc(a.title) + "</h3></div>" +
         '<div class="right"><span class="status">' + STATUS_LABEL[res.status] + "</span>" +
           (res.risk === "elevated" && res.status !== "not-exposed" ? '<span class="risk-flag">Mgmt exposed</span>' : "") +
@@ -899,13 +1056,19 @@
     $("filters").innerHTML = ["affected", "conditional", "unknown", "not-exposed", "unaffected"].map(function (s) {
       return '<button type="button" class="fchip" data-status="' + s + '" aria-pressed="' + shown[s] + '">' +
         STATUS_LABEL[s] + ' <span class="c">' + c[s] + "</span></button>";
-    }).join("");
+    }).join("") + (function () {
+      var n = lastResults.filter(freshRelevant).length;
+      if (!n) { onlyNew = false; return ""; }
+      return '<button type="button" class="fchip fchip-new" data-new="1" aria-pressed="' + onlyNew + '" title="Published or updated since ' +
+        esc(new Date(prevVisit).toLocaleString()) + '">New since last visit <span class="c">' + n + "</span></button>";
+    })();
   }
 
   function renderList() {
     var q = $("search").value.trim().toLowerCase();
     var items = lastResults.filter(function (r) {
-      if (!shown[r.result.status]) return false;
+      if (onlyNew) { if (!freshRelevant(r)) return false; }
+      else if (!shown[r.result.status]) return false;
       if (!q) return true;
       return (r.adv.id + " " + r.adv.title + " " + r.adv.problem).toLowerCase().indexOf(q) !== -1;
     });
@@ -1090,11 +1253,12 @@
   renderDeviceList();
 
   function updateLifeHint() {
-    var l = lifecycle($("platform").value), h = $("life-hint");
-    if (!l) { h.hidden = true; return; }
-    h.innerHTML = lifeBadge($("platform").value) + " " + (l.state === "eol" ? "Support ended " + fmtDay(l.eol)
-      : l.state === "eos" ? "Supported until " + fmtDay(l.eol) : "End of sale " + fmtDay(l.eos));
-    h.hidden = false;
+    var m = $("platform").value, l = lifecycle(m), mb = modelBranches(m), h = $("life-hint"), out = [];
+    if (l) out.push(lifeBadge(m) + " " + (l.state === "eol" ? "Support ended " + fmtDay(l.eol)
+      : l.state === "eos" ? "Supported until " + fmtDay(l.eol) : "End of sale " + fmtDay(l.eos)));
+    if (mb) out.push("Runs PAN-OS " + esc(branchRange(mb)) + (mb.note ? " (" + esc(mb.note) + ")" : ""));
+    h.innerHTML = out.join(" · ");
+    h.hidden = !out.length;
   }
   function onPlatformChange() {
     applyDeviceKind($("platform").value);
@@ -1143,7 +1307,8 @@
   }
   $("remove-device").addEventListener("click", function () { removeDevice(activeId); });
   $("forget").addEventListener("click", function () {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(VISIT_KEY); } catch (e) { /* ignore */ }
+    prevVisit = null;
     history.replaceState(null, "", location.pathname);
     nextId = 1;
     devices = [newDevice()];
@@ -1172,11 +1337,26 @@
   $("filters").addEventListener("click", function (e) {
     var b = e.target.closest(".fchip");
     if (!b) return;
+    if (b.dataset.new) { onlyNew = !onlyNew; b.setAttribute("aria-pressed", onlyNew); renderList(); return; }
     shown[b.dataset.status] = !shown[b.dataset.status];
     b.setAttribute("aria-pressed", shown[b.dataset.status]);
     renderList();
   });
   $("search").addEventListener("input", renderList);
+  $("copy-summary").addEventListener("click", function () {
+    var d = active(), r = results[d.id], btn = this;
+    if (!r || !navigator.clipboard) return;
+    navigator.clipboard.writeText(planText(r, d)).then(function () { flash(btn, "Copied"); }, function () { flash(btn, "Copy failed"); });
+  });
+  $("download-csv").addEventListener("click", function () {
+    var blob = new Blob(["\ufeff" + fleetCsv()], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "panos-advisories-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    flash(this, "Downloaded");
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".copy");
     if (!b) return;
@@ -1210,6 +1390,8 @@
     .then(function (data) { return releasesLoaded.then(function () { return data; }); })
     .then(function (data) {
       advisories = data.advisories || [];
+      feedInfo = data;
+      trackVisit();
       renderSync(data, null);
       fetch("data/status.json", { cache: "no-cache" })
         .then(function (r) { return r.ok ? r.json() : null; })

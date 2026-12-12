@@ -229,6 +229,16 @@ input[aria-invalid="true"] { border-color: var(--sev-critical); }
 .fchip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .fchip[aria-pressed="true"] .c { color: var(--surface); }
 .search { position: relative; flex: 0 1 260px; }
+.toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+.toolbar-right .search { flex: 1 1 240px; max-width: 340px; }
+.toolbar-right #copy-summary { margin-left: auto; }
+.btn-small { font: inherit; font-size: 0.8rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.btn-small:hover { background: var(--sunken); }
+.fresh { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.6; }
+.fresh-new { background: var(--accent); color: var(--surface); }
+.fresh-updated { background: var(--accent-wash); color: var(--accent); }
+.fchip-new[aria-pressed="false"] { border-color: var(--accent); color: var(--accent); }
+.fresh-note { color: var(--accent); }
 .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
 .search input { padding-left: 32px; background: var(--surface); }
 
@@ -498,6 +508,7 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .mitig-list { margin: 8px 0 6px; padding-left: 18px; display: grid; gap: 6px; font-size: 0.88rem; color: var(--ink-2); }
 .mitig-list .mono { font-weight: 600; margin-right: 4px; }
 .mitig .hint { margin: 0; }
+.compat-warn { margin: 6px 0 0; font-size: 0.84rem; color: var(--warn-ink); }
 .rec-build { display: grid; gap: 8px; margin-top: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; }
 .rec-build p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
 .rb-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

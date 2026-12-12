@@ -141,9 +141,13 @@
 
         <div class="toolbar">
           <div id="filters" class="filters" role="group" aria-label="Show advisories"></div>
-          <div class="search">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
-            <input id="search" type="search" placeholder="Filter by CVE or keyword" aria-label="Filter advisories">
+          <div class="toolbar-right">
+            <div class="search">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+              <input id="search" type="search" placeholder="Filter by CVE or keyword" aria-label="Filter advisories">
+            </div>
+            <button type="button" id="copy-summary" class="btn-small" title="Copy this device's results as text, for a ticket or email">Copy summary</button>
+            <button type="button" id="download-csv" class="btn-small" title="Download every device's open advisories as a spreadsheet">Download CSV</button>
           </div>
         </div>
 
