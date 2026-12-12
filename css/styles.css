@@ -3,17 +3,17 @@
      One orange everywhere (#fa582d). It is never used for small text on light surfaces.
      Text on orange fills is bold white: APCA Lc 64, versus Lc 45 for charcoal, which reads muddy. */
   --brand: #fa582d;
-  --bg: #f5f5f4;
-  --surface: #ffffff;
-  --sunken: #f8f7f6;
+  --bg: #e8e7e3;
+  --surface: #f3f2ee;
+  --sunken: #ebe9e5;
   --ink: #141414;
   --ink-2: #4b4b4b;
-  --ink-3: #737373;
-  --line: rgba(20, 20, 20, 0.08);
-  --line-strong: rgba(20, 20, 20, 0.16);
+  --ink-3: #656565;
+  --line: rgba(20, 20, 20, 0.10);
+  --line-strong: rgba(20, 20, 20, 0.18);
   --accent: #fa582d;
   --accent-ink: #ffffff;
-  --accent-wash: #f6f3f1;
+  --accent-wash: #e9e4df;
   --focus: #fa582d;
   --bar: #141414;
   --bar-ink: #f4f4f3;
