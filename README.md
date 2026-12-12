@@ -63,7 +63,9 @@ css/styles.css              styles (light and dark)
 js/match.js                 matching logic (no DOM, unit-tested)
 js/combo.js                 searchable dropdowns
 js/app.js                   UI, device list, recommendations, export
+js/theme.js                 light/dark toggle (runs before first paint)
 scripts/fetch_advisories.py pulls advisories and release data (standard library only)
+data/preferred.json         TAC preferred build per branch, kept by hand
 tests/                      matcher tests
 .github/workflows/deploy.yml  refresh, test, commit data, deploy
 ```
