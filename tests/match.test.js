@@ -1,0 +1,81 @@
+// Run: ./tests/run.sh   (uses macOS JavaScriptCore, or `node tests/match.test.js`)
+var isNode = typeof require === "function" && typeof process !== "undefined";
+var here = isNode ? __dirname + "/" : "tests/";
+if (isNode) { require(here + "../js/match.js"); } else { load(here + "../js/match.js"); }
+var raw = isNode ? require("fs").readFileSync(here + "../data/advisories.json", "utf8") : readFile(here + "../data/advisories.json");
+var data = JSON.parse(raw).advisories;
+var M = globalThis.PanMatch;
+var log = isNode ? console.log : print;
+
+var fails = 0, passes = 0;
+function eq(actual, expected, msg) {
+  if (actual === expected) { passes++; return; }
+  fails++; log("FAIL: " + msg + " — expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
+}
+function adv(id) {
+  var a = data.filter(function (x) { return x.id === id; })[0];
+  if (!a) throw new Error("fixture advisory missing: " + id);
+  return a;
+}
+function dev(o) {
+  return Object.assign({ platform: "PA-3400", panos: "11.1.2", content: "", globalprotect: true }, o);
+}
+function status(id, o) { return M.evaluate(adv(id), dev(o)).status; }
+
+// ---- version parsing ----
+eq(M.compareVersions(M.parseVersion("10.2.4-h16"), M.parseVersion("10.2.4")) > 0, true, "hotfix sorts above base");
+eq(M.compareVersions(M.parseVersion("10.2.10"), M.parseVersion("10.2.9-h1")) > 0, true, "numeric, not lexical");
+eq(M.parseVersion("11.1"), null, "branch-only is not a build");
+
+// ---- range strings ----
+var v = M.parseVersion;
+eq(M.evalRange("< 11.2.4-h26, < 11.2.7-h26", v("11.2.5"), "PA-400").status, "affected", "between lines");
+eq(M.evalRange("< 11.2.4-h26, < 11.2.7-h26", v("11.2.4-h30"), "PA-400").status, "unaffected", "fixed on own line");
+eq(M.evalRange("< 11.2.4-h26, < 11.2.7-h26", v("11.2.7-h26"), "PA-400").status, "unaffected", "exact fix build");
+eq(M.evalRange("< 11.2.4-h26, < 11.2.7-h26", v("11.2.8"), "PA-400").status, "unaffected", "above all bounds");
+eq(M.evalRange("<= 9.1.3", v("9.1.3"), "PA-400").status, "affected", "inclusive bound");
+eq(M.evalRange("10.2.*", v("10.2.9"), "PA-400").status, "affected", "wildcard");
+eq(M.evalRange("None", v("10.2.9"), "PA-400").status, "unaffected", "None");
+eq(M.evalRange("", v("10.1.3"), "PA-400", "All").status, "unaffected", "empty affected, fixed All");
+eq(M.evalRange("< 10.2.4 on Panorama", v("10.2.3"), "PA-3400").platformMismatch, true, "Panorama-only on firewall");
+eq(M.evalRange("< 10.2.4 on Panorama", v("10.2.3"), "Panorama").status, "affected", "Panorama-only on Panorama");
+eq(M.evalRange("< 9.1.3 on PA-7000 Series", v("9.1.2"), "PA-7000").status, "affected", "series match");
+eq(M.evalRange("< 9.1.3 on PA-5450", v("9.1.2"), "PA-5400").status, "affected", "model -> series");
+eq(M.evalRange("< 9.1.3 on PA-7000 Series", v("9.1.2"), "PA-400").platformMismatch, true, "series mismatch");
+
+// ---- real advisories ----
+// CVE-2024-3400: GlobalProtect command injection, 10.2 / 11.0 / 11.1.
+eq(status("CVE-2024-3400", { panos: "11.1.2-h2" }), "affected", "3400 vulnerable build with GP");
+eq(status("CVE-2024-3400", { panos: "11.1.2-h2", globalprotect: false }), "not-exposed", "3400 without GP");
+eq(status("CVE-2024-3400", { panos: "11.1.2-h3" }), "unaffected", "3400 fixed build");
+eq(status("CVE-2024-3400", { panos: "10.1.11" }), "unaffected", "3400 unaffected branch");
+eq(M.evaluate(adv("CVE-2024-3400"), dev({ panos: "11.1.2-h1" })).fix.version, "11.1.2-h3", "3400 fix on same line");
+eq(M.evaluate(adv("CVE-2024-3400"), dev({ panos: "10.2.5" })).fix.version, "10.2.5-h6", "3400 10.2.5 -> h6");
+
+// CVE-2024-5911: Panorama only.
+eq(status("CVE-2024-5911", { panos: "10.2.3", platform: "Panorama" }), "affected", "5911 Panorama");
+eq(status("CVE-2024-5911", { panos: "10.2.3", platform: "PA-3400" }) !== "affected", true, "5911 firewall not affected");
+
+// CVE-2025-0127: VM-Series only.
+eq(status("CVE-2025-0127", { panos: "10.2.8", platform: "PA-3400" }) !== "affected", true, "0127 not on hardware");
+eq(status("CVE-2025-0127", { panos: "10.2.8", platform: "VM-Series" }), "affected", "0127 VM-Series");
+// CVE-2019-17437 only covers 7.1-9.0: a newer branch is unaffected.
+eq(status("CVE-2019-17437", { panos: "11.1.4" }), "unaffected", "old-branch advisory");
+// CVE-2024-3094 (xz): PAN-OS row with fixed "All" = not affected.
+eq(status("CVE-2024-3094", { panos: "11.1.4" }), "unaffected", "PAN-OS not affected row");
+// CVE-2026-0229: rows named "PAN-OS Firewall 11.1.0".
+eq(status("CVE-2026-0229", { panos: "11.1.4" }) !== "unknown", true, "Firewall-prefixed rows parse");
+// CVE-2026-0265: GlobalProtect is one login surface, not a precondition.
+eq(M.requiresGlobalProtect(adv("CVE-2026-0265")), false, "0265 not GP-gated");
+eq(M.requiresGlobalProtect(adv("CVE-2024-3400")), true, "3400 GP-gated");
+
+// Whole feed: every PAN-OS advisory evaluates without throwing, for several builds.
+["8.1.20", "9.1.17", "10.1.14-h4", "10.2.9-h1", "11.1.4-h7", "11.2.4", "12.1.2"].forEach(function (b) {
+  ["PA-400", "PA-7000", "VM-Series", "Panorama"].forEach(function (p) {
+    try { M.evaluateAll(data, dev({ panos: b, platform: p })); passes++; }
+    catch (e) { fails++; log("FAIL: evaluateAll " + b + " " + p + ": " + e); }
+  });
+});
+
+log(passes + " passed, " + fails + " failed");
+if (fails) { if (isNode) process.exit(1); else throw new Error("tests failed"); }
