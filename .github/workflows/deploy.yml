@@ -54,6 +54,10 @@ jobs:
           git commit -m "Refresh advisory data"
           git push
 
+      # Stamp asset URLs with this commit so browsers fetch new CSS/JS after each deploy.
+      - name: Cache-bust assets
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
