@@ -97,29 +97,50 @@
     return label;
   }
 
+  // ---- hardware picker (searchable) ----
+
+  var HW_ITEMS = [];
+  HARDWARE.forEach(function (g) {
+    g.models.forEach(function (m) {
+      var v = Array.isArray(m) ? m[0] : m, l = Array.isArray(m) ? m[1] : m;
+      HW_ITEMS.push({ value: v, label: l, group: g.group.replace(/\s*\(.*\)$/, "") });
+    });
+  });
+  var hwCombo;
+
   function fillHardware() {
-    var sel = $("platform");
-    sel.innerHTML = HARDWARE.map(function (g) {
-      return '<optgroup label="' + esc(g.group) + '">' + g.models.map(function (m) {
-        var v = Array.isArray(m) ? m[0] : m, l = Array.isArray(m) ? m[1] : m;
-        return '<option value="' + esc(v) + '">' + esc(l) + "</option>";
-      }).join("") + "</optgroup>";
-    }).join("");
-    sel.value = "PA-3410";
+    HW_ITEMS.forEach(function (it) {
+      var l = lifecycle(it.value);
+      if (l) it.meta = { eol: "End of life", eos: "End of sale", "eos-soon": "" }[l.state];
+    });
+    hwCombo = Combo({
+      input: $("platform-input"),
+      items: function () { return HW_ITEMS; },
+      match: function (it, q) {
+        var hay = (it.label + " " + it.group + " " + it.value).toLowerCase();
+        return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1 || hay.replace(/pa-/g, "").indexOf(w) !== -1; });
+      },
+      onPick: function (it) { $("platform").value = it.value; onPlatformChange(); }
+    });
+    setPlatform("PA-3410");
+  }
+
+  function setPlatform(value) {
+    $("platform").value = value;
+    hwCombo.set(value);
   }
 
   // Older bookmarks used series values ("PA-3400"); map them to the first model in that series.
   function selectPlatform(value) {
-    var sel = $("platform");
-    sel.value = value;
-    if (sel.value === value) return;
+    if (HW_ITEMS.some(function (it) { return it.value === value; })) { setPlatform(value); return; }
     var m = /^PA-(\d+)$/.exec(value || "");
     if (!m) return;
     var series = Math.floor(+m[1] / 100) * 100;
-    for (var i = 0; i < sel.options.length; i++) {
-      var o = /^PA-(\d+)/.exec(sel.options[i].value);
-      if (o && Math.floor(+o[1] / 100) * 100 === series) { sel.selectedIndex = i; return; }
-    }
+    var hit = HW_ITEMS.filter(function (it) {
+      var o = /^PA-(\d+)/.exec(it.value);
+      return o && Math.floor(+o[1] / 100) * 100 === series;
+    })[0];
+    if (hit) setPlatform(hit.value);
   }
 
   var STATUS_LABEL = {
@@ -268,7 +289,7 @@
     selectPlatform(d.platform);
     applyDeviceKind($("platform").value);
     updateLifeHint();
-    form.panos.value = d.panos || "";
+    panosCombo.set(d.panos || "");
     form.content.value = d.content || "";
     form.querySelector('input[name="globalprotect"][value="' + (d.globalprotect === false ? "no" : "yes") + '"]').checked = true;
     FEATURE_ROWS.forEach(function (f) {
@@ -709,19 +730,35 @@
     showActive();
   }
 
+  // ---- PAN-OS version picker: every build named in the advisories, grouped by branch ----
+
+  var BUILD_ITEMS = [];
+  var panosCombo;
+
   function fillBuilds() {
     var seen = {};
+    function add(v) { var p = M.parseVersion(v); if (p) seen[v] = p; }
     advisories.forEach(function (a) {
-      (a.affectedList || []).forEach(function (s) {
-        var v = s.replace(/^(PAN-OS|Panorama)\s+/, "");
-        if (M.parseVersion(v)) seen[v] = M.parseVersion(v);
-      });
+      (a.affectedList || []).forEach(function (s) { add(s.replace(/^(PAN-OS|Panorama)\s+/, "")); });
+      (a.branches || []).forEach(function (b) { M.fixedTargets(b.fixed).forEach(function (t) { add(M.formatVersion(t.v)); }); });
     });
-    var builds = Object.keys(seen).sort(function (x, y) { return M.compareVersions(seen[y], seen[x]); });
-    $("panos-builds").innerHTML = builds.map(function (b) { return '<option value="' + esc(b) + '">'; }).join("");
+    BUILD_ITEMS = Object.keys(seen)
+      .sort(function (x, y) { return M.compareVersions(seen[y], seen[x]); })
+      .map(function (v) { return { value: v, label: v, group: "PAN-OS " + seen[v].branch }; });
+    panosCombo.refresh();
+  }
+
+  function initPanosCombo() {
+    panosCombo = Combo({
+      input: form.panos,
+      free: true,
+      items: function () { return BUILD_ITEMS; },
+      match: function (it, q) { return it.value.indexOf(q.replace(/^pan-?os\s*/, "")) === 0; }
+    });
   }
 
   fillHardware();
+  initPanosCombo();
   fillFeatureRows();
   devices = [newDevice()];
   activeId = devices[0].id;
@@ -735,11 +772,11 @@
       : l.state === "eos" ? "Supported until " + fmtDay(l.eol) : "End of sale " + fmtDay(l.eos));
     h.hidden = false;
   }
-  $("platform").addEventListener("change", function () {
+  function onPlatformChange() {
     applyDeviceKind($("platform").value);
     updateLifeHint();
     form.name.placeholder = defaultName(active(), $("platform").value);
-  });
+  }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
   form.addEventListener("change", function (e) {
