@@ -56,6 +56,12 @@ eq(M.evaluate(adv("CVE-2024-3400"), dev({ panos: "10.2.5" })).fix.version, "10.2
 eq(status("CVE-2024-5911", { panos: "10.2.3", platform: "Panorama" }), "affected", "5911 Panorama");
 eq(status("CVE-2024-5911", { panos: "10.2.3", platform: "PA-3400" }) !== "affected", true, "5911 firewall not affected");
 
+// Model-level platforms map to their series; M-Series counts as Panorama.
+eq(M.evalRange("< 9.1.3 on PA-7000 Series", v("9.1.2"), "PA-7080").status, "affected", "PA-7080 in PA-7000 series");
+eq(M.evalRange("< 11.2.8 on PA-7500", v("11.2.4"), "PA-1410").platformMismatch, true, "PA-1410 not PA-7500");
+eq(status("CVE-2024-5911", { panos: "10.2.3", platform: "M-600" }), "affected", "M-600 is Panorama");
+eq(status("CVE-2024-3400", { panos: "11.1.2-h2", platform: "M-600" }), "not-exposed", "Panorama has no GP gateway");
+
 // CVE-2025-0127: VM-Series only.
 eq(status("CVE-2025-0127", { panos: "10.2.8", platform: "PA-3400" }) !== "affected", true, "0127 not on hardware");
 eq(status("CVE-2025-0127", { panos: "10.2.8", platform: "VM-Series" }), "affected", "0127 VM-Series");
@@ -68,6 +74,19 @@ eq(status("CVE-2026-0229", { panos: "11.1.4" }) !== "unknown", true, "Firewall-p
 // CVE-2026-0265: GlobalProtect is one login surface, not a precondition.
 eq(M.requiresGlobalProtect(adv("CVE-2026-0265")), false, "0265 not GP-gated");
 eq(M.requiresGlobalProtect(adv("CVE-2024-3400")), true, "3400 GP-gated");
+
+// Security features resolve configuration preconditions.
+(function () {
+  var cas = adv("CVE-2026-0265");
+  eq(M.evaluate(cas, dev({ panos: "11.1.4-h7" })).status, "conditional", "CAS unknown -> conditional");
+  eq(M.evaluate(cas, dev({ panos: "11.1.4-h7", features: { cas: false } })).status, "not-exposed", "CAS off -> not exposed");
+  eq(M.evaluate(cas, dev({ panos: "11.1.4-h7", features: { cas: true, authPortal: true } })).status, "affected", "CAS + portal on -> affected");
+  var dec = adv("CVE-2026-0343");
+  eq(M.evaluate(dec, dev({ panos: "11.1.4-h7", content: "9200", features: { decryption: false } })).coverage.status, "no-decryption", "signature needs decryption");
+  eq(M.evaluate(dec, dev({ panos: "11.1.4-h7", content: "9200", features: { threatPrevention: false } })).coverage.status, "unlicensed", "no TP license");
+  eq(M.evaluate(dec, dev({ panos: "11.1.4-h7", content: "9200", features: { decryption: true } })).coverage.status, "covered", "covered with decryption");
+  eq(M.evaluate(adv("CVE-2025-0108"), dev({ panos: "11.1.4-h7", features: { mgmtExposed: true } })).risk, "elevated", "mgmt exposed");
+})();
 
 // Whole feed: every PAN-OS advisory evaluates without throwing, for several builds.
 ["8.1.20", "9.1.17", "10.1.14-h4", "10.2.9-h1", "11.1.4-h7", "11.2.4", "12.1.2"].forEach(function (b) {

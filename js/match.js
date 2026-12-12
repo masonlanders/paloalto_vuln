@@ -28,6 +28,8 @@
 
   // ---- Platform qualifiers ("< 10.2.4 on Panorama", "on PA-7000 Series", ...) ----
 
+  function isPanorama(platform) { return /^(Panorama|M-\d+)/i.test(String(platform || "")); }
+
   // PA-5450 -> 5400, PA-7050 -> 7000, PA-410 -> 400: model numbers collapse to their series.
   function paSeries(n) { return Math.floor(+n / 100) * 100; }
 
@@ -38,7 +40,7 @@
     var p = String(platform || "");
     var pm = /^PA-(\d+)/.exec(p);
     return names.some(function (n) {
-      if (n === "panorama" || /^m-/.test(n)) return p === "Panorama";
+      if (n === "panorama" || /^m-/.test(n)) return isPanorama(p);
       if (n === "vm-series") return p === "VM-Series";
       if (n === "cn-series") return p === "CN-Series";
       return !!pm && paSeries(n.slice(3)) === paSeries(pm[1]);
@@ -157,6 +159,46 @@
     return m ? +m[1] : null;
   }
 
+  // ---- Security features the user can answer (Yes / No / Unknown) ----
+
+  // Features that show up as preconditions in advisories' "required configuration" text.
+  var FEATURES = [
+    { key: "decryption", label: "SSL/TLS decryption", re: /decryption/i },
+    { key: "ipsec", label: "IPsec / IKE VPN", re: /\bIPSec\b|\bIKE(v[12])?\b/i },
+    { key: "authPortal", label: "Authentication Portal (Captive Portal)", re: /Authentication Portal|Captive Portal/i },
+    { key: "userId", label: "User-ID", re: /User-ID/i },
+    { key: "saml", label: "SAML authentication", re: /\bSAML\b/ },
+    { key: "cas", label: "Cloud Authentication Service", re: /Cloud Authentication Service|\bCAS\b/ },
+    { key: "clientless", label: "GlobalProtect Clientless VPN", re: /Clientless VPN/i },
+    { key: "dnsSecurity", label: "DNS Security", re: /DNS Security/i },
+    { key: "webProxy", label: "Web proxy", re: /web proxy|explicit proxy/i }
+  ];
+
+  function resolveFeatures(adv, f, out) {
+    var text = adv.configuration || "";
+    var needed = FEATURES.filter(function (x) { return x.re.test(text); });
+    if (!needed.length) return;
+    var off = needed.filter(function (x) { return f[x.key] === false; });
+    var on = needed.filter(function (x) { return f[x.key] === true; });
+    var names = function (xs) { return xs.map(function (x) { return x.label; }).join(", "); };
+    if (needed.length === 1 && off.length === 1) {
+      out.status = "not-exposed";
+      out.reasons = ["Requires " + off[0].label + ", which is not in use."];
+    } else if (off.length && /all of the following|following conditions/i.test(text)) {
+      out.status = "not-exposed";
+      out.reasons = ["Requires all listed conditions; " + names(off) + " not in use."];
+    } else if (on.length === needed.length) {
+      out.status = "affected";
+      out.reasons = ["Uses " + names(on) + ", which this advisory requires. Confirm the details under “Required configuration”."];
+    } else if (on.length) {
+      out.reasons.push("You use " + names(on) + ", mentioned in the required configuration.");
+    }
+  }
+
+  function isManagementIssue(adv) {
+    return /management (web )?interface/i.test((adv.title || "") + " " + (adv.problem || "").slice(0, 600));
+  }
+
   // ---- Remediation: pick the fixed build to upgrade to ----
 
   function fixedTargets(fixedText) {
@@ -195,7 +237,7 @@
   function evaluate(adv, device) {
     var v = parseVersion(device.panos);
     if (!v) throw new Error("Invalid PAN-OS version: " + device.panos);
-    var isPanorama = device.platform === "Panorama";
+    var onPanorama = isPanorama(device.platform);
 
     var rows = (adv.branches || []).filter(function (b) { return /^PAN-OS\b/.test(b.product.trim()); });
     if (!rows.length) return null;
@@ -254,7 +296,7 @@
     // 3) GlobalProtect requirement.
     var needsGP = (rangeRes && rangeRes.needsGP) || requiresGlobalProtect(adv);
     if (needsGP) {
-      if (isPanorama || device.globalprotect === false) {
+      if (onPanorama || device.globalprotect === false) {
         out.status = "not-exposed";
         out.reasons.push("Requires a GlobalProtect portal or gateway, which is not in use.");
         return out;
@@ -273,13 +315,28 @@
       out.reasons.push("Only exposed with a specific configuration; see “Required configuration”.");
     }
 
+    // 4b) Resolve configuration preconditions from the features the user answered.
+    if (out.status === "conditional") resolveFeatures(adv, device.features || {}, out);
+
+    // 4c) Management-interface issues: exposure of the interface is the main risk factor.
+    if (isManagementIssue(adv)) {
+      var mg = (device.features || {}).mgmtExposed;
+      if (mg === true) { out.risk = "elevated"; out.reasons.push("Management interface is reachable from untrusted networks: highest risk. Restrict access now."); }
+      else if (mg === false) { out.risk = "reduced"; out.reasons.push("Risk reduced: management access is restricted to trusted addresses."); }
+    }
+
     // 5) Content-version based signature coverage (a mitigation, not a fix).
     if (out.coverage) {
+      var f = device.features || {};
       var have = contentMajor(device.content);
       out.coverage.status = have == null ? "unknown" : (have >= out.coverage.minContent ? "covered" : "outdated");
+      if (f.threatPrevention === false) out.coverage.status = "unlicensed";
+      else if (out.coverage.needsDecryption && f.decryption === false) out.coverage.status = "no-decryption";
     }
     return out;
   }
+
+  function score(a) { var s = a.threatScore != null ? a.threatScore : a.baseScore; return s == null ? -1 : +s; }
 
   function evaluateAll(advisories, device) {
     var results = [];
@@ -291,13 +348,14 @@
     results.sort(function (a, b) {
       return (stOrder[a.result.status] - stOrder[b.result.status]) ||
         ((SEV_ORDER[a.adv.severity] ?? 9) - (SEV_ORDER[b.adv.severity] ?? 9)) ||
+        (score(b.adv) - score(a.adv)) ||
         String(b.adv.published).localeCompare(String(a.adv.published));
     });
     return results;
   }
 
   root.PanMatch = {
-    parseVersion: parseVersion, compareVersions: cmp, formatVersion: fmt,
+    parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, compareVersions: cmp, formatVersion: fmt,
     evalRange: evalRange, evaluate: evaluate, evaluateAll: evaluateAll,
     recommendFix: recommendFix, fixedTargets: fixedTargets, threatCoverage: threatCoverage,
     requiresGlobalProtect: requiresGlobalProtect, SEV_ORDER: SEV_ORDER

@@ -3,103 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PAN-OS Vulnerability Check</title>
+  <title>PAN-OS Advisory Check</title>
   <meta name="description" content="Check a Palo Alto Networks firewall or Panorama build against published PAN-OS security advisories, with remediation steps.">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23e5532d'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%232f5bd3'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <h1>PAN-OS vulnerability check</h1>
-      <p class="sub">Enter your device details to see which Palo Alto Networks security advisories apply to it, and how to fix them.
-        The check runs in your browser and nothing you enter is sent anywhere.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><path class="tick" d="m11 16 3.5 3.5L21 13"/></svg>
+        <span>PAN-OS Advisory Check</span>
+      </a>
+      <div class="topbar-meta">
+        <span id="data-chip" class="chip"><span class="dot"></span><span id="data-status">Loading advisories…</span></span>
+        <a class="ext" href="https://security.paloaltonetworks.com/" target="_blank" rel="noopener noreferrer">PSIRT advisories ↗</a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <form id="device-form" class="panel device-form" autocomplete="off">
-      <div class="field">
-        <label for="platform">Hardware series</label>
-        <select id="platform" name="platform" required>
-          <optgroup label="Current firewalls">
-            <option value="PA-400">PA-400 Series</option>
-            <option value="PA-1400">PA-1400 Series</option>
-            <option value="PA-3400" selected>PA-3400 Series</option>
-            <option value="PA-5400">PA-5400 Series</option>
-            <option value="PA-7500">PA-7500</option>
-          </optgroup>
-          <optgroup label="Earlier firewalls">
-            <option value="PA-200">PA-200 / PA-220</option>
-            <option value="PA-800">PA-800 Series</option>
-            <option value="PA-3000">PA-3000 Series</option>
-            <option value="PA-3200">PA-3200 Series</option>
-            <option value="PA-5000">PA-5000 Series</option>
-            <option value="PA-5200">PA-5200 Series</option>
-            <option value="PA-7000">PA-7000 Series</option>
-          </optgroup>
-          <optgroup label="Virtual and container">
-            <option value="VM-Series">VM-Series</option>
-            <option value="CN-Series">CN-Series</option>
-          </optgroup>
-          <optgroup label="Management">
-            <option value="Panorama">Panorama (M-Series or virtual)</option>
-          </optgroup>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="panos">PAN-OS version</label>
-        <input id="panos" name="panos" list="panos-builds" placeholder="e.g. 11.1.4-h7" required
-               pattern="\d+\.\d+\.\d+(-h\d+)?" inputmode="decimal" spellcheck="false">
-        <datalist id="panos-builds"></datalist>
-        <small class="hint">Shown under <em>Dashboard › General Information › Software Version</em>.</small>
-      </div>
-
-      <div class="field">
-        <label for="content">Applications &amp; Threats version <span class="opt">optional</span></label>
-        <input id="content" name="content" placeholder="e.g. 9183-10399" pattern="\d+(-\d+)?" spellcheck="false">
-        <small class="hint">Used to check Threat Prevention signature coverage.</small>
-      </div>
-
-      <fieldset class="field">
-        <legend>GlobalProtect portal or gateway configured?</legend>
-        <div class="seg">
-          <label><input type="radio" name="globalprotect" value="yes" checked><span>Yes</span></label>
-          <label><input type="radio" name="globalprotect" value="no"><span>No</span></label>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="card fleet-card">
+        <div class="card-head">
+          <h2 class="card-title">Firewalls</h2>
+          <button type="button" id="add-device" class="btn-add" title="Add another firewall">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add
+          </button>
         </div>
-      </fieldset>
-
-      <div class="actions">
-        <button type="submit" class="primary">Check advisories</button>
+        <ul id="device-list" class="device-list"></ul>
       </div>
-      <p id="form-error" class="form-error" role="alert" hidden></p>
-    </form>
 
-    <section id="results" aria-live="polite" hidden>
-      <div id="summary" class="summary"></div>
-      <div id="upgrade" class="panel upgrade"></div>
-
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Show">
-          <label><input type="checkbox" data-status="affected" checked> Affected</label>
-          <label><input type="checkbox" data-status="conditional" checked> Depends on configuration</label>
-          <label><input type="checkbox" data-status="unknown" checked> Needs manual review</label>
-          <label><input type="checkbox" data-status="not-exposed"> Not exposed</label>
+      <form id="device-form" class="card form-card" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="name">Name <span class="opt">optional</span></label>
+          <input id="name" name="name" placeholder="e.g. HQ edge" maxlength="40">
         </div>
-        <input id="search" type="search" placeholder="Filter by CVE or keyword" aria-label="Filter advisories">
-      </div>
 
-      <div id="list" class="list"></div>
-    </section>
-  </main>
+        <div class="field">
+          <label for="platform">Hardware model</label>
+          <select id="platform" name="platform" required></select>
+        </div>
 
-  <footer class="wrap site-footer">
-    <p id="data-status">Loading advisory data…</p>
-    <p>Advisory data comes from <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a> and refreshes daily.
-      This is an independent tool, not affiliated with Palo Alto Networks. Always confirm against the advisory itself before acting on a result.</p>
-  </footer>
+        <div class="field">
+          <label for="panos">PAN-OS version</label>
+          <input id="panos" name="panos" list="panos-builds" placeholder="11.1.4-h7" required
+                 inputmode="decimal" spellcheck="false" autocapitalize="off">
+          <datalist id="panos-builds"></datalist>
+          <small class="hint">Dashboard › General Information › Software Version</small>
+        </div>
+
+        <div class="field">
+          <label for="content">Apps &amp; Threats version <span class="opt">optional</span></label>
+          <input id="content" name="content" placeholder="9183-10399" spellcheck="false" autocapitalize="off">
+        </div>
+
+        <fieldset class="field">
+          <legend>GlobalProtect portal or gateway?</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="globalprotect" value="yes" checked><span>In use</span></label>
+            <label><input type="radio" name="globalprotect" value="no"><span>Not used</span></label>
+          </div>
+        </fieldset>
+
+        <details class="features" id="features">
+          <summary>
+            <span>Security features <span class="opt">optional</span></span>
+            <span id="features-count" class="opt"></span>
+          </summary>
+          <p class="hint">Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.</p>
+          <div id="feature-rows" class="feature-rows"></div>
+        </details>
+
+        <button type="submit" class="btn-primary">Check advisories</button>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <p class="privacy">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z"/></svg>
+          Runs entirely in your browser. Nothing you enter is sent anywhere.
+        </p>
+      </form>
+    </aside>
+
+    <main class="main">
+      <section id="intro">
+        <div class="hero">
+          <h1>Is your Palo Alto firewall exposed?</h1>
+          <p>Enter a device's model and PAN-OS build to see which published security advisories apply to it, which build fixes them,
+            and what to do in the meantime.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Latest critical and high PAN-OS advisories</h2>
+          </div>
+          <ul id="latest" class="latest"></ul>
+        </div>
+      </section>
+
+      <section id="results" aria-live="polite" hidden>
+        <div id="fleet" class="card fleet" hidden></div>
+        <h2 id="detail-title" class="section-title" hidden></h2>
+        <div id="summary" class="card summary"></div>
+        <div id="upgrade" class="card upgrade"></div>
+
+        <div class="toolbar">
+          <div id="filters" class="filters" role="group" aria-label="Show advisories"></div>
+          <div class="search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+            <input id="search" type="search" placeholder="Filter by CVE or keyword" aria-label="Filter advisories">
+          </div>
+        </div>
+
+        <div id="list" class="list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Advisory data comes from <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a> and refreshes every 6 hours.
+          This is an independent tool, not affiliated with Palo Alto Networks. Confirm results against the linked advisory before acting on them.</p>
+      </footer>
+    </main>
+  </div>
 
   <script src="js/match.js"></script>
   <script src="js/app.js"></script>
