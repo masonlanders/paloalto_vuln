@@ -7,7 +7,7 @@
   <meta name="description" content="Check a Palo Alto Networks firewall or Panorama build against published PAN-OS security advisories, with remediation steps.">
   <meta name="color-scheme" content="light dark">
   <!-- Only this site's own scripts and data; inline styles are needed for the severity bar widths. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="css/styles.css?v=__BUILD__">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23fa582d'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -169,6 +169,26 @@
       <div class="dialog-actions">
         <button value="cancel" class="btn-ghost" autofocus>Cancel</button>
         <button value="confirm" class="btn-danger">Remove</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="contact-dialog" class="dialog dialog-wide" aria-labelledby="contact-title">
+    <form id="contact-form" novalidate>
+      <div class="dialog-icon dialog-icon-accent" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
+      </div>
+      <h2 id="contact-title">Get help replacing this device</h2>
+      <p>Send a note and I'll get back to you about procuring a replacement. Your message is sent privately; nothing is stored on this site.</p>
+      <label class="dfield"><span>Your name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="dfield"><span>Your email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="dfield"><span>Company <span class="opt">optional</span></span><input name="company" maxlength="120" autocomplete="organization"></label>
+      <label class="dfield"><span>Message</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="contact-status" class="contact-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="contact-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" id="contact-send">Send</button>
       </div>
     </form>
   </dialog>

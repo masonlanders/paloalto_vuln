@@ -427,6 +427,17 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .dialog p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
 .dialog-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--bad-wash); color: var(--bad); }
 .dialog-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dialog-wide { width: min(460px, calc(100vw - 32px)); }
+.dialog-icon-accent { background: var(--accent-wash); color: var(--accent); }
+.dfield { display: grid; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+.dfield textarea { font: inherit; font-weight: 400; font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+.dfield textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-status { font-size: 0.86rem; }
+.contact-status.ok { color: var(--good); }
+.contact-status.err { color: var(--bad); }
+.notice .reach { display: block; margin-top: 6px; }
+.notice .reach button { font: inherit; font-weight: 650; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .btn-ghost, .btn-danger { font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; border-radius: 8px; padding: 8px 16px; }
 .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }

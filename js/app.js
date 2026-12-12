@@ -77,8 +77,60 @@
       eos: "<b>" + name + " is end of sale</b> since " + fmtDay(l.eos) + ". It stays supported until end of life on <b>" + fmtDay(l.eol) + "</b>; plan its replacement before then.",
       "eos-soon": "<b>" + name + " reaches end of sale on " + fmtDay(l.eos) + "</b>, and end of life on " + fmtDay(l.eol) + "."
     }[l.state];
+    var kind = M.isPanorama(platformForMatch(model)) ? "Panorama appliance" : "firewall";
+    var reach = CONTACT_KEY
+      ? '<span class="reach">If you need assistance procuring a new ' + kind + ', please <button type="button" data-contact="' + esc(model) + '">reach out</button>.</span>'
+      : "";
     return '<div class="notice notice-' + l.state + '"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg><p>' + msg +
-      ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a></p></div>';
+      ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a>' + reach + "</p></div>";
+  }
+
+  // ---- "reach out" contact form for end-of-sale / end-of-life hardware ----
+  // Messages go through Web3Forms, which forwards them by email; the destination address is
+  // stored with Web3Forms and never appears on this site. The access key is public by design.
+  var CONTACT_KEY = "";
+  var CONTACT_URL = "https://api.web3forms.com/submit";
+
+  function openContact(model) {
+    var f = $("contact-form"), l = lifecycle(model);
+    f.reset();
+    var st = $("contact-status"); st.hidden = true; st.className = "contact-status";
+    $("contact-send").disabled = false;
+    f.message.value = "I'd like help replacing my " + labelFor(model) +
+      (l ? " (" + (l.state === "eol" ? "end of life " + fmtDay(l.eol) : "end of sale " + fmtDay(l.eos)) + ")" : "") + ".";
+    f.dataset.model = model;
+    $("contact-dialog").showModal();
+    f.name.focus();
+  }
+
+  function sendContact(e) {
+    e.preventDefault();
+    var f = $("contact-form"), st = $("contact-status");
+    if (f.botcheck.checked) return;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    var body = {
+      access_key: CONTACT_KEY,
+      subject: "PAN-OS Advisory Check: replacement help for " + labelFor(f.dataset.model || ""),
+      from_name: "PAN-OS Advisory Check",
+      name: f.name.value.trim(),
+      email: f.email.value.trim(),
+      company: f.company.value.trim(),
+      device: labelFor(f.dataset.model || ""),
+      message: f.message.value.trim()
+    };
+    $("contact-send").disabled = true;
+    st.hidden = false; st.className = "contact-status"; st.textContent = "Sending…";
+    fetch(CONTACT_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+      .then(function (ok) {
+        if (!ok) throw new Error("send failed");
+        st.className = "contact-status ok"; st.textContent = "Thanks, your message was sent. You'll hear back by email.";
+        setTimeout(function () { $("contact-dialog").close(); }, 2200);
+      })
+      .catch(function () {
+        st.className = "contact-status err"; st.textContent = "Couldn't send right now. Please try again in a moment.";
+        $("contact-send").disabled = false;
+      });
   }
 
   function fmtDay(ymd) {
@@ -876,6 +928,12 @@
   initPanosCombo();
   initContentCombo();
   fillFeatureRows();
+  $("contact-form").addEventListener("submit", sendContact);
+  $("contact-cancel").addEventListener("click", function () { $("contact-dialog").close(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-contact]");
+    if (b) openContact(b.getAttribute("data-contact"));
+  });
   $("feature-filter").addEventListener("input", filterFeatureRows);
   $("feature-relevant").addEventListener("change", function () { relevantTouched = true; filterFeatureRows(); });
   devices = [newDevice()];
