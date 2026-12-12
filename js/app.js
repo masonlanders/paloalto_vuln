@@ -88,7 +88,7 @@
   // ---- "reach out" contact form for end-of-sale / end-of-life hardware ----
   // Messages go through Web3Forms, which forwards them by email; the destination address is
   // stored with Web3Forms and never appears on this site. The access key is public by design.
-  var CONTACT_KEY = "";
+  var CONTACT_KEY = "990a868a-d0fe-4e99-8371-a0d423540419";
   var CONTACT_URL = "https://api.web3forms.com/submit";
 
   function openContact(model) {
