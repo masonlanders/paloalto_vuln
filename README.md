@@ -20,7 +20,7 @@ Not affiliated with Palo Alto Networks. Always confirm a result against the link
 - **New since your last visit:** badges and a filter for advisories published or updated since you last checked.
 - **Export:** copy a plain-text summary for a ticket, download a CSV of open advisories for every device, or print a clean report (or save it as PDF).
 - **CVE lookup:** enter a CVE or advisory ID to see whether each of your devices is affected, plus the affected and fixed versions per branch.
-- **Latest critical and high advisories**, marked against your devices ("Affects 2 of 3", "Not affected").
+- **Notification bar** with the latest critical and high advisories and their announced dates, marked against your devices ("Affects 2 of 3", "Not affected").
 - **Report a problem:** each result has a "Report a wrong result" link; the footer has general contact.
 
 ## Privacy

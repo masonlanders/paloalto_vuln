@@ -38,6 +38,17 @@
     </div>
   </header>
 
+  <section id="alerts" class="alerts" aria-label="Latest critical and high PAN-OS advisories" hidden>
+    <div class="alerts-inner">
+      <div class="alerts-head">
+        <span class="alerts-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8 1.3 13.6h13.4z"/><path d="M8 6.2v3.3M8 11.6v.4"/></svg></span>
+        <h2>Latest critical and high PAN-OS advisories</h2>
+        <span id="alerts-scope" class="alerts-scope"></span>
+      </div>
+      <ul id="alerts-list" class="alerts-list"></ul>
+    </div>
+  </section>
+
   <div class="layout">
     <aside class="sidebar">
       <div class="card fleet-card">
@@ -139,18 +150,11 @@
           </ol>
           <p id="hero-sync" class="hero-sync"></p>
         </div>
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Latest critical and high PAN-OS advisories</h2>
-          </div>
-          <ul id="latest" class="latest"></ul>
-        </div>
       </section>
 
       <section id="results" aria-live="polite" hidden>
         <div id="print-head" class="print-head"></div>
         <div id="fleet" class="card fleet" hidden></div>
-        <div id="latest-fleet" class="card latest-fleet" hidden></div>
         <h2 id="detail-title" class="section-title" hidden></h2>
         <section id="overview" class="card overview" aria-label="Recommended action and advisory summary">
           <div id="upgrade" class="upgrade"></div>

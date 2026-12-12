@@ -650,15 +650,19 @@
     if (!q) $("lookup-q").focus();
   }
 
-  // ---- latest critical/high advisories, measured against the device list ----
-  function renderLatestFleet() {
+  // ---- notification bar: latest critical/high advisories, measured against the device list ----
+  function renderAlerts() {
+    var el = $("alerts");
+    if (!advisories.length) { el.hidden = true; return; }
     var checked = devices.filter(function (d) { return results[d.id]; });
-    var el = $("latest-fleet");
-    if (!checked.length) { el.hidden = true; return; }
-    var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; }).slice(0, 5);
-    el.innerHTML = '<div class="card-head"><h2 class="card-title">Latest critical and high advisories</h2><span class="opt">vs. your ' +
-      (checked.length === 1 ? "device" : checked.length + " devices") + "</span></div>" +
-      '<ul class="latest">' + items.map(function (a) {
+    var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; })
+      .sort(function (x, y) { return (y.published || "").localeCompare(x.published || ""); }).slice(0, 5);
+    $("alerts-scope").textContent = checked.length
+      ? "Checked against your " + (checked.length === 1 ? "device" : checked.length + " devices")
+      : "Add a device to see which affect you";
+    $("alerts-list").innerHTML = items.map(function (a) {
+      var tag = "";
+      if (checked.length) {
         var aff = 0, dep = 0;
         checked.forEach(function (d) {
           var r = results[d.id].filter(function (x) { return x.adv.id === a.id; })[0];
@@ -666,13 +670,16 @@
           if (r.result.status === "affected") aff++;
           else if (r.result.status === "conditional" || r.result.status === "unknown") dep++;
         });
-        var tag = aff ? '<span class="lf lf-bad">Affects ' + (checked.length === 1 ? "this device" : aff + " of " + checked.length) + "</span>"
+        tag = aff ? '<span class="lf lf-bad">Affects ' + (checked.length === 1 ? "this device" : aff + " of " + checked.length) + "</span>"
           : dep ? '<span class="lf lf-warn">Depends on config' + (checked.length > 1 ? " · " + dep : "") + "</span>"
           : '<span class="lf lf-ok">Not affected</span>';
-        return "<li>" + sevBadge(a.severity, advScore(a)) +
-          '<a class="id" href="#" data-lookup="' + esc(a.id) + '">' + esc(a.id) + "</a>" +
-          '<span class="t" title="' + esc(a.title) + '">' + esc(a.title) + "</span>" + tag + "</li>";
-      }).join("") + "</ul>";
+      }
+      return "<li>" + sevBadge(a.severity, advScore(a)) +
+        '<a class="id" href="#" data-lookup="' + esc(a.id) + '" title="Check this advisory against your devices">' + esc(a.id) + "</a>" +
+        '<span class="t" title="' + esc(a.title) + '">' + esc(String(a.title || "").trim()) + "</span>" +
+        '<span class="d">Announced ' + fmtDate(a.published) + "</span>" +
+        '<span class="tagcell">' + tag + "</span></li>";
+    }).join("");
     el.hidden = false;
   }
 
@@ -1194,15 +1201,7 @@
       : '<p class="empty">Nothing matches these filters.</p>';
   }
 
-  function renderLatest() {
-    var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; }).slice(0, 6);
-    $("latest").innerHTML = items.map(function (a) {
-      return "<li>" + sevBadge(a.severity, advScore(a)) +
-        '<a class="id" href="#" data-lookup="' + esc(a.id) + '" title="Check this advisory against your devices">' + esc(a.id) + "</a>" +
-        '<span class="t" title="' + esc(a.title) + '">' + esc(a.title) + "</span>" +
-        '<span class="d">' + fmtDate(a.published) + "</span></li>";
-    }).join("");
-  }
+
 
   // ---------- data freshness ----------
 
@@ -1239,7 +1238,7 @@
     var d = active();
     renderDeviceList();
     renderFleet();
-    renderLatestFleet();
+    renderAlerts();
     var r = results[d.id];
     if (!r) { $("results").hidden = !Object.keys(results).length; $("intro").hidden = !$("results").hidden;
       $("overview").hidden = true;
@@ -1533,7 +1532,7 @@
         .catch(function () { /* local copy without a sync record */ });
       fillBuilds();
       fillContent();
-      renderLatest();
+      renderAlerts();
       var loaded = load();
       if (loaded.length) {
         devices = loaded;
