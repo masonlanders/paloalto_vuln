@@ -20,7 +20,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 object IDs, which actions/checkout can't fetch; plain git can.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Fetch advisories
         run: python3 scripts/fetch_advisories.py
