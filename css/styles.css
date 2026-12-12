@@ -41,8 +41,35 @@
   -webkit-font-smoothing: antialiased;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --sunken: #141414;
+  --ink: #f4f4f3;
+  --ink-2: #bdbdbb;
+  --ink-3: #8e8e8c;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #fa582d;
+  --accent-ink: #ffffff;
+  --accent-wash: #221e1c;
+  --focus: #ff7a52;
+  --bar: #000000;
+  --sev-low: #9aa3ad;
+  --sev-info: #5d636b;
+  --good: #53c556;
+  --good-wash: #15291a;
+  --bad: #ff7a92;
+  --bad-wash: #33161d;
+  --warn-ink: #fbcb5c;
+  --warn-wash: #33280f;
+  --shadow: none;
+}
+:root[data-theme="light"] { color-scheme: light; }
+/* Before theme.js runs (or without it), follow the system setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #0f0f0f;
     --surface: #1a1a1a;
     --sunken: #141414;
@@ -569,6 +596,13 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 /* ---------- CVE lookup ---------- */
 .lookup-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--bar-ink); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .lookup-btn:hover { border-color: var(--brand); color: #fff; }
+.theme-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; cursor: pointer; color: var(--bar-ink); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px; }
+.theme-btn:hover { border-color: var(--brand); color: #fff; }
+.theme-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-btn .moon { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .moon { display: block; }
 .lookup-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .dialog-lookup { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 64px); }
 .lookup-wrap { padding: 22px 24px 24px; display: grid; gap: 14px; }
