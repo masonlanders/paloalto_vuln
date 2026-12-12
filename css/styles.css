@@ -52,7 +52,7 @@
   --line: rgba(255, 255, 255, 0.10);
   --line-strong: rgba(255, 255, 255, 0.18);
   --accent: #fa582d;
-  --accent-ink: #ffffff;
+  --accent-ink: #141414;
   --accent-wash: #221e1c;
   --focus: #ff7a52;
   --bar: #000000;
@@ -79,7 +79,7 @@
     --line: rgba(255, 255, 255, 0.10);
     --line-strong: rgba(255, 255, 255, 0.18);
     --accent: #fa582d;
-    --accent-ink: #ffffff;
+    --accent-ink: #141414;
     --accent-wash: #221e1c;
     --focus: #ff7a52;
     --bar: #000000;
