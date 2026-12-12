@@ -174,9 +174,15 @@
   }
 
   function sevClass(sev) { return "sev-" + String(sev || "none").toLowerCase(); }
+  var SEV_SHORT = { INFORMATIONAL: "Info", NONE: "None" };
+
   function sevBadge(sev, score) {
-    return '<span class="sev ' + sevClass(sev) + '">' + esc(sev ? sev.charAt(0) + sev.slice(1).toLowerCase() : "n/a") +
-      (score != null ? ' <span class="score">' + esc(Number(score).toFixed(1)) + "</span>" : "") + "</span>";
+    var label = sev ? (SEV_SHORT[sev] || sev.charAt(0) + sev.slice(1).toLowerCase()) : "n/a";
+    // A 0.0 score (informational notices) says nothing, so it's left off.
+    var showScore = score != null && Number(score) > 0;
+    return '<span class="sev ' + sevClass(sev) + '" title="' + esc(sev ? cap(sev) : "") + (showScore ? " · CVSS " + esc(Number(score).toFixed(1)) : "") + '">' +
+      '<span class="sev-label">' + esc(label) + "</span>" +
+      (showScore ? ' <span class="score">' + esc(Number(score).toFixed(1)) + "</span>" : "") + "</span>";
   }
   // Palo Alto's severity label follows the CVSS-BT (threat) score; fall back to the base score.
   function advScore(a) { return a.threatScore != null ? a.threatScore : a.baseScore; }
