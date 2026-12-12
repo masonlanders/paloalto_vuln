@@ -344,8 +344,17 @@ pre.solution {
 .features > summary > span:first-child { flex: 1; }
 .features .hint { display: block; margin: 0 0 8px; }
 .feature-rows { display: grid; gap: 2px; padding-bottom: 10px; }
+.feature-tools { display: grid; gap: 8px; margin-bottom: 6px; }
+.feature-tools input[type="search"] { font-size: 0.84rem; padding: 6px 10px; }
+.switch { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-2); cursor: pointer; }
+.switch input { width: auto; margin: 0; accent-color: var(--accent); }
+.switch.disabled { opacity: 0.55; cursor: default; }
+.fgroup { display: grid; align-content: start; }
+.fgroup-title { margin: 10px 0 2px; font-size: 0.68rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); }
+.fcount { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent-wash); color: var(--accent); font-size: 0.68rem; font-weight: 650; line-height: 1.5; vertical-align: 1px; }
+.feature-empty { margin: 4px 0 10px; }
 .frow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
-.frow:first-child { border-top: 0; }
+.fgroup-title + .frow { border-top: 0; }
 .frow[hidden], .field[hidden] { display: none; }
 .flabel { font-size: 0.84rem; color: var(--ink); line-height: 1.3; }
 .flabel small { display: block; margin-top: 1px; color: var(--ink-3); font-size: 0.74rem; }
@@ -469,6 +478,12 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .action .alt { background: var(--surface); border: 0; }
 .action .sub { border-top-color: color-mix(in srgb, var(--accent) 18%, transparent); }
 .summary .eyebrow { margin-bottom: -8px; }
+/* One card: action on top, what applies below, lifecycle notice last. */
+.overview { display: grid; gap: 0; padding: 0; overflow: hidden; }
+.overview > .upgrade { padding: 22px 22px 20px; }
+.overview > .summary { padding: 20px 22px 22px; border-top: 1px solid var(--line); }
+.overview > .life-note { padding: 0 22px 22px; }
+.overview > .life-note:empty { display: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {

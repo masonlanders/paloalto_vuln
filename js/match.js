@@ -165,42 +165,150 @@
   // ---- Security features the user can answer (Yes / No / Unknown) ----
 
   // Features that show up as preconditions in advisories' "required configuration" text.
-  var FEATURES = [
-    { key: "decryption", label: "SSL/TLS decryption", re: /decryption/i },
-    { key: "ipsec", label: "IPsec / IKE VPN", re: /\bIPSec\b|\bIKE(v[12])?\b/i },
-    { key: "pqc", label: "Post-quantum (PQC) ciphers on IKEv2 tunnels", hint: "Any PQC algorithm in an IKE crypto profile",
-      re: /post[- ]quantum|\bPQC\b/i, implies: "ipsec" },
-    { key: "authPortal", label: "Authentication Portal (Captive Portal)", re: /Authentication Portal|Captive Portal/i },
-    { key: "userId", label: "User-ID", re: /User-ID/i },
-    { key: "saml", label: "SAML authentication", re: /\bSAML\b/ },
-    { key: "cas", label: "Cloud Authentication Service", re: /Cloud Authentication Service|\bCAS\b/ },
-    { key: "clientless", label: "GlobalProtect Clientless VPN", re: /Clientless VPN/i },
-    { key: "dnsSecurity", label: "DNS Security", re: /DNS Security/i },
-    { key: "webProxy", label: "Web proxy", re: /web proxy|explicit proxy/i }
+  //   group     panel section in the form
+  //   pano      also asked for Panorama; panoOnly: asked only for Panorama
+  //   gp        a GlobalProtect sub-option (settles GlobalProtect advisories that need more than GP)
+  //   implies   a more specific feature that stands in for a broader one
+  //   neg       text that means the advisory needs the feature turned OFF ("GTP Security disabled")
+  //   skip      text that means the mention is not a precondition
+  var GROUPS = [
+    { key: "vpn", label: "VPN & remote access" },
+    { key: "auth", label: "Authentication & identity" },
+    { key: "inspect", label: "Inspection & security services" },
+    { key: "net", label: "Networking & routing" },
+    { key: "mgmt", label: "Management & logging" }
   ];
 
-  function resolveFeatures(adv, f, out) {
-    var text = adv.configuration || "";
-    var needed = FEATURES.filter(function (x) { return x.re.test(text); });
+  // CVE-2026-0342 lists every service a SAML profile can be attached to; only SAML itself is required.
+  var SAML_ANY = /in use by any authentication-enabled service/i;
+
+  var FEATURES = [
+    // VPN & remote access
+    { key: "ipsec", group: "vpn", label: "IPsec / IKE VPN tunnels", re: /\bIPSec\b|\bIKE(v[12])?\b|Site-to-Site VPN/i, skip: /Enable IPSec/ },
+    // Answered by the GlobalProtect question, not a row of its own.
+    { key: "globalprotect", hidden: true, label: "GlobalProtect portal or gateway", re: /GlobalProtect (Portal|Gateway)/i, skip: SAML_ANY },
+    { key: "pqc", group: "vpn", label: "Post-quantum (PQC) ciphers on IKEv2 tunnels", hint: "Any PQC algorithm in an IKE crypto profile",
+      re: /post[- ]quantum|\bPQC\b/i, implies: "ipsec" },
+    { key: "ikeCert", group: "vpn", label: "IKE certificate auth with CRL/OCSP checking", hint: "IKE gateway with a certificate profile that checks revocation",
+      re: /CRL or OCSP|OCSP revocation/i, implies: "ipsec" },
+    { key: "aesCcm", group: "vpn", label: "AES-128-CCM in an IPsec crypto profile", re: /AES-128-CCM/, implies: "ipsec" },
+    { key: "lsvpn", group: "vpn", label: "Large Scale VPN (LSVPN) satellites", re: /\bLSVPN\b|Large Scale VPN/i },
+    { key: "clientless", group: "vpn", label: "GlobalProtect Clientless VPN", re: /Clientless VPN/i, skip: SAML_ANY },
+    { key: "gpThirdParty", group: "vpn", gp: true, label: "Third-party VPN clients on GlobalProtect", re: /third-party VPN clients/i, implies: "globalprotect" },
+    { key: "gpCookies", group: "vpn", gp: true, label: "GlobalProtect authentication override cookies", re: /authentication override cookies|cookie for authentication override/i, implies: "globalprotect" },
+    { key: "gpClientCert", group: "vpn", gp: true, label: "GlobalProtect client certificate authentication", re: /client certificate (authentication|verification)/i, implies: "globalprotect" },
+    { key: "gpSslVpn", group: "vpn", gp: true, label: "GlobalProtect SSL VPN tunnel mode or fallback", re: /SSL VPN (either )?as a fallback|SSL VPN fallback/i, implies: "globalprotect" },
+    { key: "gpPasscode", group: "vpn", gp: true, label: "GlobalProtect app disable/disconnect passcode", re: /Allow with Passcode/i, implies: "globalprotect" },
+    { key: "gpLocalNet", group: "vpn", gp: true, label: "GlobalProtect split tunnel: local network access", re: /direct access to the local network/i, implies: "globalprotect" },
+    { key: "sdwan", group: "vpn", label: "SD-WAN with Direct Internet Access", re: /SD-WAN Interface Profile/i },
+    { key: "macsec", group: "vpn", label: "NGFW cluster with MACsec (PA-7500)", re: /\bMACsec\b/ },
+
+    // Authentication & identity
+    { key: "authPortal", group: "auth", label: "Authentication Portal (Captive Portal)", re: /Authentication Portal|Captive Portal/i, implies: "userId", skip: SAML_ANY },
+    { key: "userId", group: "auth", label: "User-ID", re: /User-ID/i, skip: SAML_ANY },
+    { key: "tsa", group: "auth", label: "User-ID Terminal Server Agent", re: /Terminal Server Agent/i, implies: "userId" },
+    { key: "ntlm", group: "auth", label: "NTLM authentication", re: /\bNTLM\b/, implies: "userId" },
+    { key: "cie", group: "auth", label: "Cloud Identity Engine", re: /Cloud Identity Engine/i },
+    { key: "saml", group: "auth", pano: true, label: "SAML authentication", re: /\bSAML\b/ },
+    { key: "cas", group: "auth", pano: true, label: "Cloud Authentication Service", re: /Cloud Authentication Service|\bCAS\b/ },
+    { key: "radius", group: "auth", pano: true, label: "RADIUS authentication", hint: "Including CHAP or PAP", re: /\bRADIUS\b/ },
+    { key: "mfa", group: "auth", pano: true, label: "Multi-factor authentication (MFA)", re: /Multi-Factor Authentication|\bMFA\b/i },
+    { key: "scep", group: "auth", label: "SCEP certificate profile", re: /\bSCEP\b/, skip: /do not need to have explicitly configured SCEP/i },
+    { key: "hsm", group: "auth", pano: true, label: "Hardware Security Module (Luna HSM)", re: /Hardware Security Module|\bHSM\b/ },
+
+    // Inspection & security services
+    { key: "decryption", group: "inspect", label: "SSL/TLS decryption", hint: "Forward proxy or inbound inspection", re: /decrypt|SSL Forward Proxy|SSL Inbound Inspection/i },
+    { key: "decryptExclusions", group: "inspect", label: "Predefined decryption exclusions", re: /Decryption Exclusions/i, implies: "decryption" },
+    { key: "http2", group: "inspect", pano: true, label: "HTTP/2 inspection or HTTP/2 support", re: /HTTP\/2/ },
+    { key: "dnsSecurity", group: "inspect", label: "DNS Security", re: /DNS Security/i },
+    { key: "webProxy", group: "inspect", label: "Web proxy (explicit or transparent)", re: /web proxy|explicit proxy|URL proxy/i },
+    { key: "urlFiltering", group: "inspect", label: "URL Filtering profiles in security rules", re: /URL Filtering profile/i },
+    { key: "urlCustom", group: "inspect", label: "Custom URL categories, EDLs or URL response pages",
+      re: /URL filtering is enabled with customized response|custom URL Filtering HTML response|custom URL category|External Dynamic List/i, implies: "urlFiltering" },
+    { key: "wildfire", group: "inspect", label: "WildFire", re: /WildFire services/i },
+    { key: "gtp", group: "inspect", label: "GTP Security", re: /GTP security/i, neg: /GTP Security (is )?disabled/i },
+    { key: "sctp", group: "inspect", label: "SCTP Security", re: /\bSCTP\b/ },
+
+    // Networking & routing
+    { key: "dnsProxy", group: "net", label: "DNS Proxy", re: /DNS Proxy/i },
+    { key: "ipv6", group: "net", label: "IPv6 on any interface", re: /IPv6/ },
+    { key: "ospfv3", group: "net", label: "OSPFv3 routing", re: /OSPFv3/, implies: "ipv6" },
+    { key: "bgp", group: "net", label: "BGP routing", re: /\bBGP\b/ },
+    { key: "lldp", group: "net", label: "LLDP", re: /\bLLDP\b/ },
+
+    // Management & logging
+    { key: "xmlApi", group: "mgmt", pano: true, label: "XML API access", re: /XML API/ },
+    { key: "telnet", group: "mgmt", pano: true, label: "Telnet service", re: /Telnet service/i },
+    { key: "sshCiphers", group: "mgmt", pano: true, label: "SSH with CHACHA20-POLY1305 or ETM ciphers", re: /CHACHA20|Encrypt-then-MAC/i },
+    { key: "fips", group: "mgmt", pano: true, label: "FIPS-CC mode", re: /FIPS-CC/, neg: /non-FIPS-CC/i },
+    { key: "customRole", group: "mgmt", pano: true, label: "Custom admin roles", re: /custom role/i },
+    { key: "logForwarding", group: "mgmt", pano: true, label: "Log forwarding", re: /log forwarding/i },
+    { key: "syslogAfterChange", group: "mgmt", pano: true, label: "after-change-detail field in custom syslog", re: /after-change-detail/i, implies: "logForwarding" },
+    { key: "schedExport", group: "mgmt", pano: true, label: "Scheduled configuration exports", re: /scheduled configuration export/i },
+    { key: "sysProxy", group: "mgmt", pano: true, label: "System proxy server for updates", re: /system proxy server/i },
+    { key: "dynUpdates", group: "mgmt", pano: true, label: "Dynamic updates direct from the update server", hint: "Not only content pushed from Panorama", re: /dynamic updates from an update server/i },
+    { key: "collectorGroup", group: "mgmt", pano: true, panoOnly: true, label: "Log Collector / Collector Group", re: /Collector Group/i },
+    { key: "panoCustomCert", group: "mgmt", pano: true, panoOnly: true, label: "Custom certificate auth with managed firewalls",
+      re: /custom certificate authentication/i, neg: /not applicable when custom certificate authentication/i }
+  ];
+
+  // "One or more of", "either", "any of the following", or numbered/bulleted items joined by "or".
+  var OR_RE = /\beither\b|one or more of the following|any of the following|\bor\s*(\d+\.|\*)|\w,\s+or\s+\w/i;
+  // Verification steps that follow the conditions mention menus and features that are not requirements.
+  var STEPS_RE = /\b(To (check|verify|determine)|You (can|should) (verify|check|determine|find)|Follow these steps|Use the following steps|Navigate to)\b/;
+
+  function conditionText(adv) {
+    var t = adv.configuration || "";
+    var m = STEPS_RE.exec(t);
+    return m && m.index > 40 ? t.slice(0, m.index) : t;
+  }
+  var AND_RE = /all of the following|all three of the following|both of the following/i;
+
+  /** Features an advisory's required-configuration text depends on, most specific first. */
+  function featuresFor(adv) {
+    var text = conditionText(adv);
+    if (!hasSpecialConfiguration(adv)) return [];
+    var needed = FEATURES.filter(function (x) { return x.re.test(text) && !(x.skip && x.skip.test(text)); });
     // A more specific feature stands in for the one it implies (PQC tunnels are IKE tunnels).
     var implied = needed.map(function (x) { return x.implies; }).filter(Boolean);
-    needed = needed.filter(function (x) { return implied.indexOf(x.key) === -1; });
-    if (!needed.length) return;
-    var off = needed.filter(function (x) { return f[x.key] === false; });
-    var on = needed.filter(function (x) { return f[x.key] === true; });
-    var names = function (xs) { return xs.map(function (x) { return x.label; }).join(", "); };
-    if (needed.length === 1 && off.length === 1) {
+    return needed.filter(function (x) { return implied.indexOf(x.key) === -1; });
+  }
+
+  /**
+   * Settle a configuration-dependent advisory from the user's answers.
+   * Returns "settled" when the answers decided it, else "open".
+   */
+  function resolveFeatures(adv, f, out, only) {
+    var text = conditionText(adv);
+    var needed = featuresFor(adv);
+    if (only) needed = needed.filter(only);
+    if (!needed.length) return "none";
+    // For an inverted requirement ("GTP Security disabled") the exposing answer is No.
+    var exposing = function (x) { var v = f[x.key]; if (v == null) return null; return x.neg && x.neg.test(text) ? !v : v; };
+    var off = needed.filter(function (x) { return exposing(x) === false; });
+    var on = needed.filter(function (x) { return exposing(x) === true; });
+    var label = function (x) { return x.neg && x.neg.test(text) ? x.label + " turned off" : x.label; };
+    var names = function (xs) { return xs.map(label).join(", "); };
+    var isOr = OR_RE.test(text) && !AND_RE.test(text);
+    if (off.length === needed.length) {
       out.status = "not-exposed";
-      out.reasons = ["Requires " + off[0].label + ", which is not in use."];
-    } else if (off.length && /all of the following|following conditions/i.test(text)) {
+      out.reasons = [needed.length === 1
+        ? "Requires " + label(off[0]) + ", which does not match this device."
+        : "Requires " + names(off) + (isOr ? "; none" : "; these") + " do not match this device."];
+      return "settled";
+    }
+    if (off.length && !isOr) {
       out.status = "not-exposed";
-      out.reasons = ["Requires all listed conditions; " + names(off) + " not in use."];
-    } else if (on.length === needed.length) {
+      out.reasons = ["Requires all listed conditions; " + names(off) + " does not match this device."];
+      return "settled";
+    }
+    if (on.length === needed.length || (isOr && on.length)) {
       out.status = "affected";
       out.reasons = ["Uses " + names(on) + ", which this advisory requires. Confirm the details under “Required configuration”."];
-    } else if (on.length) {
-      out.reasons.push("You use " + names(on) + ", mentioned in the required configuration.");
+      return "settled";
     }
+    if (on.length) out.reasons.push("You use " + names(on) + ", mentioned in the required configuration.");
+    return "open";
   }
 
   function isManagementIssue(adv) {
@@ -359,7 +467,17 @@
     }
 
     // 4b) Resolve configuration preconditions from the features the user answered.
-    if (out.status === "conditional") resolveFeatures(adv, device.features || {}, out);
+    var feats = Object.assign({}, device.features || {});
+    feats.globalprotect = onPanorama ? false : device.globalprotect === false ? false : device.globalprotect === true ? true : undefined;
+    if (out.status === "conditional") resolveFeatures(adv, feats, out);
+    else if (needsGP && out.status === "affected") {
+      // GlobalProtect is in use; some advisories also need a specific GlobalProtect option.
+      var extra = function (x) { return x.key !== "globalprotect"; };
+      if (featuresFor(adv).filter(extra).length && resolveFeatures(adv, feats, out) === "open") {
+        out.status = "conditional";
+        out.reasons.push("Also needs other configuration; see “Required configuration”.");
+      }
+    }
 
     // 4c) Management-interface issues: exposure of the interface is the main risk factor.
     if (isManagementIssue(adv)) {
@@ -398,7 +516,7 @@
   }
 
   root.PanMatch = {
-    parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, applicability: applicability, compareVersions: cmp, formatVersion: fmt,
+    parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, GROUPS: GROUPS, featuresFor: featuresFor, applicability: applicability, compareVersions: cmp, formatVersion: fmt,
     evalRange: evalRange, evaluate: evaluate, evaluateAll: evaluateAll,
     recommendFix: recommendFix, fixedTargets: fixedTargets, threatCoverage: threatCoverage,
     requiresGlobalProtect: requiresGlobalProtect, SEV_ORDER: SEV_ORDER

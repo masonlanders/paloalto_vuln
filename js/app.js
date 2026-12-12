@@ -214,12 +214,15 @@
   var nextId = 1;
 
   // Panorama manages firewalls but passes no traffic: only admin-access questions apply to it.
-  var PANORAMA_FEATURES = ["saml", "cas"];
-
   var FEATURE_ROWS = [
-    { key: "threatPrevention", label: "Threat Prevention subscription", hint: "Needed for signature-based protection" },
-    { key: "mgmtExposed", label: "Management interface reachable from untrusted networks", hint: "Internet or user networks, not just an admin subnet", panorama: true }
-  ].concat(M.FEATURES.map(function (f) { return { key: f.key, label: f.label, hint: f.hint, panorama: PANORAMA_FEATURES.indexOf(f.key) !== -1 }; }));
+    { key: "threatPrevention", group: "general", label: "Threat Prevention subscription", hint: "Needed for signature-based protection" },
+    { key: "mgmtExposed", group: "general", label: "Management interface reachable from untrusted networks", hint: "Internet or user networks, not just an admin subnet", panorama: true }
+  ].concat(M.FEATURES.filter(function (f) { return !f.hidden; }).map(function (f) {
+    return { key: f.key, group: f.group, label: f.label, hint: f.hint, panorama: !!f.pano, panoOnly: !!f.panoOnly };
+  }));
+  var FEATURE_GROUPS = [{ key: "general", label: "General" }].concat(M.GROUPS);
+  var relevantFeatures = {};   // feature key -> number of open advisories for the active device
+  var relevantTouched = false; // the user changed the "only what affects this device" switch
 
   function isPanoramaModel(platform) { return M.isPanorama(platformForMatch(platform)); }
 
@@ -227,13 +230,56 @@
   function applyDeviceKind(platform) {
     var pano = isPanoramaModel(platform);
     document.querySelectorAll("[data-firewall-only]").forEach(function (el) { el.hidden = pano; });
-    FEATURE_ROWS.forEach(function (f) {
-      var row = document.getElementById("row-" + f.key);
-      if (row) row.hidden = pano && !f.panorama;
-    });
     $("features-hint").textContent = pano
-      ? "Panorama passes no traffic, so only questions about admin access apply. Each answer settles advisories that depend on it."
+      ? "Panorama passes no traffic, so only questions about admin access and logging apply. Each answer settles advisories that depend on it."
       : "Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.";
+    filterFeatureRows();
+  }
+
+  /** Row visibility: device kind, the search box, and the "only what affects this device" switch. */
+  function filterFeatureRows() {
+    var pano = isPanoramaModel($("platform").value);
+    var q = $("feature-filter").value.trim().toLowerCase();
+    var onlyRel = $("feature-relevant").checked;
+    var shown = 0;
+    FEATURE_ROWS.forEach(function (f) {
+      var row = $("row-" + f.key);
+      if (!row) return;
+      var kindOk = pano ? f.panorama : !f.panoOnly;
+      var textOk = !q || (f.label + " " + (f.hint || "")).toLowerCase().indexOf(q) !== -1;
+      var answered = !!row.querySelector('input[value="yes"]:checked, input[value="no"]:checked');
+      var relOk = !onlyRel || relevantFeatures[f.key] || answered || f.group === "general";
+      var n = relevantFeatures[f.key] || 0;
+      var badge = row.querySelector(".fcount");
+      badge.textContent = n ? n + (n === 1 ? " advisory" : " advisories") : "";
+      badge.hidden = !n;
+      row.hidden = !(kindOk && textOk && relOk);
+      if (!row.hidden) shown++;
+    });
+    document.querySelectorAll(".fgroup").forEach(function (g) {
+      g.hidden = !g.querySelector(".frow:not([hidden])");
+    });
+    $("feature-empty").hidden = shown > 0;
+  }
+
+  /** Which questions would settle this device's "depends on configuration" advisories. */
+  function updateRelevantFeatures(res) {
+    relevantFeatures = {};
+    (res || []).forEach(function (r) {
+      if (r.result.status !== "conditional") return;
+      M.featuresFor(r.adv).forEach(function (f) { relevantFeatures[f.key] = (relevantFeatures[f.key] || 0) + 1; });
+    });
+    var any = Object.keys(relevantFeatures).length > 0;
+    var sw = $("feature-relevant");
+    sw.disabled = !res;
+    $("feature-relevant-label").classList.toggle("disabled", !res);
+    $("feature-relevant-label").title = res ? "" : "Check advisories first";
+    if (!res) sw.checked = false;
+    else if (!relevantTouched) sw.checked = true;
+    var cnt = $("feature-relevant-count");
+    cnt.textContent = res ? (any ? String(Object.keys(relevantFeatures).length) : "0") : "";
+    cnt.hidden = !res;
+    filterFeatureRows();
   }
 
   function newDevice(base) {
@@ -257,14 +303,19 @@
   function active() { return devices.filter(function (d) { return d.id === activeId; })[0] || devices[0]; }
 
   function fillFeatureRows() {
-    $("feature-rows").innerHTML = FEATURE_ROWS.map(function (f) {
-      var nm = "f-" + f.key;
-      return '<div class="frow" id="row-' + f.key + '"><div class="flabel" id="lbl-' + f.key + '">' + esc(f.label) + (f.hint ? "<small>" + esc(f.hint) + "</small>" : "") + "</div>" +
-        '<div class="tri" role="radiogroup" aria-labelledby="lbl-' + f.key + '">' +
-        '<label><input type="radio" name="' + nm + '" value="" checked><span title="Unknown">?</span></label>' +
-        '<label><input type="radio" name="' + nm + '" value="yes"><span>Yes</span></label>' +
-        '<label><input type="radio" name="' + nm + '" value="no"><span>No</span></label>' +
-        "</div></div>";
+    $("feature-rows").innerHTML = FEATURE_GROUPS.map(function (g) {
+      var rows = FEATURE_ROWS.filter(function (f) { return f.group === g.key; });
+      if (!rows.length) return "";
+      return '<div class="fgroup" id="fgroup-' + g.key + '"><h4 class="fgroup-title">' + esc(g.label) + "</h4>" + rows.map(function (f) {
+        var nm = "f-" + f.key;
+        return '<div class="frow" id="row-' + f.key + '"><div class="flabel" id="lbl-' + f.key + '">' + esc(f.label) +
+          '<span class="fcount" hidden></span>' + (f.hint ? "<small>" + esc(f.hint) + "</small>" : "") + "</div>" +
+          '<div class="tri" role="radiogroup" aria-labelledby="lbl-' + f.key + '">' +
+          '<label><input type="radio" name="' + nm + '" value="" checked><span title="Unknown">?</span></label>' +
+          '<label><input type="radio" name="' + nm + '" value="yes"><span>Yes</span></label>' +
+          '<label><input type="radio" name="' + nm + '" value="no"><span>No</span></label>' +
+          "</div></div>";
+      }).join("") + "</div>";
     }).join("");
   }
 
@@ -284,7 +335,7 @@
     if (pano) d.content = "";
     d.features = {};
     FEATURE_ROWS.forEach(function (f) {
-      if (pano && !f.panorama) return;
+      if (pano ? !f.panorama : f.panoOnly) return;
       var v = fd.get("f-" + f.key);
       if (v === "yes") d.features[f.key] = true;
       else if (v === "no") d.features[f.key] = false;
@@ -533,8 +584,7 @@
     var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
     if (device.content) parts.push("Content " + (/^latest/i.test(device.content) ? "latest" : esc(device.content)));
     if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
-    return '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>" +
-      lifeNotice(device.platform);
+    return '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>";
   }
 
   var CHECKLIST = '<details class="sub"><summary>Upgrade checklist</summary><ol class="steps">' +
@@ -551,8 +601,10 @@
     });
     var el = $("upgrade");
     var html = deviceLine(device);
+    $("life-note").innerHTML = lifeNotice(device.platform);
+    $("overview").classList.toggle("ok", !actionable.length);
     if (!actionable.length) {
-      el.className = "card upgrade ok";
+      el.className = "upgrade ok";
       el.innerHTML = html + '<div class="action"><span class="eyebrow">Recommended action</span>' +
         '<h2 class="action-title">No upgrade needed</h2>' +
         "<p>No published advisory applies to PAN-OS " + esc(device.panos) + " on this device. Keep content updates on and check again after new advisories.</p></div>";
@@ -583,7 +635,7 @@
         "<p>No fixed build is published on the PAN-OS " + esc(M.parseVersion(device.panos).branch) +
         " branch for these advisories. The branch may be end-of-life; each advisory's solution table lists the fixed releases.</p>";
     }
-    el.className = "card upgrade";
+    el.className = "upgrade";
     el.innerHTML = html + CHECKLIST + "</div>";
   }
 
@@ -715,15 +767,17 @@
     renderFleet();
     var r = results[d.id];
     if (!r) { $("results").hidden = !Object.keys(results).length; $("intro").hidden = !$("results").hidden;
-      ["summary", "upgrade"].forEach(function (id) { $(id).hidden = true; });
+      $("overview").hidden = true;
+      updateRelevantFeatures(null);
       $("list").innerHTML = Object.keys(results).length ? '<p class="empty">Enter a PAN-OS version for ' + esc(displayName(d)) + " and press Check advisories.</p>" : "";
       document.querySelector(".toolbar").hidden = true;
       return; }
-    ["summary", "upgrade"].forEach(function (id) { $(id).hidden = false; });
+    $("overview").hidden = false;
     document.querySelector(".toolbar").hidden = false;
     lastResults = r;
     renderUpgrade(r, d);
     renderSummary(r, d);
+    updateRelevantFeatures(r);
     renderFilters();
     renderList();
     $("intro").hidden = true;
@@ -822,6 +876,8 @@
   initPanosCombo();
   initContentCombo();
   fillFeatureRows();
+  $("feature-filter").addEventListener("input", filterFeatureRows);
+  $("feature-relevant").addEventListener("change", function () { relevantTouched = true; filterFeatureRows(); });
   devices = [newDevice()];
   activeId = devices[0].id;
   writeForm(devices[0]);

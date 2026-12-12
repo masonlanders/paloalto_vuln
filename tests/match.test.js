@@ -101,6 +101,28 @@ eq(status("CVE-2026-0263", { panos: "11.1.4-h7", platform: "M-600", features: { 
 eq(M.applicability({ problem: "This issue applies only to Panorama in panorama mode.", configuration: "" }), "panorama", "Panorama-only text");
 eq(M.applicability({ problem: "NOTE: PAN-OS 10.2 and PAN-OS 11.0 versions for Panorama are not impacted by these issues.", configuration: "" }), null, "version-specific note ignored");
 
+// ---- feature preconditions: OR / AND / inverted / GlobalProtect options ----
+function withConf(conf) { return Object.assign({}, adv("CVE-2026-0263"), { configuration: conf }); }
+function st(conf, o) { return M.evaluate(withConf(conf), dev(Object.assign({ panos: "11.1.4-h7" }, o))).status; }
+var orConf = "Customers are impacted if the following conditions are true:  1. SCTP is enabled or  2. DNS proxy object is configured.";
+eq(st(orConf, { features: { sctp: false } }), "conditional", "OR: one of two off stays open");
+eq(st(orConf, { features: { sctp: false, dnsProxy: false } }), "not-exposed", "OR: all off -> not exposed");
+eq(st(orConf, { features: { sctp: true } }), "affected", "OR: any on -> affected");
+var andConf = "All of the following must be true: 1. LLDP enabled 2. BGP routing enabled.";
+eq(st(andConf, { features: { lldp: false } }), "not-exposed", "AND: one off -> not exposed");
+eq(st(andConf, { features: { lldp: true } }), "conditional", "AND: one on, one unknown -> open");
+eq(st(andConf, { features: { lldp: true, bgp: true } }), "affected", "AND: all on -> affected");
+var gtpOff = "This issue affects only PAN-OS configurations with GTP Security disabled.";
+eq(st(gtpOff, { features: { gtp: true } }), "not-exposed", "inverted: GTP enabled -> not exposed");
+eq(st(gtpOff, { features: { gtp: false } }), "affected", "inverted: GTP disabled -> affected");
+eq(st("This issue is applicable only to firewalls in normal (non-FIPS-CC) operational mode.", { features: { fips: true } }), "not-exposed", "FIPS-CC mode -> not exposed");
+eq(st("This vulnerability affects PAN-OS firewalls configured with one or more of the following: * IPSec Tunnels * GlobalProtect Gateways", { globalprotect: true, features: { ipsec: false } }), "affected", "IPsec or GP: GP on -> affected");
+eq(st("This vulnerability affects PAN-OS firewalls configured with one or more of the following: * IPSec Tunnels * GlobalProtect Gateways", { globalprotect: false, features: { ipsec: false } }), "not-exposed", "IPsec or GP: both off -> not exposed");
+eq(st("NOTE: You do not need to have explicitly configured SCEP on your firewall to be at risk.", { features: { scep: false } }), "conditional", "SCEP mention that is not a precondition");
+eq(st("Customers are impacted if the following conditions are true: 1. Authentication Profile with CAS is enabled. To verify, navigate to Device > User Identification > Authentication Portal Settings.", { features: { cas: true, authPortal: false } }), "affected", "verification steps are not conditions");
+eq(status("CVE-2026-0342", { panos: "11.1.4-h7", features: { saml: true, clientless: false, userId: false } }) !== "not-exposed", true, "SAML service list is not a set of requirements");
+eq(M.FEATURES.every(function (f) { return f.hidden || M.GROUPS.some(function (g) { return g.key === f.group; }); }), true, "every visible feature has a group");
+
 // Whole feed: every PAN-OS advisory evaluates without throwing, for several builds.
 ["8.1.20", "9.1.17", "10.1.14-h4", "10.2.9-h1", "11.1.4-h7", "11.2.4", "12.1.2"].forEach(function (b) {
   ["PA-400", "PA-7000", "VM-Series", "Panorama"].forEach(function (p) {

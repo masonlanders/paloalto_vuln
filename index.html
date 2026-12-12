@@ -87,7 +87,15 @@
             <span id="features-count" class="opt"></span>
           </summary>
           <p class="hint" id="features-hint">Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.</p>
+          <div class="feature-tools">
+            <input type="search" id="feature-filter" placeholder="Find a feature…" aria-label="Find a feature" autocomplete="off" spellcheck="false">
+            <label class="switch disabled" id="feature-relevant-label" title="Check advisories first">
+              <input type="checkbox" id="feature-relevant" disabled>
+              <span>Only what affects this device</span><span id="feature-relevant-count" class="fcount" hidden></span>
+            </label>
+          </div>
           <div id="feature-rows" class="feature-rows"></div>
+          <p id="feature-empty" class="hint feature-empty" hidden>No questions match.</p>
         </details>
 
         <div class="form-actions">
@@ -125,8 +133,11 @@
       <section id="results" aria-live="polite" hidden>
         <div id="fleet" class="card fleet" hidden></div>
         <h2 id="detail-title" class="section-title" hidden></h2>
-        <div id="upgrade" class="card upgrade"></div>
-        <div id="summary" class="card summary"></div>
+        <section id="overview" class="card overview" aria-label="Recommended action and advisory summary">
+          <div id="upgrade" class="upgrade"></div>
+          <div id="summary" class="summary"></div>
+          <div id="life-note" class="life-note"></div>
+        </section>
 
         <div class="toolbar">
           <div id="filters" class="filters" role="group" aria-label="Show advisories"></div>
