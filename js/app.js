@@ -137,14 +137,37 @@
   var CONTACT_KEY = "990a868a-d0fe-4e99-8371-a0d423540419";
   var CONTACT_URL = "https://api.web3forms.com/submit";
 
-  function openContact(model) {
-    var f = $("contact-form"), l = lifecycle(model);
+  // Modes: "replace" (end-of-sale hardware), "report" (a wrong result), "general".
+  var CONTACT_COPY = {
+    replace: { title: "Get help replacing this device", intro: "Send a note and I'll get back to you about procuring a replacement." },
+    report: { title: "Report a problem", intro: "Spotted a wrong match, a missing advisory or a bug? Tell me what you saw and I'll look into it." },
+    general: { title: "Contact", intro: "Questions, ideas or feedback about this tool are welcome." }
+  };
+
+  function openContact(opts) {
+    var f = $("contact-form"), mode = CONTACT_COPY[opts.mode] ? opts.mode : "general", copy = CONTACT_COPY[mode];
     f.reset();
     var st = $("contact-status"); st.hidden = true; st.className = "contact-status";
     $("contact-send").disabled = false;
-    f.message.value = "I'd like help replacing my " + labelFor(model) +
-      (l ? " (" + (l.state === "eol" ? "end of life " + fmtDay(l.eol) : "end of sale " + fmtDay(l.eos)) + ")" : "") + ".";
-    f.dataset.model = model;
+    $("contact-title").textContent = copy.title;
+    $("contact-intro").textContent = copy.intro + " Your message is sent privately; nothing is stored on this site.";
+    f.dataset.mode = mode;
+    f.dataset.model = opts.model || "";
+    f.dataset.context = "";
+    if (mode === "replace") {
+      var l = lifecycle(opts.model);
+      f.message.value = "I'd like help replacing my " + labelFor(opts.model) +
+        (l ? " (" + (l.state === "eol" ? "end of life " + fmtDay(l.eol) : "end of sale " + fmtDay(l.eos)) + ")" : "") + ".";
+    } else if (mode === "report") {
+      var d = active();
+      var ctx = d && M.parseVersion(d.panos) ? labelFor(d.platform) + " on PAN-OS " + d.panos : "";
+      if (opts.adv) {
+        var r = (results[d.id] || []).filter(function (x) { return x.adv.id === opts.adv; })[0];
+        ctx = opts.adv + (ctx ? " · " + ctx : "") + (r ? " · shown as " + STATUS_LABEL[r.result.status] : "");
+        f.message.value = "This result looks wrong: " + ctx + ".\n\nWhat I expected: ";
+      }
+      f.dataset.context = ctx;
+    }
     $("contact-dialog").showModal();
     f.name.focus();
   }
@@ -156,12 +179,13 @@
     if (!f.checkValidity()) { f.reportValidity(); return; }
     var body = {
       access_key: CONTACT_KEY,
-      subject: "PAN-OS Advisory Check: replacement help for " + labelFor(f.dataset.model || ""),
+      subject: "PAN-OS Advisory Check: " + ({ replace: "replacement help for " + labelFor(f.dataset.model || ""),
+        report: "problem report" + (f.dataset.context ? " (" + f.dataset.context + ")" : ""), general: "message" }[f.dataset.mode] || "message"),
       from_name: "PAN-OS Advisory Check",
       name: f.name.value.trim(),
       email: f.email.value.trim(),
       company: f.company.value.trim(),
-      device: labelFor(f.dataset.model || ""),
+      device: f.dataset.model ? labelFor(f.dataset.model) : (f.dataset.context || ""),
       message: f.message.value.trim()
     };
     $("contact-send").disabled = true;
@@ -572,6 +596,99 @@
     var noFix = actionable.filter(function (r) { return !r.result.fix; });
     return { best: best, available: available, noFix: noFix };
   }
+
+  // ---- CVE lookup across the device list ----
+  function findAdvisories(q) {
+    q = String(q || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!q) return [];
+    var exact = advisories.filter(function (a) { return a.id === q; });
+    if (exact.length) return exact;
+    var tail = /^\d[\d-]*$/.test(q) ? "-" + q.replace(/^-/, "") : null;
+    return advisories.filter(function (a) {
+      var id = a.id.toUpperCase(), t = String(a.title || "").toUpperCase();
+      return (tail && id.slice(-tail.length) === tail) || id.indexOf(q) !== -1 || t.indexOf(q) !== -1;
+    }).slice(0, 8);
+  }
+
+  function lookupDetail(a) {
+    var devs = devices.filter(function (d) { return M.parseVersion(d.panos); });
+    var rows = devs.map(function (d) {
+      var r;
+      try { r = M.evaluate(a, matchDevice(d)); } catch (e) { r = null; }
+      if (!r) return "";
+      return '<li><span class="ld-name">' + esc(displayName(d)) + '<small>' + esc(labelFor(d.platform)) + " · " + esc(d.panos) + "</small></span>" +
+        '<span class="ld-st st-' + r.status + '">' + STATUS_LABEL[r.status] + "</span>" +
+        '<span class="ld-fix">' + (r.fix && (r.status === "affected" || r.status === "conditional") ? "Fix " + esc(r.fix.version) + "+" : "") + "</span></li>";
+    }).join("");
+    var br = (a.branches || []).map(function (b) {
+      return "<tr><td>" + esc(b.product) + "</td><td>" + esc(b.affected || "—") + "</td><td>" + esc(b.fixed || "—") + "</td></tr>";
+    }).join("");
+    return '<div class="ld">' +
+      '<div class="ld-top">' + sevBadge(a.severity, advScore(a)) + '<span class="ld-id">' + esc(a.id) + "</span><span class=\"ld-date\">" + fmtDate(a.published) + "</span></div>" +
+      "<h3>" + esc(String(a.title || "").trim()) + "</h3>" +
+      '<h4>Your devices</h4>' +
+      (rows ? '<ul class="ld-devs">' + rows + "</ul>" : '<p class="hint">Add a device with its PAN-OS version to see whether it\'s affected.</p>') +
+      (br ? '<h4>Affected and fixed versions</h4><div class="ld-table"><table><thead><tr><th>Product</th><th>Affected</th><th>Fixed</th></tr></thead><tbody>' + br + "</tbody></table></div>" : "") +
+      '<p class="ld-links"><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Open advisory on security.paloaltonetworks.com ↗</a></p></div>';
+  }
+
+  function runLookup() {
+    var q = $("lookup-q").value, out = $("lookup-out");
+    var found = findAdvisories(q);
+    if (!String(q).trim()) { out.innerHTML = ""; return; }
+    if (!found.length) { out.innerHTML = '<p class="hint">No PAN-OS advisory matches “' + esc(q) + '”. It may affect another product, or not be published yet.</p>'; return; }
+    if (found.length === 1) { out.innerHTML = lookupDetail(found[0]); return; }
+    out.innerHTML = '<p class="hint">' + found.length + " advisories match:</p><ul class=\"ld-pick\">" + found.map(function (a) {
+      return '<li><button type="button" data-pick="' + esc(a.id) + '">' + sevBadge(a.severity, advScore(a)) + '<span class="ld-id">' + esc(a.id) + '</span><span class="t">' + esc(String(a.title || "").trim()) + "</span></button></li>";
+    }).join("") + "</ul>";
+  }
+
+  function openLookup(q) {
+    $("lookup-q").value = q || "";
+    runLookup();
+    $("lookup-dialog").showModal();
+    if (!q) $("lookup-q").focus();
+  }
+
+  // ---- latest critical/high advisories, measured against the device list ----
+  function renderLatestFleet() {
+    var checked = devices.filter(function (d) { return results[d.id]; });
+    var el = $("latest-fleet");
+    if (!checked.length) { el.hidden = true; return; }
+    var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; }).slice(0, 5);
+    el.innerHTML = '<div class="card-head"><h2 class="card-title">Latest critical and high advisories</h2><span class="opt">vs. your ' +
+      (checked.length === 1 ? "device" : checked.length + " devices") + "</span></div>" +
+      '<ul class="latest">' + items.map(function (a) {
+        var aff = 0, dep = 0;
+        checked.forEach(function (d) {
+          var r = results[d.id].filter(function (x) { return x.adv.id === a.id; })[0];
+          if (!r) return;
+          if (r.result.status === "affected") aff++;
+          else if (r.result.status === "conditional" || r.result.status === "unknown") dep++;
+        });
+        var tag = aff ? '<span class="lf lf-bad">Affects ' + (checked.length === 1 ? "this device" : aff + " of " + checked.length) + "</span>"
+          : dep ? '<span class="lf lf-warn">Depends on config' + (checked.length > 1 ? " · " + dep : "") + "</span>"
+          : '<span class="lf lf-ok">Not affected</span>';
+        return "<li>" + sevBadge(a.severity, advScore(a)) +
+          '<a class="id" href="#" data-lookup="' + esc(a.id) + '">' + esc(a.id) + "</a>" +
+          '<span class="t" title="' + esc(a.title) + '">' + esc(a.title) + "</span>" + tag + "</li>";
+      }).join("") + "</ul>";
+    el.hidden = false;
+  }
+
+  // ---- print / save as PDF ----
+  var printOpened = [];
+  window.addEventListener("beforeprint", function () {
+    var d = active();
+    $("print-head").innerHTML = "<b>PAN-OS Advisory Check</b> · " + esc(displayName(d)) + " · " + esc(labelFor(d.platform)) + " · PAN-OS " + esc(d.panos || "—") +
+      "<span>Generated " + esc(new Date().toLocaleString()) + (feedInfo && feedInfo.generatedAt ? " · advisory data from " + esc(new Date(feedInfo.generatedAt).toLocaleString()) : "") +
+      " · " + esc(location.host) + "</span>";
+    printOpened = Array.prototype.filter.call(document.querySelectorAll("#overview details:not([open])"), function (x) { x.open = true; return true; });
+  });
+  window.addEventListener("afterprint", function () {
+    printOpened.forEach(function (x) { x.open = false; });
+    printOpened = [];
+  });
 
   // ---------- rendering ----------
 
@@ -1045,7 +1162,8 @@
         (res.reasons.length ? '<ul class="reasons">' + res.reasons.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
         (boxes ? '<div class="boxes">' + boxes + "</div>" : "") +
         "<div>" + subs + "</div>" +
-        '<a class="open-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Open advisory on security.paloaltonetworks.com ↗</a>' +
+        '<p class="row-links"><a class="open-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Open advisory on security.paloaltonetworks.com ↗</a>' +
+          (CONTACT_KEY ? '<button type="button" class="link-btn" data-report="' + esc(a.id) + '">Report a wrong result</button>' : "") + "</p>" +
       "</div></details>";
   }
 
@@ -1080,7 +1198,7 @@
     var items = advisories.filter(function (a) { return a.severity === "CRITICAL" || a.severity === "HIGH"; }).slice(0, 6);
     $("latest").innerHTML = items.map(function (a) {
       return "<li>" + sevBadge(a.severity, advScore(a)) +
-        '<a class="id" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.id) + "</a>" +
+        '<a class="id" href="#" data-lookup="' + esc(a.id) + '" title="Check this advisory against your devices">' + esc(a.id) + "</a>" +
         '<span class="t" title="' + esc(a.title) + '">' + esc(a.title) + "</span>" +
         '<span class="d">' + fmtDate(a.published) + "</span></li>";
     }).join("");
@@ -1099,8 +1217,8 @@
     $("data-status").textContent = "Synced " + (checked ? ago(checked) : "—");
     $("data-chip").title = "Last checked against security.paloaltonetworks.com: " + fmtStamp(checked);
     $("data-chip").classList.add("live");
-    $("hero-sync").innerHTML = '<span class="dot"></span>Last synced with Palo Alto\'s security advisories <b>' + fmtStamp(checked) + "</b>" +
-      (newest ? '<span class="sep">·</span>Newest: <a href="' + esc(newest.url) + '" target="_blank" rel="noopener noreferrer">' + esc(newest.id) + "</a> (" + fmtDate(newest.updated || newest.published) + ")" : "");
+    $("hero-sync").innerHTML = '<span class="dot"></span>Last synced <b class="nw">' + fmtStamp(checked) + "</b>" +
+      (newest ? '<span class="sep">·</span><span class="nw">Newest: <a href="#" data-lookup="' + esc(newest.id) + '">' + esc(newest.id) + "</a> (" + fmtDate(newest.updated || newest.published) + ")</span>" : "");
     var facts = [
       ["Last synced", fmtStamp(checked)],
       ["Advisory data last changed", fmtStamp(data.generatedAt)],
@@ -1121,6 +1239,7 @@
     var d = active();
     renderDeviceList();
     renderFleet();
+    renderLatestFleet();
     var r = results[d.id];
     if (!r) { $("results").hidden = !Object.keys(results).length; $("intro").hidden = !$("results").hidden;
       $("overview").hidden = true;
@@ -1243,7 +1362,13 @@
       return;
     }
     var b = e.target.closest && e.target.closest("[data-contact]");
-    if (b) openContact(b.getAttribute("data-contact"));
+    if (b) { openContact({ mode: "replace", model: b.getAttribute("data-contact") }); return; }
+    var cm = e.target.closest && e.target.closest("[data-contact-mode]");
+    if (cm) { openContact({ mode: cm.getAttribute("data-contact-mode") }); return; }
+    var rp = e.target.closest && e.target.closest("[data-report]");
+    if (rp) { e.preventDefault(); openContact({ mode: "report", adv: rp.getAttribute("data-report") }); return; }
+    var lk = e.target.closest && e.target.closest("[data-lookup]");
+    if (lk) { e.preventDefault(); openLookup(lk.getAttribute("data-lookup")); }
   });
   $("feature-filter").addEventListener("input", filterFeatureRows);
   $("feature-relevant").addEventListener("change", function () { relevantTouched = true; filterFeatureRows(); });
@@ -1343,6 +1468,15 @@
     renderList();
   });
   $("search").addEventListener("input", renderList);
+  $("print-report").addEventListener("click", function () { window.print(); });
+  $("lookup-open").addEventListener("click", function () { openLookup(""); });
+  $("lookup-close").addEventListener("click", function () { $("lookup-dialog").close(); });
+  $("lookup-form").addEventListener("submit", function (e) { e.preventDefault(); runLookup(); });
+  $("lookup-out").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]");
+    if (b) { $("lookup-q").value = b.getAttribute("data-pick"); runLookup(); }
+  });
+  $("lookup-dialog").addEventListener("click", function (e) { if (e.target === this) this.close(); });
   $("copy-summary").addEventListener("click", function () {
     var d = active(), r = results[d.id], btn = this;
     if (!r || !navigator.clipboard) return;

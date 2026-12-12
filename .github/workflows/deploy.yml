@@ -48,7 +48,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html CNAME css js _site/
+          cp -r index.html CNAME css js img _site/
           mkdir _site/data
           cp data/advisories.json _site/data/
           [ -f data/releases.json ] && cp data/releases.json _site/data/

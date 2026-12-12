@@ -6,6 +6,15 @@
   <title>PAN-OS Advisory Check</title>
   <meta name="description" content="Check a Palo Alto Networks firewall or Panorama build against published PAN-OS security advisories, with remediation steps.">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://paloalto.masonlanders.com/">
+  <meta property="og:title" content="Are your Palo Alto devices vulnerable?">
+  <meta property="og:description" content="Free tool: check a PAN-OS firewall or Panorama against every Palo Alto security advisory. See what applies, what to upgrade to, and how to mitigate. Runs in your browser.">
+  <meta property="og:image" content="https://paloalto.masonlanders.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PAN-OS Advisory Check: are your Palo Alto devices vulnerable?">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Only this site's own scripts and data; inline styles are needed for the severity bar widths. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
@@ -20,6 +29,9 @@
         <span>PAN-OS Advisory Check</span>
       </a>
       <div class="topbar-meta">
+        <button type="button" id="lookup-open" class="lookup-btn" title="Look up a CVE across your devices">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><span>Look up a CVE</span>
+        </button>
         <span id="data-chip" class="chip"><span class="dot"></span><span id="data-status">Loading advisories…</span></span>
         <a class="ext" href="https://security.paloaltonetworks.com/" target="_blank" rel="noopener noreferrer">PSIRT advisories ↗</a>
       </div>
@@ -120,6 +132,11 @@
           <h1>Are your Palo Alto devices vulnerable?</h1>
           <p>Enter a firewall or Panorama model and its PAN-OS build to see which published security advisories apply to it, which build fixes them,
             and what to do in the meantime.</p>
+          <ol class="how">
+            <li><span class="how-n">1</span><span><b>Enter your device</b> model and PAN-OS version</span></li>
+            <li><span class="how-n">2</span><span><b>Answer feature questions</b> so only what applies is shown</span></li>
+            <li><span class="how-n">3</span><span><b>Get your action plan</b>: upgrade target, mitigations, config checks</span></li>
+          </ol>
           <p id="hero-sync" class="hero-sync"></p>
         </div>
         <div class="card">
@@ -131,7 +148,9 @@
       </section>
 
       <section id="results" aria-live="polite" hidden>
+        <div id="print-head" class="print-head"></div>
         <div id="fleet" class="card fleet" hidden></div>
+        <div id="latest-fleet" class="card latest-fleet" hidden></div>
         <h2 id="detail-title" class="section-title" hidden></h2>
         <section id="overview" class="card overview" aria-label="Recommended action and advisory summary">
           <div id="upgrade" class="upgrade"></div>
@@ -148,6 +167,7 @@
             </div>
             <button type="button" id="copy-summary" class="btn-small" title="Copy this device's results as text, for a ticket or email">Copy summary</button>
             <button type="button" id="download-csv" class="btn-small" title="Download every device's open advisories as a spreadsheet">Download CSV</button>
+            <button type="button" id="print-report" class="btn-small" title="Print or save as PDF">Print report</button>
           </div>
         </div>
 
@@ -159,6 +179,11 @@
         <p>Advisory data comes from <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a> and is re-checked every 6 hours.
           Hardware dates come from Palo Alto's <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates">end-of-life list</a>.
           This is an independent tool, not affiliated with Palo Alto Networks. Confirm results against the linked advisory before acting on them.</p>
+        <nav class="footer-links" aria-label="Project links">
+          <button type="button" class="link-btn" data-contact-mode="report">Report a problem</button>
+          <button type="button" class="link-btn" data-contact-mode="general">Contact</button>
+          <a href="https://github.com/masonlanders/paloalto_vuln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
       </footer>
     </main>
   </div>
@@ -177,13 +202,27 @@
     </form>
   </dialog>
 
+  <dialog id="lookup-dialog" class="dialog dialog-lookup" aria-labelledby="lookup-title">
+    <div class="lookup-wrap">
+      <div class="lookup-head">
+        <h2 id="lookup-title">Look up a CVE</h2>
+        <button type="button" class="icon-btn" id="lookup-close" aria-label="Close">×</button>
+      </div>
+      <form id="lookup-form" class="lookup-form" novalidate>
+        <input id="lookup-q" type="search" placeholder="CVE-2024-3400, PAN-SA-2025-0005, or just 3400" aria-label="CVE or advisory ID" autocomplete="off" spellcheck="false" maxlength="40">
+        <button type="submit" class="btn-primary btn-compact">Look up</button>
+      </form>
+      <div id="lookup-out" class="lookup-out" aria-live="polite"></div>
+    </div>
+  </dialog>
+
   <dialog id="contact-dialog" class="dialog dialog-wide" aria-labelledby="contact-title">
     <form id="contact-form" novalidate>
       <div class="dialog-icon dialog-icon-accent" aria-hidden="true">
         <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
       </div>
       <h2 id="contact-title">Get help replacing this device</h2>
-      <p>Send a note and I'll get back to you about procuring a replacement. Your message is sent privately; nothing is stored on this site.</p>
+      <p id="contact-intro">Send a note and I'll get back to you about procuring a replacement. Your message is sent privately; nothing is stored on this site.</p>
       <label class="dfield"><span>Your name</span><input name="name" required maxlength="80" autocomplete="name"></label>
       <label class="dfield"><span>Your email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
       <label class="dfield"><span>Company <span class="opt">optional</span></span><input name="company" maxlength="120" autocomplete="organization"></label>
