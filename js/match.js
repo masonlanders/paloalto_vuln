@@ -165,6 +165,8 @@
   var FEATURES = [
     { key: "decryption", label: "SSL/TLS decryption", re: /decryption/i },
     { key: "ipsec", label: "IPsec / IKE VPN", re: /\bIPSec\b|\bIKE(v[12])?\b/i },
+    { key: "pqc", label: "Post-quantum (PQC) ciphers on IKEv2 tunnels", hint: "Any PQC algorithm in an IKE crypto profile",
+      re: /post[- ]quantum|\bPQC\b/i, implies: "ipsec" },
     { key: "authPortal", label: "Authentication Portal (Captive Portal)", re: /Authentication Portal|Captive Portal/i },
     { key: "userId", label: "User-ID", re: /User-ID/i },
     { key: "saml", label: "SAML authentication", re: /\bSAML\b/ },
@@ -177,6 +179,9 @@
   function resolveFeatures(adv, f, out) {
     var text = adv.configuration || "";
     var needed = FEATURES.filter(function (x) { return x.re.test(text); });
+    // A more specific feature stands in for the one it implies (PQC tunnels are IKE tunnels).
+    var implied = needed.map(function (x) { return x.implies; }).filter(Boolean);
+    needed = needed.filter(function (x) { return implied.indexOf(x.key) === -1; });
     if (!needed.length) return;
     var off = needed.filter(function (x) { return f[x.key] === false; });
     var on = needed.filter(function (x) { return f[x.key] === true; });

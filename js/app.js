@@ -132,7 +132,7 @@
   var FEATURE_ROWS = [
     { key: "threatPrevention", label: "Threat Prevention subscription", hint: "Needed for signature-based protection" },
     { key: "mgmtExposed", label: "Management interface reachable from untrusted networks", hint: "Internet or user networks, not just an admin subnet" }
-  ].concat(M.FEATURES.map(function (f) { return { key: f.key, label: f.label }; }));
+  ].concat(M.FEATURES.map(function (f) { return { key: f.key, label: f.label, hint: f.hint }; }));
 
   function newDevice(base) {
     var n = devices.length + 1;
