@@ -35,6 +35,7 @@ The only thing that sends data is the optional contact form on end-of-sale/end-o
 |---|---|---|
 | Security advisories | [security.paloaltonetworks.com/json](https://security.paloaltonetworks.com/json/) plus each advisory's CVE record (for the "required configuration" text) | `data/advisories.json` |
 | Newest build per PAN-OS branch | [endoflife.date/panos](https://endoflife.date/panos) | `data/releases.json` |
+| TAC preferred build per branch | Palo Alto preferred-release KB (support login), copied by hand | `data/preferred.json` |
 | Hardware end-of-sale / end-of-life dates | [Palo Alto end-of-life list](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates) | built into `js/app.js` |
 | PAN-OS branches per model | [Palo Alto compatibility matrix](https://docs.paloaltonetworks.com/compatibility-matrix/reference/supported-os-releases-by-model) | built into `js/app.js` |
 

@@ -52,6 +52,7 @@ jobs:
           mkdir _site/data
           cp data/advisories.json _site/data/
           [ -f data/releases.json ] && cp data/releases.json _site/data/
+          [ -f data/preferred.json ] && cp data/preferred.json _site/data/
           # When this run last checked the feed, even if nothing changed.
           python3 - <<'PY'
           import json, time

@@ -2,6 +2,7 @@
   "use strict";
   var M = window.PanMatch;
   var advisories = [];
+  var preferred = {};  // TAC preferred build per branch (data/preferred.json, kept by hand)
   var releases = [];   // newest build per PAN-OS branch (data/releases.json, from endoflife.date)
   var lastResults = [];
   var STORAGE_KEY = "panos-check:device";
@@ -870,8 +871,10 @@
     var onIt = M.compareVersions(M.parseVersion(target.latest), v) === 0;
     var behind = M.compareVersions(M.parseVersion(target.latest), v) > 0;
 
-    var h = '<div class="rec-build"><span class="eyebrow">Recommended build</span>' +
+    var pref = preferred[target.branch], isPref = pref && M.compareVersions(M.parseVersion(pref), M.parseVersion(target.latest)) === 0;
+    var h = '<div class="rec-build"><span class="eyebrow">' + (isPref ? "Preferred release" : "Recommended build") + "</span>" +
       '<div class="rb-main"><span class="build">PAN-OS ' + esc(target.latest) + "</span>" +
+      (isPref ? '<span class="pref-tag">Palo Alto preferred</span>' : "") +
       '<span class="rb-meta">Newest on ' + esc(target.branch) + (target.latestDate ? " · released " + fmtDay(target.latestDate) : "") + "</span></div>";
     if (moved) {
       h += "<p>PAN-OS " + esc(v.branch) + " no longer gets fixes" + (cur && cur.eol ? " (end of life " + fmtDay(cur.eol) + ")" : "") +
@@ -885,6 +888,12 @@
     if (!c.affected && c.conditional) verdict += ", other than <b>" + c.conditional + "</b> that" + dep + " on configuration.";
     else if (c.affected && c.conditional) verdict += " <b>" + c.conditional + "</b> more" + dep + " on configuration.";
     h += "<p>" + (onIt ? "You're on it. " : behind ? "" : "Your build is newer than the latest listed. ") + verdict + "</p>";
+    if (pref && !isPref) {
+      var pc = countStatuses(M.evaluateAll(advisories, Object.assign({}, matchDevice(device), { panos: pref })));
+      h += "<p>Palo Alto's preferred release on " + esc(target.branch) + " is <b>PAN-OS " + esc(pref) + "</b>" +
+        (pc.affected ? ", which is still affected by <b>" + pc.affected + "</b> " + (pc.affected === 1 ? "advisory" : "advisories") + "."
+          : ", with no known advisory affecting this device" + (pc.conditional ? " outside configuration-dependent ones." : ".")) + "</p>";
+    }
     if (mb && mb.br[mb.br.length - 1] === target.branch && branchNum(target.branch) < branchNum(releases[0].branch)) {
       h += "<p>" + esc(target.branch) + " is the newest branch " + esc(labelFor(device.platform)) + " supports.</p>";
     }
@@ -892,7 +901,7 @@
       (target.notes ? '<a href="' + esc(target.notes) + '" target="_blank" rel="noopener noreferrer">Release notes ↗</a>' : "") +
       '<a href="' + PREFERRED_URL + '" target="_blank" rel="noopener noreferrer">Palo Alto preferred releases ↗</a>' +
       (mb ? '<a href="' + COMPAT_SOURCE + '" target="_blank" rel="noopener noreferrer">Compatibility matrix ↗</a>' : "") +
-      '<span class="rb-note">Preferred releases need a support login. Build data: endoflife.date.</span></p>';
+      '<span class="rb-note">Preferred releases need a support login' + (preferredDate ? "; checked " + fmtDay(preferredDate) : "") + '. Build data: endoflife.date.</span></p>';
     return h + "</div>";
   }
 
@@ -1519,6 +1528,18 @@
   });
 
   // Release data is optional: without it the page just skips the recommended build.
+  var preferredDate = "";
+  var preferredLoaded = fetch("data/preferred.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var b = d && d.branches && typeof d.branches === "object" ? d.branches : {};
+      Object.keys(b).forEach(function (k) {
+        var pv = M.parseVersion(b[k]);
+        if (/^\d+\.\d+$/.test(k) && pv && pv.branch === k) preferred[k] = String(b[k]);
+      });
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.updated || "")) preferredDate = d.updated;
+    })
+    .catch(function () { preferred = {}; });
   var releasesLoaded = fetch("data/releases.json", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
@@ -1526,7 +1547,8 @@
         return r && /^\d+\.\d+$/.test(r.branch) && M.parseVersion(r.latest) && (!r.notes || /^https:\/\/docs\.paloaltonetworks\.com\//.test(r.notes));
       });
     })
-    .catch(function () { releases = []; });
+    .catch(function () { releases = []; })
+    .then(function () { return preferredLoaded; });
 
   fetch("data/advisories.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
