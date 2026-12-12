@@ -296,7 +296,7 @@
     applyDeviceKind($("platform").value);
     updateLifeHint();
     panosCombo.set(d.panos || "");
-    form.content.value = d.content || "";
+    contentCombo.set(d.content || "");
     form.querySelector('input[name="globalprotect"][value="' + (d.globalprotect === false ? "no" : "yes") + '"]').checked = true;
     FEATURE_ROWS.forEach(function (f) {
       var v = d.features && d.features[f.key];
@@ -501,7 +501,7 @@
     }).join("");
 
     var parts = [esc(labelFor(device.platform)), "PAN-OS " + esc(device.panos)];
-    if (device.content) parts.push("Content " + esc(device.content));
+    if (device.content) parts.push("Content " + (/^latest/i.test(device.content) ? "latest" : esc(device.content)));
     if (!isPanoramaModel(device.platform)) parts.push("GlobalProtect " + (device.globalprotect ? "in use" : "not used"));
 
     $("summary").innerHTML =
@@ -754,6 +754,40 @@
     panosCombo.refresh();
   }
 
+  // ---- Apps & Threats picker: "Latest", plus content versions named in advisories ----
+
+  var CONTENT_ITEMS = [];
+  var contentCombo;
+
+  function fillContent() {
+    var seen = {};
+    advisories.forEach(function (a) {
+      var re = /content versions?\s+(\d+)(?:-(\d+))?/gi, m;
+      while ((m = re.exec(a.workaround || ""))) {
+        var k = m[1] + (m[2] ? "-" + m[2] : "");
+        if (!seen[k] || a.published > seen[k].published) seen[k] = a;
+      }
+    });
+    var keys = Object.keys(seen).sort(function (x, y) { return parseInt(y, 10) - parseInt(x, 10); });
+    var top = keys[0];
+    CONTENT_ITEMS = [{
+      value: "Latest", label: "Latest", group: "Up to date",
+      meta: "Auto-updates on" + (top ? " · at least " + esc(top) + " as of " + fmtDate(seen[top].published) : "")
+    }].concat(keys.map(function (k) {
+      return { value: k, label: k, group: "Named in advisories", meta: esc(seen[k].id) + " · " + fmtDate(seen[k].published) };
+    }));
+    contentCombo.refresh();
+  }
+
+  function initContentCombo() {
+    contentCombo = Combo({
+      input: form.content,
+      free: true,
+      items: function () { return CONTENT_ITEMS; },
+      match: function (it, q) { return it.value.toLowerCase().indexOf(q) === 0 || (it.value === "Latest" && "latest".indexOf(q) === 0); }
+    });
+  }
+
   function initPanosCombo() {
     panosCombo = Combo({
       input: form.panos,
@@ -765,6 +799,7 @@
 
   fillHardware();
   initPanosCombo();
+  initContentCombo();
   fillFeatureRows();
   devices = [newDevice()];
   activeId = devices[0].id;
@@ -875,6 +910,7 @@
         .then(function (st) { if (st) renderSync(data, st); })
         .catch(function () { /* local copy without a sync record */ });
       fillBuilds();
+      fillContent();
       renderLatest();
       var loaded = load();
       if (loaded.length) {

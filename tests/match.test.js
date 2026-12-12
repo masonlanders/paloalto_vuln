@@ -89,6 +89,8 @@ eq(M.requiresGlobalProtect(adv("CVE-2024-3400")), true, "3400 GP-gated");
   eq(M.evaluate(pq, dev({ panos: "11.1.4-h7" })).status, "conditional", "PQC unknown -> conditional");
   eq(M.evaluate(pq, dev({ panos: "11.1.4-h7", features: { pqc: false, ipsec: true } })).status, "not-exposed", "IPsec without PQC -> not exposed");
   eq(M.evaluate(pq, dev({ panos: "11.1.4-h7", features: { pqc: true } })).status, "affected", "PQC tunnels -> affected");
+  eq(M.evaluate(dec, dev({ panos: "11.1.4-h7", content: "Latest", features: { decryption: true } })).coverage.status, "covered", "Latest content covers signatures");
+  eq(M.evaluate(dec, dev({ panos: "11.1.4-h7", content: "9100-9999" })).coverage.status, "outdated", "old content outdated");
   eq(M.evaluate(adv("CVE-2025-0108"), dev({ panos: "11.1.4-h7", features: { mgmtExposed: true } })).risk, "elevated", "mgmt exposed");
 })();
 

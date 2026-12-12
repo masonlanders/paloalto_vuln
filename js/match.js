@@ -154,8 +154,11 @@
     };
   }
 
+  // "Latest" means content updates install automatically: every published signature is present.
   function contentMajor(s) {
-    var m = /^(\d+)/.exec(String(s || "").trim());
+    var t = String(s || "").trim();
+    if (/^latest\b/i.test(t)) return Infinity;
+    var m = /^(\d+)/.exec(t);
     return m ? +m[1] : null;
   }
 

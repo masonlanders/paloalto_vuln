@@ -447,6 +447,9 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .combo-opt.active { background: var(--accent-wash); }
 .combo-opt.selected { font-weight: 600; }
 .combo-opt.selected::after { content: "✓"; color: var(--accent); font-weight: 700; margin-left: auto; }
+.combo-opt.two-line { flex-direction: column; align-items: flex-start; gap: 1px; position: relative; padding-right: 28px; }
+.combo-opt.two-line .combo-meta { white-space: normal; font-weight: 500; }
+.combo-opt.two-line.selected::after { position: absolute; right: 10px; top: 8px; }
 .combo-meta { font-size: 0.7rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
 .combo-meta:empty { display: none; }
 .combo-empty { padding: 10px 12px; color: var(--ink-3); font-size: 0.84rem; }

@@ -57,7 +57,9 @@
           html += '<li class="combo-group" role="presentation">' + esc(it.group) + "</li>";
           lastGroup = it.group;
         }
-        html += '<li class="combo-opt' + (it.value === current ? " selected" : "") + '" role="option" id="' + id + "-" + i +
+        // Long details go on a second line so the value itself never wraps.
+        var two = it.meta && it.meta.replace(/<[^>]*>/g, "").length > 14;
+        html += '<li class="combo-opt' + (it.value === current ? " selected" : "") + (two ? " two-line" : "") + '" role="option" id="' + id + "-" + i +
           '" data-i="' + i + '" aria-selected="' + (it.value === current) + '"><span>' + esc(it.label) + "</span>" +
           (it.meta ? '<span class="combo-meta">' + it.meta + "</span>" : "") + "</li>";
       });

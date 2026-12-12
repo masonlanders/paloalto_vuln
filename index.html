@@ -63,7 +63,11 @@
 
         <div class="field" id="content-field" data-firewall-only>
           <label for="content">Apps &amp; Threats version <span class="opt">optional</span></label>
-          <input id="content" name="content" placeholder="9183-10399" spellcheck="false" autocapitalize="off">
+          <div class="combo">
+            <input id="content" name="content" placeholder="Pick Latest, or type e.g. 9183" spellcheck="false" autocapitalize="off">
+            <svg class="combo-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </div>
+          <small class="hint">Device › Dynamic Updates › Applications and Threats</small>
         </div>
 
         <div class="field" id="gp-field" data-firewall-only>
