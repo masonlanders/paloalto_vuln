@@ -126,7 +126,50 @@ def build(item, previous):
     }
 
 
+RELEASES_URL = "https://endoflife.date/api/panos.json"
+RELEASES_OUT = os.path.join(os.path.dirname(__file__), "..", "data", "releases.json")
+CYCLE_RE = re.compile(r"^\d{1,2}\.\d{1,2}$")
+BUILD_RE = re.compile(r"^\d{1,2}\.\d{1,2}\.\d{1,3}(-h\d{1,3})?$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def fetch_releases():
+    """Newest build and end-of-life date for each PAN-OS branch, from endoflife.date.
+    A failure keeps the previous file: release info is a hint, not essential."""
+    try:
+        rows = get_json(RELEASES_URL)
+    except Exception as e:
+        print(f"warn: release data unavailable: {e}", file=sys.stderr)
+        return
+    branches = []
+    for r in rows if isinstance(rows, list) else []:
+        cycle, latest = str(r.get("cycle", "")), str(r.get("latest", ""))
+        if not (CYCLE_RE.match(cycle) and BUILD_RE.match(latest)):
+            continue  # skips 9.0-XFR and anything unexpected
+        link = r.get("link") if isinstance(r.get("link"), str) and r["link"].startswith("https://docs.paloaltonetworks.com/") else None
+        date = lambda k: r[k] if isinstance(r.get(k), str) and DATE_RE.match(r[k]) else None
+        branches.append({"branch": cycle, "latest": latest, "latestDate": date("latestReleaseDate"),
+                         "released": date("releaseDate"), "eol": date("eol"), "notes": link})
+    if not branches:
+        print("warn: release data empty", file=sys.stderr)
+        return
+    out = {"source": "https://endoflife.date/panos", "branches": branches}
+    try:
+        with open(RELEASES_OUT) as f:
+            if json.load(f).get("branches") == branches:
+                print("releases: no change")
+                return
+    except (FileNotFoundError, ValueError):
+        pass
+    out["generatedAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with open(RELEASES_OUT, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    print(f"wrote {len(branches)} release branches")
+
+
 def main():
+    fetch_releases()
     previous = load_previous()
     all_items = list_all()
     items = [i for i in all_items if any(is_panos_product(p) for p in i.get("product", []))]

@@ -40,7 +40,7 @@ jobs:
           if git diff --quiet -- data/; then echo "no data change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/advisories.json
+          git add data/advisories.json data/releases.json
           git commit -m "Refresh advisory data"
           git push
 
@@ -51,6 +51,7 @@ jobs:
           cp -r index.html CNAME css js _site/
           mkdir _site/data
           cp data/advisories.json _site/data/
+          [ -f data/releases.json ] && cp data/releases.json _site/data/
           # When this run last checked the feed, even if nothing changed.
           python3 - <<'PY'
           import json, time

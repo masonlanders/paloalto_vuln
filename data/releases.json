@@ -1,0 +1,134 @@
+{
+ "source": "https://endoflife.date/panos",
+ "branches": [
+  {
+   "branch": "12.2",
+   "latest": "12.2.4-h5",
+   "latestDate": "2026-12-07",
+   "released": "2026-07-30",
+   "eol": "2029-07-30",
+   "notes": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-h5-addressed-issues"
+  },
+  {
+   "branch": "12.1",
+   "latest": "12.1.11-h1",
+   "latestDate": "2026-12-07",
+   "released": "2025-08-28",
+   "eol": "2028-08-28",
+   "notes": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/pan-os-12-1-11-known-and-addressed-issues/pan-os-12-1-11-h1-addressed-issues"
+  },
+  {
+   "branch": "11.2",
+   "latest": "11.2.16-h4",
+   "latestDate": "2026-12-07",
+   "released": "2024-05-02",
+   "eol": "2027-05-02",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-16-known-and-addressed-issues/pan-os-11-2-16-h4-addressed-issues"
+  },
+  {
+   "branch": "11.1",
+   "latest": "11.1.16-h9",
+   "latestDate": "2026-12-10",
+   "released": "2023-11-03",
+   "eol": "2027-05-03",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-release-notes/pan-os-11-1-16-known-and-addressed-issues/pan-os-11-1-16-h9-addressed-issues"
+  },
+  {
+   "branch": "11.0",
+   "latest": "11.0.6-h1",
+   "latestDate": "2024-11-17",
+   "released": "2022-11-17",
+   "eol": "2024-11-17",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/11-0/pan-os-release-notes/pan-os-11-0-6-known-and-addressed-issues/pan-os-11-0-6-h1-addressed-issues"
+  },
+  {
+   "branch": "10.2",
+   "latest": "10.2.18-h16",
+   "latestDate": "2026-12-07",
+   "released": "2022-02-27",
+   "eol": "2025-08-27",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/10-2/pan-os-release-notes/pan-os-10-2-18-known-and-addressed-issues/pan-os-10-2-18-h16-addressed-issues"
+  },
+  {
+   "branch": "10.1",
+   "latest": "10.1.14-h20",
+   "latestDate": "2025-11-25",
+   "released": "2021-05-31",
+   "eol": "2024-12-01",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/10-1/pan-os-release-notes/pan-os-10-1-14-known-and-addressed-issues/pan-os-10-1-14-h20-addressed-issues"
+  },
+  {
+   "branch": "10.0",
+   "latest": "10.0.12-h6",
+   "latestDate": "2024-05-29",
+   "released": "2020-07-16",
+   "eol": "2022-07-16",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/10-0/pan-os-release-notes/pan-os-10-0-addressed-issues/pan-os-10-0-12-h6-addressed-issues"
+  },
+  {
+   "branch": "9.1",
+   "latest": "9.1.19",
+   "latestDate": "2024-05-22",
+   "released": "2019-12-13",
+   "eol": "2024-06-30",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-release-notes/pan-os-9-1-addressed-issues/pan-os-9-1-19-addressed-issues"
+  },
+  {
+   "branch": "9.0",
+   "latest": "9.0.17-h5",
+   "latestDate": "2023-12-30",
+   "released": "2019-02-06",
+   "eol": "2022-03-01",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/9-0/pan-os-release-notes/pan-os-9-0-addressed-issues/pan-os-9-0-17-h5-addressed-issues"
+  },
+  {
+   "branch": "8.1",
+   "latest": "8.1.24",
+   "latestDate": "2022-10-11",
+   "released": "2018-03-01",
+   "eol": "2022-03-01",
+   "notes": "https://docs.paloaltonetworks.com/pan-os/8-1/pan-os-release-notes/pan-os-8-1-addressed-issues/pan-os-8-1-24-addressed-issues"
+  },
+  {
+   "branch": "8.0",
+   "latest": "8.0.20",
+   "latestDate": "2019-10-23",
+   "released": "2017-01-29",
+   "eol": "2019-10-31",
+   "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/pan-os/8-0/pan-os-release-notes/pan-os-release-notes.pdf"
+  },
+  {
+   "branch": "7.1",
+   "latest": "7.1.26",
+   "latestDate": "2020-04-30",
+   "released": "2016-03-29",
+   "eol": "2020-06-30",
+   "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/pan-os/7-1/pan-os-release-notes/pan-os-release-notes.pdf"
+  },
+  {
+   "branch": "7.0",
+   "latest": "7.0.19",
+   "latestDate": "2018-03-29",
+   "released": "2015-06-04",
+   "eol": "2017-12-04",
+   "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/eol/pan-os-70-release-notes.pdf"
+  },
+  {
+   "branch": "6.1",
+   "latest": "6.1.22",
+   "latestDate": "2018-10-22",
+   "released": "2014-10-25",
+   "eol": "2018-10-25",
+   "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/eol/pan-os-61-release-notes.pdf"
+  },
+  {
+   "branch": "6.0",
+   "latest": "6.0.15",
+   "latestDate": "2017-11-14",
+   "released": "2014-01-19",
+   "eol": "2017-03-19",
+   "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/eol/pan-os-60-release-notes.pdf"
+  }
+ ],
+ "generatedAt": "2026-12-12T16:28:53Z"
+}

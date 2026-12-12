@@ -2,6 +2,7 @@
   "use strict";
   var M = window.PanMatch;
   var advisories = [];
+  var releases = [];   // newest build per PAN-OS branch (data/releases.json, from endoflife.date)
   var lastResults = [];
   var STORAGE_KEY = "panos-check:device";
   var $ = function (id) { return document.getElementById(id); };
@@ -639,6 +640,57 @@
     return '<p class="device-line">' + parts.join('<span class="sep">·</span>') + lifeBadge(device.platform) + "</p>";
   }
 
+  // ---- recommended build: newest release on the device's branch, or the nearest supported branch ----
+  var PREFERRED_URL = "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClNSCA0";
+
+  function branchNum(b) { var p = String(b).split("."); return (+p[0]) * 100 + (+p[1]); }
+  function daysSince(ymd) { return (Date.now() - new Date(ymd + "T00:00:00Z").getTime()) / 864e5; }
+  // A branch still counts as supported while it gets builds, even past its listed end-of-life date
+  // (Palo Alto extends some branches for hardware that can't move on).
+  function branchSupported(r) {
+    var today = new Date().toISOString().slice(0, 10);
+    return !!((r.eol && r.eol >= today) || (r.latestDate && daysSince(r.latestDate) <= 180));
+  }
+
+  function recommendedBuild(device) {
+    var v = M.parseVersion(device.panos);
+    if (!v || !releases.length) return "";
+    var cur = releases.filter(function (r) { return r.branch === v.branch; })[0];
+    var supported = releases.filter(branchSupported);
+    var target = cur && branchSupported(cur) ? cur : null, moved = false;
+    if (!target) {
+      // Nearest newer supported branch; fewer upgrade hops than jumping to the newest.
+      target = supported.filter(function (r) { return branchNum(r.branch) > branchNum(v.branch); })
+        .sort(function (a, b) { return branchNum(a.branch) - branchNum(b.branch); })[0] || null;
+      moved = !!target;
+    }
+    if (!target) return "";
+    var res = M.evaluateAll(advisories, Object.assign({}, matchDevice(device), { panos: target.latest }));
+    var c = countStatuses(res);
+    var onIt = M.compareVersions(M.parseVersion(target.latest), v) === 0;
+    var behind = M.compareVersions(M.parseVersion(target.latest), v) > 0;
+
+    var h = '<div class="rec-build"><span class="eyebrow">Recommended build</span>' +
+      '<div class="rb-main"><span class="build">PAN-OS ' + esc(target.latest) + "</span>" +
+      '<span class="rb-meta">Newest on ' + esc(target.branch) + (target.latestDate ? " · released " + fmtDay(target.latestDate) : "") + "</span></div>";
+    if (moved) {
+      h += "<p>PAN-OS " + esc(v.branch) + " no longer gets fixes" + (cur && cur.eol ? " (end of life " + fmtDay(cur.eol) + ")" : "") +
+        ". " + esc(target.branch) + " is the nearest supported branch. Check that your model can run it first.</p>";
+    }
+    var verdict = c.affected
+      ? "Still affected by <b>" + c.affected + "</b> " + (c.affected === 1 ? "advisory" : "advisories") + " on that build."
+      : "No known advisory affects this device on that build" + (c.conditional ? "" : ".");
+    var dep = c.conditional === 1 ? " depends" : " depend";
+    if (!c.affected && c.conditional) verdict += ", other than <b>" + c.conditional + "</b> that" + dep + " on configuration.";
+    else if (c.affected && c.conditional) verdict += " <b>" + c.conditional + "</b> more" + dep + " on configuration.";
+    h += "<p>" + (onIt ? "You're on it. " : behind ? "" : "Your build is newer than the latest listed. ") + verdict + "</p>";
+    h += '<p class="rb-links">' +
+      (target.notes ? '<a href="' + esc(target.notes) + '" target="_blank" rel="noopener noreferrer">Release notes ↗</a>' : "") +
+      '<a href="' + PREFERRED_URL + '" target="_blank" rel="noopener noreferrer">Palo Alto preferred releases ↗</a>' +
+      '<span class="rb-note">Preferred releases need a support login. Build data: endoflife.date.</span></p>';
+    return h + "</div>";
+  }
+
   var CHECKLIST = '<details class="sub"><summary>Upgrade checklist</summary><ol class="steps">' +
     "<li>Review the items marked <em>Depends on config</em> to see whether their required configuration applies to you.</li>" +
     "<li>Until you upgrade, apply the listed workarounds and enable Threat Prevention signatures where offered.</li>" +
@@ -659,7 +711,7 @@
       el.className = "upgrade ok";
       el.innerHTML = html + '<div class="action"><span class="eyebrow">Recommended action</span>' +
         '<h2 class="action-title">No upgrade needed</h2>' +
-        "<p>No published advisory applies to PAN-OS " + esc(device.panos) + " on this device. Keep content updates on and check again after new advisories.</p></div>";
+        "<p>No published advisory applies to PAN-OS " + esc(device.panos) + " on this device. Keep content updates on and check again after new advisories.</p></div>" + recommendedBuild(device);
       return;
     }
     var rec = recommendUpgrade(actionable, md);
@@ -688,7 +740,7 @@
         " branch for these advisories. The branch may be end-of-life; each advisory's solution table lists the fixed releases.</p>";
     }
     el.className = "upgrade";
-    el.innerHTML = html + CHECKLIST + "</div>";
+    el.innerHTML = html + CHECKLIST + "</div>" + recommendedBuild(device);
   }
 
   function coverageBox(cov) {
@@ -1047,8 +1099,19 @@
     if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
 
+  // Release data is optional: without it the page just skips the recommended build.
+  var releasesLoaded = fetch("data/releases.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      releases = (d && Array.isArray(d.branches) ? d.branches : []).filter(function (r) {
+        return r && /^\d+\.\d+$/.test(r.branch) && M.parseVersion(r.latest) && (!r.notes || /^https:\/\/docs\.paloaltonetworks\.com\//.test(r.notes));
+      });
+    })
+    .catch(function () { releases = []; });
+
   fetch("data/advisories.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) { return releasesLoaded.then(function () { return data; }); })
     .then(function (data) {
       advisories = data.advisories || [];
       renderSync(data, null);
