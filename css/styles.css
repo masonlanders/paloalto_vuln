@@ -101,7 +101,7 @@ svg { flex: none; }
   max-width: 1240px; margin: 0 auto; padding: 24px;
   display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start;
 }
-.sidebar { position: sticky; top: 76px; }
+.sidebar { position: static; }
 .main { display: grid; gap: 16px; min-width: 0; }
 #intro, #results { display: grid; gap: 16px; }
 #results[hidden], #intro[hidden] { display: none; }
@@ -296,7 +296,7 @@ pre.solution {
 
 
 /* ---------- fleet list (sidebar) ---------- */
-.sidebar { display: grid; gap: 12px; max-height: calc(100vh - 96px); overflow-y: auto; padding-bottom: 4px; }
+.sidebar { display: grid; gap: 12px; align-content: start; }
 .fleet-card { padding: 16px 16px 12px; }
 .fleet-card .card-head { margin-bottom: 10px; }
 .btn-add {
