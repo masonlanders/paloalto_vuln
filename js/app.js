@@ -697,6 +697,68 @@
     "<li>Install the target build under Device › Software, following Palo Alto's upgrade path for your release.</li>" +
     "<li>Run this check again with the new version.</li></ol></details>";
 
+  // ---- what to do besides upgrading ----
+  var NO_WORKAROUND = /^(no (known )?workarounds?|there (are|is) no (known )?workaround|no workaround or mitigation|n\/a|tbd|none)\b/i;
+
+  /** A short, readable mitigation from an advisory's workaround text, or null. */
+  function mitigationText(adv) {
+    var t = String(adv.workaround || "").replace(/\(?https?:\/\/\S+\)?/g, "").replace(/\s+/g, " ").trim();
+    if (!t || NO_WORKAROUND.test(t)) return null;
+    var parts = t.split(/\s\*\s|\s\d\.\s/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var out = parts[0];
+    // "Mitigate by taking any of the following actions:" — use the actions' lead-ins instead.
+    if (/:$/.test(out) && parts.length > 1) {
+      out = parts.slice(1, 4).map(function (x) { return x.split(/[:.]\s/)[0].replace(/[.;:\s]+$/, ""); }).join("; ") + ".";
+    } else {
+      var m = /^(.{40,260}?[.!])\s/.exec(out + " ");
+      if (m) out = m[1];
+    }
+    out = out.replace(/^recommended mitigation\s*[—:–-]\s*/i, "").replace(/\.{2,}$/, ".");
+    out = out.charAt(0).toUpperCase() + out.slice(1);
+    if (out.length > 280) out = out.slice(0, 277).replace(/\s+\S*$/, "") + "…";
+    return out;
+  }
+
+  function advLinks(list) {
+    return list.map(function (r) { return '<a href="#adv-' + esc(r.adv.id) + '">' + esc(r.adv.id) + "</a>"; }).join(", ");
+  }
+
+  /** Mitigations for confirmed advisories; management-interface ones collapse into one step. */
+  function mitigationsHtml(affected) {
+    var mgmt = [], items = [];
+    affected.forEach(function (r) {
+      if (M.isManagementIssue(r.adv)) { mgmt.push(r); return; }
+      var t = mitigationText(r.adv);
+      if (t) items.push('<li><a href="#adv-' + esc(r.adv.id) + '" class="mono">' + esc(r.adv.id) + "</a> " + esc(t) + "</li>");
+    });
+    if (mgmt.length) {
+      items.unshift("<li><b>Restrict management interface access</b> to trusted internal addresses only (" + advLinks(mgmt) + ").</li>");
+    }
+    if (!items.length) return "";
+    return '<details class="sub mitig"' + (items.length <= 4 ? " open" : "") + "><summary>Can't upgrade yet? Mitigate now (" + items.length + ")</summary>" +
+      '<ul class="mitig-list">' + items.join("") + "</ul>" +
+      "<p class=\"hint\">Mitigations reduce risk until you upgrade; open each advisory for the full steps.</p></details>";
+  }
+
+  /** Config-dependent advisories grouped by the feature that decides them. */
+  function configItemsHtml(conditional) {
+    var byKey = {}, order = [], other = [];
+    conditional.forEach(function (r) {
+      var fs = M.featuresFor(r.adv).filter(function (f) { return f.key !== "globalprotect"; });
+      if (!fs.length) { other.push(r); return; }
+      fs.forEach(function (f) {
+        if (!byKey[f.key]) { byKey[f.key] = { label: f.label, list: [] }; order.push(f.key); }
+        byKey[f.key].list.push(r);
+      });
+    });
+    var li = order.sort(function (a, b) { return byKey[b].list.length - byKey[a].list.length; }).map(function (k) {
+      var g = byKey[k];
+      return '<li><span class="cfg-name">' + esc(g.label) + '</span><span class="cfg-ids">' + advLinks(g.list) + "</span></li>";
+    });
+    if (other.length) li.push('<li><span class="cfg-name">Other specific settings</span><span class="cfg-ids">' + advLinks(other) + "</span></li>");
+    return '<ul class="cfg-list">' + li.join("") + "</ul>";
+  }
+
   /** The first thing a reader sees: what to do, in one sentence. */
   function renderUpgrade(results, device) {
     var md = matchDevice(device);
@@ -715,13 +777,36 @@
       return;
     }
     var rec = recommendUpgrade(actionable, md);
+    var affected = actionable.filter(function (r) { return r.result.status === "affected"; });
+    var conditional = actionable.filter(function (r) { return r.result.status === "conditional"; });
     html += '<div class="action"><span class="eyebrow">Recommended action</span>';
+    if (!affected.length) {
+      // Nothing confirmed: the first step is checking configuration, not upgrading.
+      el.className = "upgrade review";
+      html += '<h2 class="action-title">Review your configuration</h2>' +
+        "<p>Nothing is confirmed to affect this device. <b>" + conditional.length + "</b> " +
+        (conditional.length === 1 ? "advisory applies" : "advisories apply") +
+        " only if you use the features below. Turn off any you don't need, or answer them under <a href=\"#features\" data-open-features>Security features</a> to settle them.</p>" +
+        configItemsHtml(conditional);
+      if (rec.best && rec.best.score) {
+        html += '<p class="alt">If you use them, upgrade to <b class="mono">PAN-OS ' + esc(M.formatVersion(rec.best.c.v)) + "</b>" +
+          (rec.best.c.eta ? " (ETA " + esc(rec.best.c.eta) + ")" : "") + " or later to clear " +
+          (rec.best.score === conditional.length ? "them all" : rec.best.score + " of them") + ".</p>";
+      }
+      el.innerHTML = html + "</div>" + recommendedBuild(device);
+      return;
+    }
     if (rec.best && rec.best.score) {
       var b = rec.best, target = M.formatVersion(b.c.v);
       html += '<h2 class="action-title">Upgrade to <span class="build">PAN-OS ' + esc(target) + "</span> or later" +
         ' <button type="button" class="copy" data-copy="' + esc(target) + '">Copy</button></h2>';
       if (b.c.eta) html += '<p><span class="eta">Not released yet · ETA ' + esc(b.c.eta) + "</span></p>";
-      html += "<p>This fixes <b>" + b.score + " of the " + actionable.length + "</b> advisories that apply to this device.";
+      var openIds = b.remaining.map(function (r) { return r.adv.id; });
+      var fixedA = affected.filter(function (r) { return openIds.indexOf(r.adv.id) === -1; }).length;
+      var fixedC = conditional.filter(function (r) { return openIds.indexOf(r.adv.id) === -1; }).length;
+      html += "<p>This fixes " + (fixedA === affected.length ? (affected.length === 1 ? "the <b>1</b> confirmed advisory" : "all <b>" + affected.length + "</b> confirmed advisories")
+          : "<b>" + fixedA + " of the " + affected.length + "</b> confirmed advisories") +
+        (conditional.length ? ", plus " + (fixedC === conditional.length ? "all " : fixedC + " of ") + "the <b>" + conditional.length + "</b> that depend on configuration" : "") + ".";
       if (b.remaining.length) {
         html += " Still open on that build: " + b.remaining.map(function (r) {
           return '<a href="#adv-' + esc(r.adv.id) + '">' + esc(r.adv.id) + "</a>";
@@ -739,6 +824,10 @@
         "<p>No fixed build is published on the PAN-OS " + esc(M.parseVersion(device.panos).branch) +
         " branch for these advisories. The branch may be end-of-life; each advisory's solution table lists the fixed releases.</p>";
     }
+    if (conditional.length) {
+      html += "<p>Answer the <a href=\"#features\" data-open-features>Security features</a> questions to settle the configuration-dependent ones.</p>";
+    }
+    html += mitigationsHtml(affected);
     el.className = "upgrade";
     el.innerHTML = html + CHECKLIST + "</div>" + recommendedBuild(device);
   }
@@ -983,6 +1072,13 @@
   $("contact-form").addEventListener("submit", sendContact);
   $("contact-cancel").addEventListener("click", function () { $("contact-dialog").close(); });
   document.addEventListener("click", function (e) {
+    var fl = e.target.closest && e.target.closest("[data-open-features]");
+    if (fl) {
+      e.preventDefault();
+      var det = $("features"); det.open = true;
+      det.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var b = e.target.closest && e.target.closest("[data-contact]");
     if (b) openContact(b.getAttribute("data-contact"));
   });

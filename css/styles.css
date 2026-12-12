@@ -489,6 +489,15 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .action .alt { background: var(--surface); border: 0; }
 .action .sub { border-top-color: color-mix(in srgb, var(--accent) 18%, transparent); }
 .summary .eyebrow { margin-bottom: -8px; }
+.upgrade.review .action { background: var(--warn-wash); }
+.upgrade.review .action .eyebrow { color: var(--warn-ink); }
+.cfg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.cfg-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); font-size: 0.9rem; }
+.cfg-name { font-weight: 600; color: var(--ink); }
+.cfg-ids { font-size: 0.82rem; color: var(--ink-3); }
+.mitig-list { margin: 8px 0 6px; padding-left: 18px; display: grid; gap: 6px; font-size: 0.88rem; color: var(--ink-2); }
+.mitig-list .mono { font-weight: 600; margin-right: 4px; }
+.mitig .hint { margin: 0; }
 .rec-build { display: grid; gap: 8px; margin-top: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; }
 .rec-build p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
 .rb-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

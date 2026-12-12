@@ -519,6 +519,6 @@
     parseVersion: parseVersion, isPanorama: isPanorama, FEATURES: FEATURES, GROUPS: GROUPS, featuresFor: featuresFor, applicability: applicability, compareVersions: cmp, formatVersion: fmt,
     evalRange: evalRange, evaluate: evaluate, evaluateAll: evaluateAll,
     recommendFix: recommendFix, fixedTargets: fixedTargets, threatCoverage: threatCoverage,
-    requiresGlobalProtect: requiresGlobalProtect, SEV_ORDER: SEV_ORDER
+    requiresGlobalProtect: requiresGlobalProtect, isManagementIssue: isManagementIssue, SEV_ORDER: SEV_ORDER
   };
 })(typeof window !== "undefined" ? window : globalThis);
