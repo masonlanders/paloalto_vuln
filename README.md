@@ -8,7 +8,7 @@ Not affiliated with Palo Alto Networks. Always confirm a result against the link
 
 ## What it does
 
-- **Matches every PAN-OS and Panorama advisory** from Palo Alto's [PSIRT feed](https://security.paloaltonetworks.com/), refreshed every 6 hours.
+- **Matches every PAN-OS and Panorama advisory** from Palo Alto's [PSIRT feed](https://security.paloaltonetworks.com/), re-checked hourly (GitHub may skip some runs).
 - **Recommends an action, not always an upgrade.**
   - If advisories are confirmed, it names the lowest build that clears the most of them and lists mitigations for the meantime: workarounds and Threat Prevention signature IDs.
   - If the only open advisories depend on configuration, it starts with "Review your configuration" and lists the feature behind each one.
@@ -80,7 +80,7 @@ python3 -m http.server 8000           # then open http://localhost:8000
 
 ## Deployment and security
 
-- A GitHub Actions workflow runs every 6 hours and on every push to `main`. It fetches the feeds, runs the tests, commits any data change, and deploys to GitHub Pages.
+- A GitHub Actions workflow runs hourly (GitHub may skip some scheduled runs) and on every push to `main`. It fetches the feeds, runs the tests, commits any data change, and deploys to GitHub Pages.
 - Only the site files (`index.html`, `css/`, `js/`, `data/`) are published, never scripts, tests or workflow files.
 - Actions are pinned to commit SHAs, and each job has only the permissions it needs. Dependabot keeps the pinned Actions current.
 - The page sets a strict Content Security Policy. All feed data is escaped before display, and links shared via the URL are validated before use.
