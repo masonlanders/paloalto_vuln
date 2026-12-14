@@ -327,7 +327,8 @@ pre.solution {
 .open-link { font-size: 0.88rem; font-weight: 600; text-decoration: none; }
 .empty { color: var(--ink-3); text-align: center; padding: 36px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 
-.site-footer { color: var(--ink-3); font-size: 0.8rem; padding: 12px 2px 24px; }
+.site-footer { color: var(--ink-3); font-size: 0.8rem; border-top: 1px solid var(--line); background: var(--surface); margin-top: 24px; }
+.site-footer-inner { max-width: 1240px; margin: 0 auto; padding: 20px 24px 28px; }
 .site-footer p { margin: 0; max-width: 80ch; }
 .site-footer a { color: inherit; }
 
