@@ -19,11 +19,11 @@
   },
   {
    "branch": "11.2",
-   "latest": "11.2.16-h4",
-   "latestDate": "2026-12-07",
+   "latest": "11.2.16-h5",
+   "latestDate": "2026-12-13",
    "released": "2024-05-02",
    "eol": "2027-05-02",
-   "notes": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-16-known-and-addressed-issues/pan-os-11-2-16-h4-addressed-issues"
+   "notes": "https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-release-notes/pan-os-11-2-16-known-and-addressed-issues/pan-os-11-2-16-h5-addressed-issues"
   },
   {
    "branch": "11.1",
@@ -130,5 +130,5 @@
    "notes": "https://docs.paloaltonetworks.com/content/dam/techdocs/en_US/pdf/eol/pan-os-60-release-notes.pdf"
   }
  ],
- "generatedAt": "2026-12-12T16:28:53Z"
+ "generatedAt": "2026-12-14T15:57:05Z"
 }
