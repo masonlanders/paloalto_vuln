@@ -83,12 +83,8 @@
       eos: "<b>" + name + " is end of sale</b> since " + fmtDay(l.eos) + ". It stays supported until end of life on <b>" + fmtDay(l.eol) + "</b>; plan its replacement before then.",
       "eos-soon": "<b>" + name + " reaches end of sale on " + fmtDay(l.eos) + "</b>, and end of life on " + fmtDay(l.eol) + "."
     }[l.state];
-    var kind = M.isPanorama(platformForMatch(model)) ? "Panorama appliance" : "firewall";
-    var reach = CONTACT_KEY
-      ? '<span class="reach">If you need assistance procuring a new ' + kind + ', please <button type="button" data-contact="' + esc(model) + '">reach out</button>.</span>'
-      : "";
     return '<div class="notice notice-' + l.state + '"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4M8 11v.5"/></svg><p>' + msg +
-      ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a>' + reach + "</p></div>";
+      ' <a href="' + LIFECYCLE_SOURCE + '" target="_blank" rel="noopener noreferrer">Lifecycle dates ↗</a></p></div>';
   }
 
   // ---- which PAN-OS branches each model runs ----
@@ -132,80 +128,19 @@
   function modelBranches(model) { return MODEL_BRANCHES[model] || null; }
   function branchRange(mb) { var b = mb.br; return b.length === 1 ? b[0] : b[0] + "–" + b[b.length - 1]; }
 
-  // ---- "reach out" contact form for end-of-sale / end-of-life hardware ----
-  // Messages go through Web3Forms, which forwards them by email; the destination address is
-  // stored with Web3Forms and never appears on this site. The access key is public by design.
-  var CONTACT_KEY = "990a868a-d0fe-4e99-8371-a0d423540419";
-  var CONTACT_URL = "https://api.web3forms.com/submit";
+  // ---- problem reports: a pre-filled GitHub issue. Nothing is sent from this page; the person
+  // reviews the text on GitHub and decides whether to post it. ----
+  var ISSUES_URL = "https://github.com/masonlanders/paloalto_vuln/issues/new";
 
-  // Modes: "replace" (end-of-sale hardware), "report" (a wrong result), "general".
-  var CONTACT_COPY = {
-    replace: { title: "Get help replacing this device", intro: "Send a note and I'll get back to you about procuring a replacement." },
-    report: { title: "Report a problem", intro: "Spotted a wrong match, a missing advisory or a bug? Tell me what you saw and I'll look into it." },
-    general: { title: "Contact", intro: "Questions, ideas or feedback about this tool are welcome." }
-  };
-
-  function openContact(opts) {
-    var f = $("contact-form"), mode = CONTACT_COPY[opts.mode] ? opts.mode : "general", copy = CONTACT_COPY[mode];
-    f.reset();
-    var st = $("contact-status"); st.hidden = true; st.className = "contact-status";
-    $("contact-send").disabled = false;
-    $("contact-title").textContent = copy.title;
-    f.dataset.mode = mode;
-    f.dataset.model = opts.model || "";
-    f.dataset.context = "";
-    if (mode === "replace") {
-      var l = lifecycle(opts.model);
-      f.message.value = "I'd like help replacing my " + labelFor(opts.model) +
-        (l ? " (" + (l.state === "eol" ? "end of life " + fmtDay(l.eol) : "end of sale " + fmtDay(l.eos)) + ")" : "") + ".";
-    } else if (mode === "report") {
-      var d = active();
-      var ctx = d && M.parseVersion(d.panos) ? labelFor(d.platform) + " on PAN-OS " + d.panos : "";
-      if (opts.adv) {
-        var r = (results[d.id] || []).filter(function (x) { return x.adv.id === opts.adv; })[0];
-        ctx = opts.adv + (ctx ? " · " + ctx : "") + (r ? " · shown as " + STATUS_LABEL[r.result.status] : "");
-        f.message.value = "This result looks wrong: " + ctx + ".\n\nWhat I expected: ";
-      }
-      f.dataset.context = ctx;
-    }
-    // Say exactly what leaves the browser besides what the person types.
-    var extra = f.dataset.model ? " The device model (" + labelFor(f.dataset.model) + ") is included."
-      : f.dataset.context ? " This is included: " + f.dataset.context + "." : "";
-    $("contact-intro").textContent = copy.intro + extra +
-      " It's sent through Web3Forms by email; device names and your device list are never sent.";
-    $("contact-dialog").showModal();
-    f.name.focus();
-  }
-
-  function sendContact(e) {
-    e.preventDefault();
-    var f = $("contact-form"), st = $("contact-status");
-    if (f.botcheck.checked) return;
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-    var body = {
-      access_key: CONTACT_KEY,
-      subject: "PAN-OS Advisory Check: " + ({ replace: "replacement help for " + labelFor(f.dataset.model || ""),
-        report: "problem report" + (f.dataset.context ? " (" + f.dataset.context + ")" : ""), general: "message" }[f.dataset.mode] || "message"),
-      from_name: "PAN-OS Advisory Check",
-      name: f.name.value.trim(),
-      email: f.email.value.trim(),
-      company: f.company.value.trim(),
-      device: f.dataset.model ? labelFor(f.dataset.model) : (f.dataset.context || ""),
-      message: f.message.value.trim()
-    };
-    $("contact-send").disabled = true;
-    st.hidden = false; st.className = "contact-status"; st.textContent = "Sending…";
-    fetch(CONTACT_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
-      .then(function (ok) {
-        if (!ok) throw new Error("send failed");
-        st.className = "contact-status ok"; st.textContent = "Thanks, your message was sent. You'll hear back by email.";
-        setTimeout(function () { $("contact-dialog").close(); }, 2200);
-      })
-      .catch(function () {
-        st.className = "contact-status err"; st.textContent = "Couldn't send right now. Please try again in a moment.";
-        $("contact-send").disabled = false;
-      });
+  function issueUrl(advId) {
+    var d = active(), r = advId && d ? (results[d.id] || []).filter(function (x) { return x.adv.id === advId; })[0] : null;
+    var title = advId ? "Wrong result: " + advId : "Problem report";
+    var body = advId
+      ? "Advisory: " + advId + "\nShown as: " + (r ? STATUS_LABEL[r.result.status] : "?") +
+        "\nModel: " + (d ? labelFor(d.platform) : "?") + "\nPAN-OS: " + (d && d.panos ? d.panos : "?") +
+        "\n\nWhat I expected:\n\n(Edit or remove any details above before submitting.)"
+      : "What happened:\n\nWhat I expected:\n";
+    return ISSUES_URL + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
   }
 
   function fmtDay(ymd) {
@@ -1201,7 +1136,7 @@
         (boxes ? '<div class="boxes">' + boxes + "</div>" : "") +
         "<div>" + subs + "</div>" +
         '<p class="row-links"><a class="open-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Open advisory on security.paloaltonetworks.com ↗</a>' +
-          (CONTACT_KEY ? '<button type="button" class="link-btn" data-report="' + esc(a.id) + '">Report a wrong result</button>' : "") + "</p>" +
+          '<button type="button" class="link-btn" data-report="' + esc(a.id) + '">Report a wrong result ↗</button>' + "</p>" +
       "</div></details>";
   }
 
@@ -1381,8 +1316,6 @@
   initPanosCombo();
   initContentCombo();
   fillFeatureRows();
-  $("contact-form").addEventListener("submit", sendContact);
-  $("contact-cancel").addEventListener("click", function () { $("contact-dialog").close(); });
   document.addEventListener("click", function (e) {
     var fl = e.target.closest && e.target.closest("[data-open-features]");
     if (fl) {
@@ -1391,12 +1324,8 @@
       det.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    var b = e.target.closest && e.target.closest("[data-contact]");
-    if (b) { openContact({ mode: "replace", model: b.getAttribute("data-contact") }); return; }
-    var cm = e.target.closest && e.target.closest("[data-contact-mode]");
-    if (cm) { openContact({ mode: cm.getAttribute("data-contact-mode") }); return; }
     var rp = e.target.closest && e.target.closest("[data-report]");
-    if (rp) { e.preventDefault(); openContact({ mode: "report", adv: rp.getAttribute("data-report") }); return; }
+    if (rp) { e.preventDefault(); window.open(issueUrl(rp.getAttribute("data-report")), "_blank", "noopener,noreferrer"); return; }
     var lk = e.target.closest && e.target.closest("[data-lookup]");
     if (lk) { e.preventDefault(); openLookup(lk.getAttribute("data-lookup")); }
   });

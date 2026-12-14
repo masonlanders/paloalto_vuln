@@ -21,13 +21,13 @@ Not affiliated with Palo Alto Networks. Always confirm a result against the link
 - **Export:** copy a plain-text summary for a ticket, download a CSV of open advisories for every device, or print a clean report (or save it as PDF).
 - **CVE lookup:** enter a CVE or advisory ID to see whether each of your devices is affected, plus the affected and fixed versions per branch.
 - **Notification bar**: a one-line alert for the newest critical or high advisory that expands to the latest five, with announced dates, marked against your devices ("Affects 2 of 3", "Not affected").
-- **Report a problem:** each result has a "Report a wrong result" link; the footer has general contact.
+- **Report a problem:** each result has a "Report a wrong result" link that opens a pre-filled GitHub issue you can review before posting.
 
 ## Privacy
 
-Everything runs in your browser. Device details stay in the browser's local storage and in the page's URL fragment, which is the shareable link. Neither is sent to a server, apart from the contact form described below. There is no analytics or tracking. "Forget my devices" clears everything the page saved.
+Everything runs in your browser. Device details stay in the browser's local storage and in the page's URL fragment, which is the shareable link. The link holds everything entered, including device names and security-feature answers, so anyone given the link can read them. Neither is sent to a server. There is no analytics or tracking. "Forget my devices" clears everything the page saved.
 
-The only thing that sends data is the contact form (replacement help, "Report a problem" and general contact), and only when you press Send. It sends what you type, plus the context the dialog states: the device model for replacement requests, and the model, PAN-OS version and advisory for problem reports. Device names and the device list are never sent. Messages go through [Web3Forms](https://web3forms.com) by email; nothing is stored on this site.
+The page makes no outbound requests beyond its own data files. "Report a wrong result" opens a pre-filled GitHub issue in a new tab; nothing is posted unless you submit it there.
 
 ## Data sources
 
@@ -88,7 +88,7 @@ python3 -m http.server 8000           # then open http://localhost:8000
 
 ## Feedback
 
-Found a wrong match or have an idea? Open an issue in this repository, or use the contact link on the site.
+Found a wrong match or have an idea? Open an issue in this repository.
 
 ## License
 

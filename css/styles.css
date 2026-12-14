@@ -154,6 +154,8 @@ svg { flex: none; }
 .field label, .field legend, .flabel-strong { font-weight: 600; font-size: 0.85rem; padding: 0; margin-bottom: 0; }
 .opt { font-weight: 450; color: var(--ink-3); }
 .hint { color: var(--ink-3); font-size: 0.78rem; }
+.share-warn { margin: 8px 0 10px; padding: 8px 10px; border-radius: 6px; background: var(--warn-wash); color: var(--warn-ink); font-size: 0.78rem; line-height: 1.45; }
+.share-warn b { font-weight: 650; }
 input, select {
   font: inherit; color: var(--ink); width: 100%;
   background: var(--sunken); border: 1px solid var(--line-strong); border-radius: 6px; padding: 9px 11px;
@@ -478,11 +480,6 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 .dfield textarea { font: inherit; font-weight: 400; font-size: 0.9rem; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; }
 .dfield textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.contact-status { font-size: 0.86rem; }
-.contact-status.ok { color: var(--good); }
-.contact-status.err { color: var(--bad); }
-.notice .reach { display: block; margin-top: 6px; }
-.notice .reach button { font: inherit; font-weight: 650; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .btn-ghost, .btn-danger { font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; border-radius: 6px; padding: 8px 16px; }
 .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
@@ -723,7 +720,7 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 @media print {
   :root { color-scheme: light; }
   body { background: #fff !important; color: #111 !important; font-size: 11pt; }
-  .topbar, .alerts, .sidebar, .toolbar, .site-footer .footer-links, #sync-facts, .copy, .rb-links, .reach, dialog, .row-links, #latest-fleet { display: none !important; }
+  .topbar, .alerts, .sidebar, .toolbar, .site-footer .footer-links, #sync-facts, .copy, .rb-links, dialog, .row-links, #latest-fleet { display: none !important; }
   .layout { display: block !important; padding: 0 !important; max-width: none !important; }
   .main { display: block !important; }
   .card, .adv { box-shadow: none !important; break-inside: avoid; border-color: #ccc !important; background: #fff !important; }

@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="PAN-OS Advisory Check: are your Palo Alto devices vulnerable?">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Only this site's own scripts and data; inline styles are needed for the severity bar widths. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <script src="js/theme.js?v=__BUILD__"></script>
   <link rel="stylesheet" href="css/styles.css?v=__BUILD__">
@@ -120,6 +120,7 @@
             <span id="features-count" class="opt"></span>
           </summary>
           <p class="hint" id="features-hint">Answer what you know. Each answer settles advisories that only apply with that feature, and checks whether signature protection actually works.</p>
+          <p class="share-warn" role="note"><b>Your answers are saved in this page's link.</b> Anyone you send the link to can read them, including which risky settings you have on (for example, a management interface reachable from the internet). Share it only with people who should know.</p>
           <div class="feature-tools">
             <input type="search" id="feature-filter" placeholder="Find a feature…" aria-label="Find a feature" autocomplete="off" spellcheck="false">
             <label class="switch disabled" id="feature-relevant-label" title="Check advisories first">
@@ -141,7 +142,7 @@
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <p class="privacy">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z"/></svg>
-          <span>Checks run in your browser. Your devices are saved here and in the page link, so anyone you share the link with sees them. Nothing is sent anywhere unless you submit a contact form.
+          <span>Checks run in your browser and nothing you enter is sent anywhere. <b>The page link contains everything you enter</b> (device names, models, versions and security answers), so anyone you share it with can read it.
             <button type="button" id="forget" class="link-btn">Forget my devices</button></span>
         </p>
       </form>
@@ -194,8 +195,7 @@
           Hardware dates come from Palo Alto's <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates">end-of-life list</a>.
           This is an independent tool, not affiliated with Palo Alto Networks. Confirm results against the linked advisory before acting on them.</p>
         <nav class="footer-links" aria-label="Project links">
-          <button type="button" class="link-btn" data-contact-mode="report">Report a problem</button>
-          <button type="button" class="link-btn" data-contact-mode="general">Contact</button>
+          <a href="https://github.com/masonlanders/paloalto_vuln/issues/new" target="_blank" rel="noopener noreferrer">Report a problem ↗</a>
           <a href="https://github.com/masonlanders/paloalto_vuln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </nav>
       </footer>
@@ -228,26 +228,6 @@
       </form>
       <div id="lookup-out" class="lookup-out" aria-live="polite"></div>
     </div>
-  </dialog>
-
-  <dialog id="contact-dialog" class="dialog dialog-wide" aria-labelledby="contact-title">
-    <form id="contact-form" novalidate>
-      <div class="dialog-icon dialog-icon-accent" aria-hidden="true">
-        <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5"/></svg>
-      </div>
-      <h2 id="contact-title">Get help replacing this device</h2>
-      <p id="contact-intro">Send a note and I'll get back to you about procuring a replacement. Your message is sent privately; nothing is stored on this site.</p>
-      <label class="dfield"><span>Your name</span><input name="name" required maxlength="80" autocomplete="name"></label>
-      <label class="dfield"><span>Your email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <label class="dfield"><span>Company <span class="opt">optional</span></span><input name="company" maxlength="120" autocomplete="organization"></label>
-      <label class="dfield"><span>Message</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p id="contact-status" class="contact-status" role="status" hidden></p>
-      <div class="dialog-actions">
-        <button type="button" class="btn-ghost" id="contact-cancel">Cancel</button>
-        <button type="submit" class="btn-primary" id="contact-send">Send</button>
-      </div>
-    </form>
   </dialog>
 
   <script src="js/match.js?v=__BUILD__"></script>
