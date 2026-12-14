@@ -59,6 +59,46 @@ def as_severity(v):
     return v if v in SEVERITIES else None
 
 
+# CVSS characteristics, in the order and wording Palo Alto's advisory pages use.
+CVSS4_FIELDS = [
+    ("exploitMaturity", "Exploit Maturity"), ("vulnerabilityResponseEffort", "Response Effort"),
+    ("Recovery", "Recovery"), ("valueDensity", "Value Density"), ("attackVector", "Attack Vector"),
+    ("attackComplexity", "Attack Complexity"), ("attackRequirements", "Attack Requirements"),
+    ("Automatable", "Automatable"), ("userInteraction", "User Interaction"),
+    ("vulnConfidentialityImpact", "Product Confidentiality"), ("vulnIntegrityImpact", "Product Integrity"),
+    ("vulnAvailabilityImpact", "Product Availability"), ("privilegesRequired", "Privileges Required"),
+    ("subConfidentialityImpact", "Subsequent Confidentiality"), ("subIntegrityImpact", "Subsequent Integrity"),
+    ("subAvailabilityImpact", "Subsequent Availability"),
+]
+CVSS31_FIELDS = [
+    ("attackVector", "Attack Vector"), ("attackComplexity", "Attack Complexity"),
+    ("privilegesRequired", "Privileges Required"), ("userInteraction", "User Interaction"), ("scope", "Scope"),
+    ("confidentialityImpact", "Confidentiality"), ("integrityImpact", "Integrity"), ("availabilityImpact", "Availability"),
+]
+ENUM_RE = re.compile(r"^[A-Z][A-Z_]{0,23}$")
+VECTOR_RE = re.compile(r"^CVSS:(4\.0|3\.1)(/[A-Za-z]{1,3}:[A-Za-z]{1,8})+$")
+
+
+def cvss_of(rec):
+    """The highest-scoring CVSS scenario from a detail record, as [label, VALUE] pairs.
+    Values are upper-case enums; anything else is dropped."""
+    best = None
+    for m in rec.get("containers", {}).get("cna", {}).get("metrics", []) or []:
+        for key, fields in (("cvssV4_0", CVSS4_FIELDS), ("cvssV3_1", CVSS31_FIELDS)):
+            v = m.get(key)
+            if not isinstance(v, dict):
+                continue
+            score = as_score(v.get("baseScore")) or 0
+            if best is None or score > best[0]:
+                best = (score, key, v, fields, text_of(m.get("scenarios")))
+    if not best:
+        return None
+    _, key, v, fields, scenario = best
+    pairs = [[label, str(v[k]).upper()] for k, label in fields if k in v and ENUM_RE.match(str(v[k]).upper()) and str(v[k]).upper() != "NOT_DEFINED"]
+    vector = v.get("vectorString") if isinstance(v.get("vectorString"), str) and VECTOR_RE.match(v["vectorString"]) else None
+    return {"version": "4.0" if key == "cvssV4_0" else "3.1", "metrics": pairs, "vector": vector, "scenario": scenario[:800]}
+
+
 def text_of(entries):
     """Join the English values of a list of {lang, value} entries."""
     return "\n\n".join(e.get("value", "") for e in (entries or []) if e.get("value")).strip()
@@ -89,15 +129,16 @@ def build(item, previous):
     aid = item["ID"]
     prev = previous.get(aid)
     # Reuse the expensive per-advisory fetch when nothing changed upstream.
-    if prev and prev.get("updated") == item.get("updated") and "configuration" in prev:
-        configuration = prev["configuration"]
+    if prev and prev.get("updated") == item.get("updated") and "configuration" in prev and "cvss" in prev:
+        configuration, cvss = prev["configuration"], prev["cvss"]
     else:
         try:
             rec = get_json(f"{BASE}/json/{aid}")
             configuration = text_of(rec["containers"]["cna"].get("configurations"))
+            cvss = cvss_of(rec)
         except Exception as e:
             print(f"warn: no detail record for {aid}: {e}", file=sys.stderr)
-            configuration = ""
+            configuration, cvss = "", None
 
     # Per-product rows: "PAN-OS 11.1" -> affected / fixed range strings.
     branches = []
@@ -122,6 +163,7 @@ def build(item, previous):
         "solution": text_of(item.get("solution")),
         "workaround": text_of(item.get("work_around")),
         "configuration": configuration,
+        "cvss": cvss,
         "url": f"{BASE}/{aid}",
     }
 

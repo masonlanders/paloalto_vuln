@@ -833,3 +833,15 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
   .action-title { font-size: 1.3rem; }
   .action-title .build { font-size: 1.22rem; white-space: nowrap; }
 }
+
+/* CVSS characteristics in an expanded advisory. */
+.cvss { border-top: 1px solid var(--line); padding-top: 10px; }
+.cvss h4 { margin: 0 0 6px; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+.cvss-scenario { margin: 0 0 8px; font-size: 0.85rem; color: var(--ink-2); }
+.cvss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 18px; margin: 0; }
+.cvss-grid > div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 0.82rem; }
+.cvss-grid dt { color: var(--ink-3); }
+.cvss-grid dd { margin: 0; font-weight: 600; color: var(--ink); text-align: right; }
+.cvss-grid dd.bad { color: var(--bad); }
+.cvss-grid dd.warn { color: var(--warn-ink); }
+.cvss-vector { margin: 8px 0 0; font-size: 0.74rem; color: var(--ink-3); overflow-wrap: anywhere; }

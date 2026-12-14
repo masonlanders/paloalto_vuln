@@ -1110,6 +1110,29 @@
     setTimeout(function () { btn.textContent = old; }, 1600);
   }
 
+  // CVSS characteristics as Palo Alto lists them. Values are enums from the feed, escaped anyway.
+  var CVSS_HOT = { "Exploit Maturity": { ATTACKED: "bad", PROOF_OF_CONCEPT: "warn", POC: "warn" }, "Automatable": { YES: "warn" } };
+  // Palo Alto's scenario notes sometimes end mid-sentence ("...the CVSS score of this issue is"),
+  // because their page continues with the score; drop a trailing unfinished sentence.
+  function scenarioText(t) {
+    t = String(t || "").trim();
+    if (!t || /[.!?)]$/.test(t)) return t;
+    var cut = t.lastIndexOf(". ");
+    return cut > 0 ? t.slice(0, cut + 1) : "";
+  }
+  function cvssHtml(a) {
+    var cv = a.cvss;
+    if (!cv || !Array.isArray(cv.metrics) || !cv.metrics.length) return "";
+    var cells = cv.metrics.map(function (m) {
+      var hot = (CVSS_HOT[m[0]] || {})[m[1]];
+      return '<div><dt>' + esc(m[0]) + '</dt><dd' + (hot ? ' class="' + hot + '"' : "") + ">" + esc(String(m[1]).replace(/_/g, " ")) + "</dd></div>";
+    }).join("");
+    return '<section class="cvss"><h4>CVSS ' + esc(cv.version) + " characteristics</h4>" +
+      (scenarioText(cv.scenario) ? '<p class="cvss-scenario">' + esc(scenarioText(cv.scenario)) + "</p>" : "") +
+      '<dl class="cvss-grid">' + cells + "</dl>" +
+      (cv.vector ? '<p class="cvss-vector mono">' + esc(cv.vector) + "</p>" : "") + "</section>";
+  }
+
   function row(r) {
     var a = r.adv, res = r.result;
     var scores = [];
@@ -1141,6 +1164,7 @@
           (a.updated && a.updated !== a.published ? " · Updated " + fmtDate(a.updated) : "") + "</p>" +
         (res.reasons.length ? '<ul class="reasons">' + res.reasons.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
         (boxes ? '<div class="boxes">' + boxes + "</div>" : "") +
+        cvssHtml(a) +
         "<div>" + subs + "</div>" +
         '<p class="row-links"><a class="open-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Open advisory on security.paloaltonetworks.com ↗</a>' +
           '<button type="button" class="link-btn" data-report="' + esc(a.id) + '">Report a wrong result ↗</button>' + "</p>" +
