@@ -441,6 +441,12 @@
   // known models and feature names only, short strings, and a sane device count.
   var MAX_DEVICES = 50;
   function str(v, max) { return typeof v === "string" ? v.slice(0, max) : ""; }
+  // Share links are untrusted input: models must be ones this page knows, and versions may only
+  // hold version-like characters. Every sink escapes too; this keeps markup out of state entirely.
+  function knownModel(v) {
+    return HARDWARE.some(function (g) { return g.models.some(function (m) { return (Array.isArray(m) ? m[0] : m) === v; }); });
+  }
+  function versionish(v, max) { v = str(v, max).trim(); return /^[A-Za-z0-9._-]*$/.test(v) ? v : ""; }
 
   function deserialize(list) {
     if (!Array.isArray(list)) return [];
@@ -452,7 +458,8 @@
         Object.keys(o.f).forEach(function (k) { if (known[k] === true) f[k] = !!o.f[k]; });
       }
       var hw = str(o.hw, 40);
-      return { id: "d" + (nextId++), name: str(o.n, 40), platform: hw || "PA-3410", panos: str(o.v, 24), content: str(o.c, 24),
+      return { id: "d" + (nextId++), name: str(o.n, 40), platform: knownModel(hw) ? hw : "PA-3410",
+               panos: versionish(o.v, 24), content: versionish(o.c, 24),
                globalprotect: o.gp !== 0, features: f };
     });
   }
