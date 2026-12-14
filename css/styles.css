@@ -561,7 +561,8 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .layout { grid-template-columns: 1fr; padding: 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .main, .sidebar { min-width: 0; }
   .sidebar { position: static; max-height: none; overflow: visible; }
   .form-card { grid-template-columns: 1fr 1fr; }
   .form-card .card-title, .form-actions, .form-error, .privacy, .features { grid-column: 1 / -1; }
@@ -791,4 +792,44 @@ table.fleet-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; 
   .toolbar, #results > * { min-width: 0; }
   .filters { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .fchip { flex: none; }
+}
+@media (max-width: 640px) {
+  .hero-sync .sep { display: none; }
+  .hero-sync > span.nw { display: block; margin: 2px 0 0 18px; }
+}
+
+/* ---------- responsive fixes ---------- */
+.brand span { white-space: nowrap; }
+.card-head { flex-wrap: wrap; gap: 4px 12px; }
+.alerts-top { overflow: hidden; }
+.alerts-top .id { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Fleet table: drop the lowest-value columns when space runs out; per-device detail shows them all. */
+@media (max-width: 1180px) {
+  .fleet-table th:nth-child(6), .fleet-table td:nth-child(6),
+  .fleet-table th:nth-child(7), .fleet-table td:nth-child(7) { display: none; }
+}
+@media (max-width: 640px) {
+  .fleet-table th:nth-child(5), .fleet-table td:nth-child(5) { display: none; }
+  .fleet-table th, .fleet-table td { padding-left: 6px; padding-right: 6px; }
+}
+@media (max-width: 480px) {
+  #data-chip { display: none; }
+  .topbar-meta { gap: 8px; }
+  .brand { font-size: 0.98rem; }
+}
+.self-host { margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-3); line-height: 1.45; }
+.self-host a { color: var(--ink-2); }
+@media (max-width: 480px) {
+  .fleet-table th:nth-child(2), .fleet-table td:nth-child(2) { display: none; }
+}
+@media (max-width: 360px) {
+  .topbar-inner { padding-left: 12px; padding-right: 12px; }
+  .brand { gap: 8px; font-size: 0.92rem; }
+}
+@media (max-width: 480px) {
+  table.fleet-table { font-size: 0.8rem; }
+  .fleet-table th { font-size: 0.64rem; letter-spacing: 0.02em; }
+  .fleet-table .sevh { gap: 3px; }
+  .action-title { font-size: 1.3rem; }
+  .action-title .build { font-size: 1.22rem; white-space: nowrap; }
 }

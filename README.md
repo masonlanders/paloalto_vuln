@@ -29,6 +29,20 @@ Everything runs in your browser. Device details stay in the browser's local stor
 
 The page makes no outbound requests beyond its own data files. "Report a wrong result" opens a pre-filled GitHub issue in a new tab; nothing is posted unless you submit it there.
 
+## Run it yourself
+
+You don't have to trust the hosted site with anything. It's a static page with no server side, so your own copy works the same and nothing leaves your machine. All it needs is Python 3 (no dependencies):
+
+```sh
+git clone https://github.com/masonlanders/paloalto_vuln.git
+cd paloalto_vuln
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+The repo's `data/` folder is refreshed hourly, so `git pull` gets the latest advisories. To fetch them straight from Palo Alto instead, run `python3 scripts/fetch_advisories.py`. Open the page through the local server rather than double-clicking `index.html`: browsers block the data files over `file://`.
+
+To host your own copy, fork the repo, delete the `CNAME` file (it points at this site's domain), and enable GitHub Pages with "GitHub Actions" as the source. The included workflow refreshes the data and deploys.
+
 ## Data sources
 
 | Data | Source | File |

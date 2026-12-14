@@ -1190,12 +1190,13 @@
     $("data-chip").title = "Last checked against security.paloaltonetworks.com: " + fmtStamp(checked);
     $("data-chip").classList.add("live");
     $("hero-sync").innerHTML = '<span class="dot"></span>Last synced <b class="nw">' + fmtStamp(checked) + "</b>" +
-      (newest ? '<span class="sep">·</span><span class="nw">Newest: <a href="#" data-lookup="' + esc(newest.id) + '">' + esc(newest.id) + "</a> (" + fmtDate(newest.updated || newest.published) + ")</span>" : "");
+      (newest ? ' <span class="sep">·</span> <span class="nw">Newest: <a href="#" data-lookup="' + esc(newest.id) + '">' + esc(newest.id) + "</a> (" + fmtDate(newest.updated || newest.published) + ")</span>" : "");
     var facts = [
       ["Last synced", fmtStamp(checked)],
       ["Advisory data last changed", fmtStamp(data.generatedAt)],
       ["Newest advisory", newest ? esc(newest.id) + " · " + fmtDate(newest.updated || newest.published) : "—"],
-      ["Coverage", advisories.length + " PAN-OS advisories" + (data.feedTotal ? " of " + data.feedTotal + " published for all products" : "")]
+      ["Coverage", "All " + advisories.length + " firewall and Panorama advisories" +
+        (data.feedTotal > advisories.length ? " (the other " + (data.feedTotal - advisories.length) + " in Palo Alto's feed cover other products, such as the GlobalProtect app and Cortex)" : "")]
     ];
     $("sync-facts").innerHTML = facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("");
   }
