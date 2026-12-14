@@ -151,7 +151,6 @@
     var st = $("contact-status"); st.hidden = true; st.className = "contact-status";
     $("contact-send").disabled = false;
     $("contact-title").textContent = copy.title;
-    $("contact-intro").textContent = copy.intro + " Your message is sent privately; nothing is stored on this site.";
     f.dataset.mode = mode;
     f.dataset.model = opts.model || "";
     f.dataset.context = "";
@@ -169,6 +168,11 @@
       }
       f.dataset.context = ctx;
     }
+    // Say exactly what leaves the browser besides what the person types.
+    var extra = f.dataset.model ? " The device model (" + labelFor(f.dataset.model) + ") is included."
+      : f.dataset.context ? " This is included: " + f.dataset.context + "." : "";
+    $("contact-intro").textContent = copy.intro + extra +
+      " It's sent through Web3Forms by email; device names and your device list are never sent.";
     $("contact-dialog").showModal();
     f.name.focus();
   }

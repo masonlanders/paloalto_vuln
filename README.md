@@ -25,9 +25,9 @@ Not affiliated with Palo Alto Networks. Always confirm a result against the link
 
 ## Privacy
 
-Everything runs in your browser. Device details stay in the browser's local storage and in the page's URL fragment, which is the shareable link. Neither is sent to a server. There is no analytics or tracking. "Forget my devices" clears everything the page saved.
+Everything runs in your browser. Device details stay in the browser's local storage and in the page's URL fragment, which is the shareable link. Neither is sent to a server, apart from the contact form described below. There is no analytics or tracking. "Forget my devices" clears everything the page saved.
 
-The only thing that sends data is the optional contact form on end-of-sale/end-of-life devices, and only when you press Send. It goes through [Web3Forms](https://web3forms.com).
+The only thing that sends data is the contact form (replacement help, "Report a problem" and general contact), and only when you press Send. It sends what you type, plus the context the dialog states: the device model for replacement requests, and the model, PAN-OS version and advisory for problem reports. Device names and the device list are never sent. Messages go through [Web3Forms](https://web3forms.com) by email; nothing is stored on this site.
 
 ## Data sources
 
@@ -89,3 +89,7 @@ python3 -m http.server 8000           # then open http://localhost:8000
 ## Feedback
 
 Found a wrong match or have an idea? Open an issue in this repository, or use the contact link on the site.
+
+## License
+
+The code is under the [MIT License](LICENSE): fork it, self-host it, change it. The advisory and release data in `data/` comes from the sources listed above and stays under their terms. This is an independent project, not affiliated with or endorsed by Palo Alto Networks.
