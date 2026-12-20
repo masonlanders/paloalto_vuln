@@ -54812,6 +54812,190 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-41617"
   },
   {
+   "id": "CVE-2021-3062",
+   "title": "PAN-OS: Improper Access Control Vulnerability Exposing AWS Instance Metadata Endpoint to GlobalProtect Users",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.1,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2021-11-10T17:00:00.000Z",
+   "updated": "2021-11-17T22:40:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access 2.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access 2.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "",
+     "fixed": "10.1.* on VM-Series"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.8 on VM-Series",
+     "fixed": ">= 10.0.8 on VM-Series"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.11 on VM-Series",
+     "fixed": ">= 9.1.11 on VM-Series"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14 on VM-Series",
+     "fixed": ">= 9.0.14 on VM-Series"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20 on VM-Series",
+     "fixed": ">= 8.1.20 on VM-Series"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.7",
+    "PAN-OS 10.0.6",
+    "PAN-OS 10.0.5",
+    "PAN-OS 10.0.4",
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An improper access control vulnerability in PAN-OS software enables an attacker with authenticated access to GlobalProtect portals and gateways to connect to the EC2 instance metadata endpoint for VM-Series firewalls hosted on Amazon AWS.\n\nExploitation of this vulnerability enables an attacker to perform any operations allowed by the EC2 role in AWS.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20 VM-Series firewalls;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11 VM-Series firewalls;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14 VM-Series firewalls;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8 VM-Series firewalls.\n\nPrisma Access customers are not impacted by this issue.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20, PAN-OS 9.0.14, PAN-OS 9.1.11, PAN-OS 10.0.8, and all later PAN-OS versions",
+   "workaround": "There are no known workarounds for this issue.",
+   "configuration": "This issue is applicable only to PAN-OS firewall configurations with a GlobalProtect portal or gateway enabled. You can verify whether you have a GlobalProtect portal or gateway configured by checking for entries in 'Network > GlobalProtect > Portals' and in 'Network > GlobalProtect > Gateways' on the web interface.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3062"
+  },
+  {
    "id": "CVE-2021-3056",
    "title": "PAN-OS: Memory Corruption Vulnerability in GlobalProtect Clientless VPN During SAML Authentication",
    "severity": "HIGH",
@@ -54985,200 +55169,6 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3056"
-  },
-  {
-   "id": "CVE-2021-3059",
-   "title": "PAN-OS: OS Command Injection Vulnerability When Performing Dynamic Updates",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.1,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2021-11-17T22:20:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access 2.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access 2.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.3",
-     "fixed": ">= 10.1.3"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8",
-     "fixed": ">= 10.0.8"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11-h2",
-     "fixed": ">= 9.1.11-h2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14-h3",
-     "fixed": ">= 9.0.14-h3"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20-h1",
-     "fixed": ">= 8.1.20-h1"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 10.0.7",
-    "PAN-OS 10.0.6",
-    "PAN-OS 10.0.5",
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.20",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS management interface exists when performing dynamic updates. This vulnerability enables a man-in-the-middle attacker to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
-   "workaround": "Updating dynamic content from a local file will prevent exposure to this vulnerability until you are able to upgrade PAN-OS firewalls and Panorama to a fixed version. You can disable scheduled dynamic updates in the web interface.\n\nPush content updates from Panorama to the managed firewalls until you are able to upgrade PAN-OS to a fixed version. The process of upgrading dynamic content on managed devices is referenced here:\nhttps://docs.paloaltonetworks.com/pan-os/10-0/pan-os-web-interface-help/panorama-web-interface/panorama-managed-devices-summary/firewall-software-and-content-updates.html",
-   "configuration": "This issue is applicable only to firewalls and Panoramas that receive dynamic updates from an update server.\n\nTo verify this on firewalls not managed by Panorama ‘Device > Dynamic Updates’ from the web interface.\n\nTo verify this on Panorama review ‘Panorama > Dynamic Updates’ from the web interface.\n\nTo verify this for Panorama managed firewalls review ‘Panorama > Device Deployment > Dynamic Updates’ from the Panorama web interface.\n\nFirewalls that only receive content updates pushed from Panoramas are not susceptible to this issue.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3059"
   },
   {
    "id": "CVE-2021-3060",
@@ -55375,8 +55365,8 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3060"
   },
   {
-   "id": "CVE-2021-3062",
-   "title": "PAN-OS: Improper Access Control Vulnerability Exposing AWS Instance Metadata Endpoint to GlobalProtect Users",
+   "id": "CVE-2021-3059",
+   "title": "PAN-OS: OS Command Injection Vulnerability When Performing Dynamic Updates",
    "severity": "HIGH",
    "baseSeverity": "HIGH",
    "baseScore": 8.1,
@@ -55387,7 +55377,7 @@
     "Prisma Access"
    ],
    "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2021-11-17T22:40:00.000Z",
+   "updated": "2021-11-17T22:20:00.000Z",
    "branches": [
     {
      "product": "Prisma Access 2.2",
@@ -55401,31 +55391,35 @@
     },
     {
      "product": "PAN-OS 10.1",
-     "affected": "",
-     "fixed": "10.1.* on VM-Series"
+     "affected": "< 10.1.3",
+     "fixed": ">= 10.1.3"
     },
     {
      "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8 on VM-Series",
-     "fixed": ">= 10.0.8 on VM-Series"
+     "affected": "< 10.0.8",
+     "fixed": ">= 10.0.8"
     },
     {
      "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11 on VM-Series",
-     "fixed": ">= 9.1.11 on VM-Series"
+     "affected": "< 9.1.11-h2",
+     "fixed": ">= 9.1.11-h2"
     },
     {
      "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14 on VM-Series",
-     "fixed": ">= 9.0.14 on VM-Series"
+     "affected": "< 9.0.14-h3",
+     "fixed": ">= 9.0.14-h3"
     },
     {
      "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20 on VM-Series",
-     "fixed": ">= 8.1.20 on VM-Series"
+     "affected": "< 8.1.20-h1",
+     "fixed": ">= 8.1.20-h1"
     }
    ],
    "affectedList": [
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
     "PAN-OS 10.0.7",
     "PAN-OS 10.0.6",
     "PAN-OS 10.0.5",
@@ -55435,6 +55429,8 @@
     "PAN-OS 10.0.1",
     "PAN-OS 10.0.0",
     "PAN-OS 10.0",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
     "PAN-OS 9.1.10",
     "PAN-OS 9.1.9",
     "PAN-OS 9.1.8",
@@ -55452,6 +55448,9 @@
     "PAN-OS 9.1.0-h1",
     "PAN-OS 9.1.0",
     "PAN-OS 9.1",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
     "PAN-OS 9.0.13",
     "PAN-OS 9.0.12",
     "PAN-OS 9.0.11",
@@ -55475,6 +55474,7 @@
     "PAN-OS 9.0.1",
     "PAN-OS 9.0.0",
     "PAN-OS 9.0",
+    "PAN-OS 8.1.20",
     "PAN-OS 8.1.19",
     "PAN-OS 8.1.18",
     "PAN-OS 8.1.17",
@@ -55513,10 +55513,10 @@
     "PAN-OS 8.1.0",
     "PAN-OS 8.1"
    ],
-   "problem": "An improper access control vulnerability in PAN-OS software enables an attacker with authenticated access to GlobalProtect portals and gateways to connect to the EC2 instance metadata endpoint for VM-Series firewalls hosted on Amazon AWS.\n\nExploitation of this vulnerability enables an attacker to perform any operations allowed by the EC2 role in AWS.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20 VM-Series firewalls;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11 VM-Series firewalls;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14 VM-Series firewalls;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8 VM-Series firewalls.\n\nPrisma Access customers are not impacted by this issue.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20, PAN-OS 9.0.14, PAN-OS 9.1.11, PAN-OS 10.0.8, and all later PAN-OS versions",
-   "workaround": "There are no known workarounds for this issue.",
-   "configuration": "This issue is applicable only to PAN-OS firewall configurations with a GlobalProtect portal or gateway enabled. You can verify whether you have a GlobalProtect portal or gateway configured by checking for entries in 'Network > GlobalProtect > Portals' and in 'Network > GlobalProtect > Gateways' on the web interface.",
+   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS management interface exists when performing dynamic updates. This vulnerability enables a man-in-the-middle attacker to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
+   "workaround": "Updating dynamic content from a local file will prevent exposure to this vulnerability until you are able to upgrade PAN-OS firewalls and Panorama to a fixed version. You can disable scheduled dynamic updates in the web interface.\n\nPush content updates from Panorama to the managed firewalls until you are able to upgrade PAN-OS to a fixed version. The process of upgrading dynamic content on managed devices is referenced here:\nhttps://docs.paloaltonetworks.com/pan-os/10-0/pan-os-web-interface-help/panorama-web-interface/panorama-managed-devices-summary/firewall-software-and-content-updates.html",
+   "configuration": "This issue is applicable only to firewalls and Panoramas that receive dynamic updates from an update server.\n\nTo verify this on firewalls not managed by Panorama ‘Device > Dynamic Updates’ from the web interface.\n\nTo verify this on Panorama review ‘Panorama > Dynamic Updates’ from the web interface.\n\nTo verify this for Panorama managed firewalls review ‘Panorama > Device Deployment > Dynamic Updates’ from the Panorama web interface.\n\nFirewalls that only receive content updates pushed from Panoramas are not susceptible to this issue.",
    "cvss": {
     "version": "3.1",
     "metrics": [
@@ -55526,11 +55526,11 @@
      ],
      [
       "Attack Complexity",
-      "LOW"
+      "HIGH"
      ],
      [
       "Privileges Required",
-      "LOW"
+      "NONE"
      ],
      [
       "User Interaction",
@@ -55550,13 +55550,13 @@
      ],
      [
       "Availability",
-      "NONE"
+      "HIGH"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3062"
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3059"
   },
   {
    "id": "CVE-2021-3058",
@@ -55751,6 +55751,200 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3058"
+  },
+  {
+   "id": "CVE-2021-3061",
+   "title": "PAN-OS: OS Command Injection Vulnerability in the Command Line Interface (CLI)",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 6.4,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2021-11-10T17:00:00.000Z",
+   "updated": "2021-11-23T18:00:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access 2.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access 2.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.3",
+     "fixed": ">= 10.1.3"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.8",
+     "fixed": ">= 10.0.8"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.11-h2",
+     "fixed": ">= 9.1.11-h2"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14-h3",
+     "fixed": ">= 9.0.14-h3"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20-h1",
+     "fixed": ">= 8.1.20-h1"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
+    "PAN-OS 10.0.7",
+    "PAN-OS 10.0.6",
+    "PAN-OS 10.0.5",
+    "PAN-OS 10.0.4",
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.20",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS command line interface (CLI) enables an authenticated administrator with access to the CLI to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
+   "workaround": "This issue requires the attacker to have authenticated access to the PAN-OS CLI. You can mitigate the impact of this issue by following best practices for securing PAN-OS software. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "LOCAL"
+     ],
+     [
+      "Attack Complexity",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "HIGH"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3061"
   },
   {
    "id": "CVE-2021-3063",
@@ -55952,200 +56146,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3063"
-  },
-  {
-   "id": "CVE-2021-3061",
-   "title": "PAN-OS: OS Command Injection Vulnerability in the Command Line Interface (CLI)",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 6.4,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2021-11-23T18:00:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access 2.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access 2.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.3",
-     "fixed": ">= 10.1.3"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8",
-     "fixed": ">= 10.0.8"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11-h2",
-     "fixed": ">= 9.1.11-h2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14-h3",
-     "fixed": ">= 9.0.14-h3"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20-h1",
-     "fixed": ">= 8.1.20-h1"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 10.0.7",
-    "PAN-OS 10.0.6",
-    "PAN-OS 10.0.5",
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.20",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS command line interface (CLI) enables an authenticated administrator with access to the CLI to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
-   "workaround": "This issue requires the attacker to have authenticated access to the PAN-OS CLI. You can mitigate the impact of this issue by following best practices for securing PAN-OS software. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "HIGH"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3061"
   },
   {
    "id": "CVE-2021-3064",
@@ -56664,172 +56664,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3055"
   },
   {
-   "id": "CVE-2021-3052",
-   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) in Web Interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.0,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2021-09-08T16:00:00.000Z",
-   "updated": "2021-09-12T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "",
-     "fixed": "10.1.*"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.2",
-     "fixed": ">= 10.0.2"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.10",
-     "fixed": ">= 9.1.10"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14",
-     "fixed": ">= 9.0.14"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20",
-     "fixed": ">= 8.1.20"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "A reflected cross-site scripting (XSS) vulnerability in the Palo Alto Network PAN-OS web interface enables an authenticated network-based attacker to mislead another authenticated PAN-OS administrator to click on a specially crafted link that performs arbitrary actions in the PAN-OS web interface as the targeted authenticated administrator.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than 8.1.20;\nPAN-OS 9.0 versions earlier than 9.0.14;\nPAN-OS 9.1 versions earlier than 9.1.10;\nPAN-OS 10.0 versions earlier than 10.0.2.\n\nThis issue does not affect Prisma Access.",
-   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 8.1.20, PAN-OS 9.1.10, PAN-OS 10.0.2, PAN-OS 10.1.0, and all later PAN-OS versions.",
-   "workaround": "Enable signatures for Unique Threat IDs 91573, 91574, 91575, 91576 on traffic destined for the web interface to block attacks against CVE-2021-3052.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "REQUIRED"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3052"
-  },
-  {
    "id": "CVE-2021-3053",
    "title": "PAN-OS: Exceptional Condition Denial-of-Service (DoS)",
    "severity": "HIGH",
@@ -56996,6 +56830,172 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3053"
+  },
+  {
+   "id": "CVE-2021-3052",
+   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) in Web Interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.0,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2021-09-08T16:00:00.000Z",
+   "updated": "2021-09-12T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "",
+     "fixed": "10.1.*"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.2",
+     "fixed": ">= 10.0.2"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.10",
+     "fixed": ">= 9.1.10"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14",
+     "fixed": ">= 9.0.14"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20",
+     "fixed": ">= 8.1.20"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "A reflected cross-site scripting (XSS) vulnerability in the Palo Alto Network PAN-OS web interface enables an authenticated network-based attacker to mislead another authenticated PAN-OS administrator to click on a specially crafted link that performs arbitrary actions in the PAN-OS web interface as the targeted authenticated administrator.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than 8.1.20;\nPAN-OS 9.0 versions earlier than 9.0.14;\nPAN-OS 9.1 versions earlier than 9.1.10;\nPAN-OS 10.0 versions earlier than 10.0.2.\n\nThis issue does not affect Prisma Access.",
+   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 8.1.20, PAN-OS 9.1.10, PAN-OS 10.0.2, PAN-OS 10.1.0, and all later PAN-OS versions.",
+   "workaround": "Enable signatures for Unique Threat IDs 91573, 91574, 91575, 91576 on traffic destined for the web interface to block attacks against CVE-2021-3052.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3052"
   },
   {
    "id": "CVE-2020-10188",
@@ -57509,137 +57509,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3046"
   },
   {
-   "id": "CVE-2021-3048",
-   "title": "PAN-OS: Invalid URLs in an External Dynamic List (EDL) can Lead to Firewall Outage",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.9,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2021-08-11T16:00:00.000Z",
-   "updated": "2021-08-11T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "",
-     "fixed": "10.1.*"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.5",
-     "fixed": ">= 10.0.5"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.9",
-     "fixed": ">= 9.1.9"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14",
-     "fixed": ">= 9.0.14"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "",
-     "fixed": "8.1.*"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0"
-   ],
-   "problem": "Certain invalid URL entries contained in an External Dynamic List (EDL) cause the Device Server daemon (devsrvr) to stop responding.\n\nThis condition causes subsequent commits on the firewall to fail and prevents administrators from performing commits and configuration changes even though the firewall remains otherwise functional. If the firewall then restarts, it results in a denial-of-service (DoS) condition and the firewall stops processing traffic.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.9;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.5.\nPAN-OS 8.1 and PAN-OS 10.1 versions are not impacted.",
-   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 9.1.9, PAN-OS 10.0.5, and all later PAN-OS versions.\n\nIf a firewall encounters this problem, you will require TAC assistance to make the firewall operational again.",
-   "workaround": "You can prevent this issue by removing all invalid URL entries from source EDLs or removing the EDL from your configuration.\n\nAdditionally, do not configure EDLs from websites that you do not trust.",
-   "configuration": "This issue is applicable only if an External Dynamic List (EDL) is configured on the firewall.\nAn EDL that contains only domain names or IP addresses will not cause this issue.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "NONE"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3048"
-  },
-  {
    "id": "CVE-2021-3045",
    "title": "PAN-OS: OS Command Argument Injection in Web Interface",
    "severity": "MEDIUM",
@@ -57800,6 +57669,173 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3045"
+  },
+  {
+   "id": "CVE-2021-3047",
+   "title": "PAN-OS: Weak Cryptography Used in Web Interface Authentication",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 4.2,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2021-08-11T16:00:00.000Z",
+   "updated": "2021-08-11T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "",
+     "fixed": "10.1.*"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.4",
+     "fixed": ">= 10.0.4"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.10",
+     "fixed": ">= 9.1.10"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14",
+     "fixed": ">= 9.0.14"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.19",
+     "fixed": ">= 8.1.19"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "A cryptographically weak pseudo-random number generator (PRNG) is used during authentication to the Palo Alto Networks PAN-OS web interface. This enables an authenticated attacker, with the capability to observe their own authentication secrets over a long duration on the PAN-OS appliance, to impersonate another authenticated web interface administrator's session.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.19;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.10;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.4.\nPAN-OS 10.1 versions are not impacted.",
+   "solution": "This issue is fixed in PAN-OS 8.1.19, PAN-OS 9.0.14, PAN-OS 9.1.10, PAN-OS 10.0.4, and all later PAN-OS versions.",
+   "workaround": "There are no known workarounds for this issue.",
+   "configuration": "There is no specific configuration required for this exposure—all web interface authentication methods are impacted by this issue.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "LOW"
+     ],
+     [
+      "Integrity",
+      "LOW"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3047"
   },
   {
    "id": "CVE-2021-3050",
@@ -57971,11 +58007,11 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3050"
   },
   {
-   "id": "CVE-2021-3047",
-   "title": "PAN-OS: Weak Cryptography Used in Web Interface Authentication",
+   "id": "CVE-2021-3048",
+   "title": "PAN-OS: Invalid URLs in an External Dynamic List (EDL) can Lead to Firewall Outage",
    "severity": "MEDIUM",
    "baseSeverity": "MEDIUM",
-   "baseScore": 4.2,
+   "baseScore": 5.9,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
@@ -57991,13 +58027,13 @@
     },
     {
      "product": "PAN-OS 10.0",
-     "affected": "< 10.0.4",
-     "fixed": ">= 10.0.4"
+     "affected": "< 10.0.5",
+     "fixed": ">= 10.0.5"
     },
     {
      "product": "PAN-OS 9.1",
-     "affected": "< 9.1.10",
-     "fixed": ">= 9.1.10"
+     "affected": "< 9.1.9",
+     "fixed": ">= 9.1.9"
     },
     {
      "product": "PAN-OS 9.0",
@@ -58006,17 +58042,17 @@
     },
     {
      "product": "PAN-OS 8.1",
-     "affected": "< 8.1.19",
-     "fixed": ">= 8.1.19"
+     "affected": "",
+     "fixed": "8.1.*"
     }
    ],
    "affectedList": [
+    "PAN-OS 10.0.4",
     "PAN-OS 10.0.3",
     "PAN-OS 10.0.2",
     "PAN-OS 10.0.1",
     "PAN-OS 10.0.0",
     "PAN-OS 10.0",
-    "PAN-OS 9.1.9",
     "PAN-OS 9.1.8",
     "PAN-OS 9.1.7",
     "PAN-OS 9.1.6",
@@ -58054,48 +58090,12 @@
     "PAN-OS 9.0.2",
     "PAN-OS 9.0.1",
     "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
+    "PAN-OS 9.0"
    ],
-   "problem": "A cryptographically weak pseudo-random number generator (PRNG) is used during authentication to the Palo Alto Networks PAN-OS web interface. This enables an authenticated attacker, with the capability to observe their own authentication secrets over a long duration on the PAN-OS appliance, to impersonate another authenticated web interface administrator's session.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.19;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.10;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.4.\nPAN-OS 10.1 versions are not impacted.",
-   "solution": "This issue is fixed in PAN-OS 8.1.19, PAN-OS 9.0.14, PAN-OS 9.1.10, PAN-OS 10.0.4, and all later PAN-OS versions.",
-   "workaround": "There are no known workarounds for this issue.",
-   "configuration": "There is no specific configuration required for this exposure—all web interface authentication methods are impacted by this issue.",
+   "problem": "Certain invalid URL entries contained in an External Dynamic List (EDL) cause the Device Server daemon (devsrvr) to stop responding.\n\nThis condition causes subsequent commits on the firewall to fail and prevents administrators from performing commits and configuration changes even though the firewall remains otherwise functional. If the firewall then restarts, it results in a denial-of-service (DoS) condition and the firewall stops processing traffic.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.9;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.5.\nPAN-OS 8.1 and PAN-OS 10.1 versions are not impacted.",
+   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 9.1.9, PAN-OS 10.0.5, and all later PAN-OS versions.\n\nIf a firewall encounters this problem, you will require TAC assistance to make the firewall operational again.",
+   "workaround": "You can prevent this issue by removing all invalid URL entries from source EDLs or removing the EDL from your configuration.\n\nAdditionally, do not configure EDLs from websites that you do not trust.",
+   "configuration": "This issue is applicable only if an External Dynamic List (EDL) is configured on the firewall.\nAn EDL that contains only domain names or IP addresses will not cause this issue.",
    "cvss": {
     "version": "3.1",
     "metrics": [
@@ -58109,7 +58109,7 @@
      ],
      [
       "Privileges Required",
-      "LOW"
+      "NONE"
      ],
      [
       "User Interaction",
@@ -58121,21 +58121,21 @@
      ],
      [
       "Confidentiality",
-      "LOW"
+      "NONE"
      ],
      [
       "Integrity",
-      "LOW"
+      "NONE"
      ],
      [
       "Availability",
-      "NONE"
+      "HIGH"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3047"
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3048"
   },
   {
    "id": "PAN-SA-2021-0003",
@@ -58675,72 +58675,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-27619"
   },
   {
-   "id": "PAN-SA-2021-0002",
-   "title": "Informational: PAN-OS: NAT slipstreaming v1.0 and v2.0 attacks",
-   "severity": "INFORMATIONAL",
-   "baseSeverity": "INFORMATIONAL",
-   "baseScore": 0.0,
-   "threatSeverity": "INFORMATIONAL",
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2021-02-10T17:00:00.000Z",
-   "updated": "2021-03-10T17:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS",
-     "affected": "",
-     "fixed": "All"
-    }
-   ],
-   "affectedList": [],
-   "problem": "Network address translation (NAT) slipstreaming attacks v1.0 and v2.0 are network-based and they exploit weaknesses in web browsers and Application Level Gateways (ALGs) to expose internal network devices to an attacker.\n\nThe following threat prevention signatures prevent NAT slipstreaming attacks:\nNAT Slipstreaming Detection (59667)\nNAT Slipstreaming Detection (59668)\nNAT Slipstreaming Detection (59669)\nNAT Slipstreaming Detection (59671)\nNAT Slipstreaming Detection (59672)",
-   "solution": "The following threat prevention signatures block all known risks of NAT slipstreaming attacks:\n\nNAT Slipstreaming Detection (59667)\nNAT Slipstreaming Detection (59668)\nNAT Slipstreaming Detection (59669)\nNAT Slipstreaming Detection (59671)\nNAT Slipstreaming Detection (59672)\n\nA PAN-OS software upgrade is not required to mitigate NAT slipstreaming attacks.",
-   "workaround": "If the threat prevention signatures cannot be applied or for additional protection:\n\nMany web browsers include a security fix that prevents NAT slipstreaming attacks. These are known to include:\n\nChrome v87.0.4280.141 and later versions;\nMicrosoft’s Edge v87.0.664.75 and later versions;\nSafari v14.0.3 and later versions;\nFirefox v85.0 and later versions.\n\nNAT Slipstreaming v2.0 attacks leverage H.323 and can be blocked by disallowing STUN application traffic in the PAN-OS appliance configuration.",
-   "configuration": "Cannot be exposed.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "NONE"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
-    "scenario": "GENERAL"
-   },
-   "url": "https://security.paloaltonetworks.com/PAN-SA-2021-0002"
-  },
-  {
    "id": "CVE-2021-3156",
    "title": "Informational: Impact of Sudo Vulnerability CVE-2021-3156",
    "severity": "INFORMATIONAL",
@@ -58817,6 +58751,72 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3156"
+  },
+  {
+   "id": "PAN-SA-2021-0002",
+   "title": "Informational: PAN-OS: NAT slipstreaming v1.0 and v2.0 attacks",
+   "severity": "INFORMATIONAL",
+   "baseSeverity": "INFORMATIONAL",
+   "baseScore": 0.0,
+   "threatSeverity": "INFORMATIONAL",
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2021-02-10T17:00:00.000Z",
+   "updated": "2021-03-10T17:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS",
+     "affected": "",
+     "fixed": "All"
+    }
+   ],
+   "affectedList": [],
+   "problem": "Network address translation (NAT) slipstreaming attacks v1.0 and v2.0 are network-based and they exploit weaknesses in web browsers and Application Level Gateways (ALGs) to expose internal network devices to an attacker.\n\nThe following threat prevention signatures prevent NAT slipstreaming attacks:\nNAT Slipstreaming Detection (59667)\nNAT Slipstreaming Detection (59668)\nNAT Slipstreaming Detection (59669)\nNAT Slipstreaming Detection (59671)\nNAT Slipstreaming Detection (59672)",
+   "solution": "The following threat prevention signatures block all known risks of NAT slipstreaming attacks:\n\nNAT Slipstreaming Detection (59667)\nNAT Slipstreaming Detection (59668)\nNAT Slipstreaming Detection (59669)\nNAT Slipstreaming Detection (59671)\nNAT Slipstreaming Detection (59672)\n\nA PAN-OS software upgrade is not required to mitigate NAT slipstreaming attacks.",
+   "workaround": "If the threat prevention signatures cannot be applied or for additional protection:\n\nMany web browsers include a security fix that prevents NAT slipstreaming attacks. These are known to include:\n\nChrome v87.0.4280.141 and later versions;\nMicrosoft’s Edge v87.0.664.75 and later versions;\nSafari v14.0.3 and later versions;\nFirefox v85.0 and later versions.\n\nNAT Slipstreaming v2.0 attacks leverage H.323 and can be blocked by disallowing STUN application traffic in the PAN-OS appliance configuration.",
+   "configuration": "Cannot be exposed.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "NONE"
+     ],
+     [
+      "Integrity",
+      "NONE"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+    "scenario": "GENERAL"
+   },
+   "url": "https://security.paloaltonetworks.com/PAN-SA-2021-0002"
   },
   {
    "id": "CVE-2021-3031",
@@ -59432,6 +59432,155 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2000"
   },
   {
+   "id": "CVE-2020-2050",
+   "title": "PAN-OS: Authentication bypass vulnerability in GlobalProtect client certificate verification",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.2,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-11-11T17:00:00.000Z",
+   "updated": "2020-11-19T21:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.1",
+     "fixed": ">= 10.0.1"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.5",
+     "fixed": ">= 9.1.5"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.11",
+     "fixed": ">= 9.0.11"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.17",
+     "fixed": ">= 8.1.17"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An authentication bypass vulnerability exists in the GlobalProtect SSL VPN component of Palo Alto Networks PAN-OS software that allows an attacker to bypass all client certificate checks with an invalid certificate. A remote attacker can successfully authenticate as any user and gain access to restricted VPN network resources when the gateway or portal is configured to rely entirely on certificate-based authentication.\n\nImpacted features that use SSL VPN with client certificate verification are:\n  GlobalProtect Gateway,\n  GlobalProtect Portal,\n  GlobalProtect Clientless VPN,\n  GlobalProtect Large Scale VPN\n\nIn configurations where client certificate verification is used in conjunction with other authentication methods, the protections added by the certificate check are ignored as a result of this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.5;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
+   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.5, PAN-OS 10.0.1, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59884 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2050.\n\nThis issue can be mitigated by configuring GlobalProtect to require users to authenticate with their credentials. Other authentication methods are not impacted by this issue.",
+   "configuration": "This issue is only applicable to PAN-OS appliances using the GlobalProtect VPN, gateway, or portal configured to allow users to authenticate with client certificate authentication.\n\nThis issue can not be exploited if client certificate authentication is not in use.\n\nOther forms of authentication are not impacted by this issue.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "LOW"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2050"
+  },
+  {
    "id": "CVE-2020-1999",
    "title": "PAN-OS: Threat signatures are evaded by specifically crafted packets",
    "severity": "MEDIUM",
@@ -59652,155 +59801,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2020-1999"
-  },
-  {
-   "id": "CVE-2020-2050",
-   "title": "PAN-OS: Authentication bypass vulnerability in GlobalProtect client certificate verification",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.2,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-11-11T17:00:00.000Z",
-   "updated": "2020-11-19T21:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.1",
-     "fixed": ">= 10.0.1"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.5",
-     "fixed": ">= 9.1.5"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.11",
-     "fixed": ">= 9.0.11"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.17",
-     "fixed": ">= 8.1.17"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An authentication bypass vulnerability exists in the GlobalProtect SSL VPN component of Palo Alto Networks PAN-OS software that allows an attacker to bypass all client certificate checks with an invalid certificate. A remote attacker can successfully authenticate as any user and gain access to restricted VPN network resources when the gateway or portal is configured to rely entirely on certificate-based authentication.\n\nImpacted features that use SSL VPN with client certificate verification are:\n  GlobalProtect Gateway,\n  GlobalProtect Portal,\n  GlobalProtect Clientless VPN,\n  GlobalProtect Large Scale VPN\n\nIn configurations where client certificate verification is used in conjunction with other authentication methods, the protections added by the certificate check are ignored as a result of this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.5;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
-   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.5, PAN-OS 10.0.1, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59884 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2050.\n\nThis issue can be mitigated by configuring GlobalProtect to require users to authenticate with their credentials. Other authentication methods are not impacted by this issue.",
-   "configuration": "This issue is only applicable to PAN-OS appliances using the GlobalProtect VPN, gateway, or portal configured to allow users to authenticate with client certificate authentication.\n\nThis issue can not be exploited if client certificate authentication is not in use.\n\nOther forms of authentication are not impacted by this issue.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "LOW"
-     ],
-     [
-      "Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2050"
   },
   {
    "id": "CVE-2020-2048",
@@ -60092,156 +60092,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2022"
   },
   {
-   "id": "CVE-2020-2041",
-   "title": "PAN-OS: Management web interface denial-of-service (DoS)",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 7.5,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2020-09-09T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "",
-     "fixed": "10.0.*"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "",
-     "fixed": "9.1.*"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "",
-     "fixed": "9.0.*"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.16",
-     "fixed": ">= 8.1.16"
-    },
-    {
-     "product": "PAN-OS 8.0",
-     "affected": "8.0.*",
-     "fixed": ""
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1",
-    "PAN-OS 8.0.20",
-    "PAN-OS 8.0.19-h1",
-    "PAN-OS 8.0.19",
-    "PAN-OS 8.0.18",
-    "PAN-OS 8.0.17",
-    "PAN-OS 8.0.16",
-    "PAN-OS 8.0.15",
-    "PAN-OS 8.0.14",
-    "PAN-OS 8.0.13",
-    "PAN-OS 8.0.12",
-    "PAN-OS 8.0.11-h1",
-    "PAN-OS 8.0.10",
-    "PAN-OS 8.0.9",
-    "PAN-OS 8.0.8",
-    "PAN-OS 8.0.7",
-    "PAN-OS 8.0.6-h3",
-    "PAN-OS 8.0.6-h2",
-    "PAN-OS 8.0.6-h1",
-    "PAN-OS 8.0.6",
-    "PAN-OS 8.0.5",
-    "PAN-OS 8.0.4",
-    "PAN-OS 8.0.3-h4",
-    "PAN-OS 8.0.3-h3",
-    "PAN-OS 8.0.3-h2",
-    "PAN-OS 8.0.3-h1",
-    "PAN-OS 8.0.3",
-    "PAN-OS 8.0.2",
-    "PAN-OS 8.0.1",
-    "PAN-OS 8.0.0",
-    "PAN-OS 8.0"
-   ],
-   "problem": "An insecure configuration of the appweb daemon of Palo Alto Networks PAN-OS 8.1 allows a remote unauthenticated user to send a specifically crafted request to the device that causes the appweb service to crash. Repeated attempts to send this request result in denial of service to all PAN-OS services by restarting the device and putting it into maintenance mode.\n\nThis issue impacts all versions of PAN-OS 8.0, and PAN-OS 8.1 versions earlier than 8.1.16.",
-   "solution": "This issue is fixed in PAN-OS 8.1.16 and all later PAN-OS versions.\n\nPAN-OS 7.1 and PAN-OS 8.0 are end-of-life and are no longer covered by our Product Security Assurance policies.",
-   "workaround": "This issue impacts the management web interface of PAN-OS. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "NONE"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2041"
-  },
-  {
    "id": "CVE-2020-2040",
    "title": "PAN-OS: Buffer overflow when Captive Portal or Multi-Factor Authentication (MFA) is enabled",
    "severity": "CRITICAL",
@@ -60413,6 +60263,156 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2040"
   },
   {
+   "id": "CVE-2020-2041",
+   "title": "PAN-OS: Management web interface denial-of-service (DoS)",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 7.5,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-09-09T16:00:00.000Z",
+   "updated": "2020-09-09T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "",
+     "fixed": "10.0.*"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "",
+     "fixed": "9.1.*"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "",
+     "fixed": "9.0.*"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.16",
+     "fixed": ">= 8.1.16"
+    },
+    {
+     "product": "PAN-OS 8.0",
+     "affected": "8.0.*",
+     "fixed": ""
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1",
+    "PAN-OS 8.0.20",
+    "PAN-OS 8.0.19-h1",
+    "PAN-OS 8.0.19",
+    "PAN-OS 8.0.18",
+    "PAN-OS 8.0.17",
+    "PAN-OS 8.0.16",
+    "PAN-OS 8.0.15",
+    "PAN-OS 8.0.14",
+    "PAN-OS 8.0.13",
+    "PAN-OS 8.0.12",
+    "PAN-OS 8.0.11-h1",
+    "PAN-OS 8.0.10",
+    "PAN-OS 8.0.9",
+    "PAN-OS 8.0.8",
+    "PAN-OS 8.0.7",
+    "PAN-OS 8.0.6-h3",
+    "PAN-OS 8.0.6-h2",
+    "PAN-OS 8.0.6-h1",
+    "PAN-OS 8.0.6",
+    "PAN-OS 8.0.5",
+    "PAN-OS 8.0.4",
+    "PAN-OS 8.0.3-h4",
+    "PAN-OS 8.0.3-h3",
+    "PAN-OS 8.0.3-h2",
+    "PAN-OS 8.0.3-h1",
+    "PAN-OS 8.0.3",
+    "PAN-OS 8.0.2",
+    "PAN-OS 8.0.1",
+    "PAN-OS 8.0.0",
+    "PAN-OS 8.0"
+   ],
+   "problem": "An insecure configuration of the appweb daemon of Palo Alto Networks PAN-OS 8.1 allows a remote unauthenticated user to send a specifically crafted request to the device that causes the appweb service to crash. Repeated attempts to send this request result in denial of service to all PAN-OS services by restarting the device and putting it into maintenance mode.\n\nThis issue impacts all versions of PAN-OS 8.0, and PAN-OS 8.1 versions earlier than 8.1.16.",
+   "solution": "This issue is fixed in PAN-OS 8.1.16 and all later PAN-OS versions.\n\nPAN-OS 7.1 and PAN-OS 8.0 are end-of-life and are no longer covered by our Product Security Assurance policies.",
+   "workaround": "This issue impacts the management web interface of PAN-OS. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "NONE"
+     ],
+     [
+      "Integrity",
+      "NONE"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2041"
+  },
+  {
    "id": "CVE-2020-2036",
    "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) vulnerability in management web interface",
    "severity": "HIGH",
@@ -60545,18 +60545,18 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2036"
   },
   {
-   "id": "CVE-2020-2037",
-   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 7.2,
+   "id": "CVE-2020-2043",
+   "title": "PAN-OS: Passwords may be logged in clear text when using after-change-detail custom syslog field for config logs",
+   "severity": "LOW",
+   "baseSeverity": "LOW",
+   "baseScore": 3.3,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
     "PAN-OS"
    ],
    "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2021-02-12T20:00:00.000Z",
+   "updated": "2020-09-09T16:00:00.000Z",
    "branches": [
     {
      "product": "PAN-OS 10.0",
@@ -60565,8 +60565,8 @@
     },
     {
      "product": "PAN-OS 9.1",
-     "affected": "< 9.1.3",
-     "fixed": ">= 9.1.3"
+     "affected": "< 9.1.4",
+     "fixed": ">= 9.1.4"
     },
     {
      "product": "PAN-OS 9.0",
@@ -60580,6 +60580,8 @@
     }
    ],
    "affectedList": [
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
     "PAN-OS 9.1.2-h1",
     "PAN-OS 9.1.2",
     "PAN-OS 9.1.1",
@@ -60641,16 +60643,16 @@
     "PAN-OS 8.1.0",
     "PAN-OS 8.1"
    ],
-   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.3.",
-   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.3, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59971 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2037.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
+   "problem": "An information exposure through log file vulnerability where sensitive fields are recorded in the configuration log without masking on Palo Alto Networks PAN-OS software when the after-change-detail custom syslog field is enabled for configuration logs and the sensitive field appears multiple times in one log entry. The first instance of the sensitive field is masked but subsequent instances are left in clear text.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.4.",
+   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.4, and all later PAN-OS versions.",
+   "workaround": "This issue requires access to PAN-OS log files generated in the system. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "This issue is only applicable when when the after-change-detail custom syslog field is enabled for config logs.",
    "cvss": {
     "version": "3.1",
     "metrics": [
      [
       "Attack Vector",
-      "NETWORK"
+      "LOCAL"
      ],
      [
       "Attack Complexity",
@@ -60658,7 +60660,7 @@
      ],
      [
       "Privileges Required",
-      "HIGH"
+      "LOW"
      ],
      [
       "User Interaction",
@@ -60670,21 +60672,21 @@
      ],
      [
       "Confidentiality",
-      "HIGH"
+      "LOW"
      ],
      [
       "Integrity",
-      "HIGH"
+      "NONE"
      ],
      [
       "Availability",
-      "HIGH"
+      "NONE"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2037"
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2043"
   },
   {
    "id": "CVE-2020-2044",
@@ -60859,263 +60861,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2044"
   },
   {
-   "id": "CVE-2020-2038",
-   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 7.2,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2021-02-12T20:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.1",
-     "fixed": ">= 10.0.1"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.4",
-     "fixed": ">= 9.1.4"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.10",
-     "fixed": ">= 9.0.10"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "",
-     "fixed": "8.1.*"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0"
-   ],
-   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than 9.0.10;\nPAN-OS 9.1 versions earlier than 9.1.4;\nPAN-OS 10.0 versions earlier than 10.0.1.",
-   "solution": "This issue is fixed in PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59954 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2038.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "HIGH"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2038"
-  },
-  {
-   "id": "CVE-2020-2043",
-   "title": "PAN-OS: Passwords may be logged in clear text when using after-change-detail custom syslog field for config logs",
-   "severity": "LOW",
-   "baseSeverity": "LOW",
-   "baseScore": 3.3,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2020-09-09T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "",
-     "fixed": ">= 10.0.0"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.4",
-     "fixed": ">= 9.1.4"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.10",
-     "fixed": ">= 9.0.10"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.16",
-     "fixed": ">= 8.1.16"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An information exposure through log file vulnerability where sensitive fields are recorded in the configuration log without masking on Palo Alto Networks PAN-OS software when the after-change-detail custom syslog field is enabled for configuration logs and the sensitive field appears multiple times in one log entry. The first instance of the sensitive field is masked but subsequent instances are left in clear text.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.4.",
-   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.4, and all later PAN-OS versions.",
-   "workaround": "This issue requires access to PAN-OS log files generated in the system. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "This issue is only applicable when when the after-change-detail custom syslog field is enabled for config logs.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "LOW"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2043"
-  },
-  {
    "id": "CVE-2020-2039",
    "title": "PAN-OS: Management web interface denial-of-service (DoS) through unauthenticated file upload",
    "severity": "MEDIUM",
@@ -61262,6 +61007,148 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2039"
   },
   {
+   "id": "CVE-2020-2037",
+   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 7.2,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-09-09T16:00:00.000Z",
+   "updated": "2021-02-12T20:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "",
+     "fixed": ">= 10.0.0"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.3",
+     "fixed": ">= 9.1.3"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.10",
+     "fixed": ">= 9.0.10"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.16",
+     "fixed": ">= 8.1.16"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.3.",
+   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.3, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59971 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2037.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "HIGH"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2037"
+  },
+  {
    "id": "CVE-2020-2042",
    "title": "PAN-OS: Buffer overflow in the management web interface",
    "severity": "HIGH",
@@ -61344,6 +61231,119 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2020-2042"
+  },
+  {
+   "id": "CVE-2020-2038",
+   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 7.2,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-09-09T16:00:00.000Z",
+   "updated": "2021-02-12T20:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.1",
+     "fixed": ">= 10.0.1"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.4",
+     "fixed": ">= 9.1.4"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.10",
+     "fixed": ">= 9.0.10"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "",
+     "fixed": "8.1.*"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0"
+   ],
+   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than 9.0.10;\nPAN-OS 9.1 versions earlier than 9.1.4;\nPAN-OS 10.0 versions earlier than 10.0.1.",
+   "solution": "This issue is fixed in PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59954 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2038.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "HIGH"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2038"
   },
   {
    "id": "CVE-2020-2035",
@@ -80801,6 +80801,80 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6596"
   },
   {
+   "id": "CVE-2012-6597",
+   "title": "Management Server DOS Vulnerability",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 5.5,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2012-04-27T23:30:00.000Z",
+   "updated": "2012-04-27T23:30:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 4.0",
+     "affected": "<= 4.0.8",
+     "fixed": ">= 4.0.9"
+    },
+    {
+     "product": "PAN-OS 3.1",
+     "affected": "<= 3.1.10",
+     "fixed": ">= 3.1.11"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 4.0",
+    "PAN-OS 3.1"
+   ],
+   "problem": "An issue exists whereby the management server of the device can be crashed when an authenticated users sends a specially crafted command via the command line interface.  (Ref #35254)\nThis issue results in the unavailability of the management server of the device.  The attacker must be an authenticated user of the device.\nThis issue affects PAN-OS 4.0.8 and earlier; PAN-OS 3.1.10 and earlier.",
+   "solution": "PAN-OS 4.0.9 and later; PAN-OS 3.1.11 and later.",
+   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "LOCAL"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "NONE"
+     ],
+     [
+      "Integrity",
+      "NONE"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2012-6597"
+  },
+  {
    "id": "CVE-2012-6600",
    "title": "Command Injection Vulnerability",
    "severity": "HIGH",
@@ -80875,11 +80949,11 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6600"
   },
   {
-   "id": "CVE-2012-6597",
-   "title": "Management Server DOS Vulnerability",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.5,
+   "id": "CVE-2012-6598",
+   "title": "Command Injection Vulnerability",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.4,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
@@ -80890,21 +80964,15 @@
    "branches": [
     {
      "product": "PAN-OS 4.0",
-     "affected": "<= 4.0.8",
-     "fixed": ">= 4.0.9"
-    },
-    {
-     "product": "PAN-OS 3.1",
-     "affected": "<= 3.1.10",
-     "fixed": ">= 3.1.11"
+     "affected": "<= 4.0.7",
+     "fixed": ">= 4.0.8"
     }
    ],
    "affectedList": [
-    "PAN-OS 4.0",
-    "PAN-OS 3.1"
+    "PAN-OS 4.0"
    ],
-   "problem": "An issue exists whereby the management server of the device can be crashed when an authenticated users sends a specially crafted command via the command line interface.  (Ref #35254)\nThis issue results in the unavailability of the management server of the device.  The attacker must be an authenticated user of the device.\nThis issue affects PAN-OS 4.0.8 and earlier; PAN-OS 3.1.10 and earlier.",
-   "solution": "PAN-OS 4.0.9 and later; PAN-OS 3.1.11 and later.",
+   "problem": "A vulnerability exists whereby an authenticated user can inject arbitrary shell commands using the device management command line interface.  (Ref #33080)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.\nThis issue affects PAN-OS 4.0.7 and earlier;  PAN-OS 3.0.x is not affected.",
+   "solution": "PAN-OS 4.0.8 and later.",
    "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
    "configuration": "",
    "cvss": {
@@ -80924,7 +80992,7 @@
      ],
      [
       "User Interaction",
-      "REQUIRED"
+      "NONE"
      ],
      [
       "Scope",
@@ -80932,21 +81000,21 @@
      ],
      [
       "Confidentiality",
-      "NONE"
+      "HIGH"
      ],
      [
       "Integrity",
-      "NONE"
+      "HIGH"
      ],
      [
       "Availability",
       "HIGH"
      ]
     ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2012-6597"
+   "url": "https://security.paloaltonetworks.com/CVE-2012-6598"
   },
   {
    "id": "CVE-2012-6599",
@@ -81023,7 +81091,7 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6599"
   },
   {
-   "id": "CVE-2012-6598",
+   "id": "CVE-2012-6604",
    "title": "Command Injection Vulnerability",
    "severity": "HIGH",
    "baseSeverity": "HIGH",
@@ -81038,15 +81106,21 @@
    "branches": [
     {
      "product": "PAN-OS 4.0",
-     "affected": "<= 4.0.7",
-     "fixed": ">= 4.0.8"
+     "affected": "<= 4.0.8",
+     "fixed": ">= 4.0.9"
+    },
+    {
+     "product": "PAN-OS 3.1",
+     "affected": "<= 3.1.10",
+     "fixed": ">= 3.1.10"
     }
    ],
    "affectedList": [
-    "PAN-OS 4.0"
+    "PAN-OS 4.0",
+    "PAN-OS 3.1"
    ],
-   "problem": "A vulnerability exists whereby an authenticated user can inject arbitrary shell commands using the device management command line interface.  (Ref #33080)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.\nThis issue affects PAN-OS 4.0.7 and earlier;  PAN-OS 3.0.x is not affected.",
-   "solution": "PAN-OS 4.0.8 and later.",
+   "problem": "A vulnerability exists whereby an authenticated user can execute arbitrary code as root using the device management command line interface.  (Ref #35249)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.\nThis issue affects PAN-OS 4.0.8 and earlier; PAN-OS 3.1.10 and earlier.",
+   "solution": "PAN-OS 4.0.9 and later; PAN-OS 3.1.10 and later.",
    "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
    "configuration": "",
    "cvss": {
@@ -81088,7 +81162,7 @@
     "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2012-6598"
+   "url": "https://security.paloaltonetworks.com/CVE-2012-6604"
   },
   {
    "id": "CVE-2012-6601",
@@ -81169,80 +81243,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2012-6601"
-  },
-  {
-   "id": "CVE-2012-6604",
-   "title": "Command Injection Vulnerability",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.4,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2012-04-27T23:30:00.000Z",
-   "updated": "2012-04-27T23:30:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 4.0",
-     "affected": "<= 4.0.8",
-     "fixed": ">= 4.0.9"
-    },
-    {
-     "product": "PAN-OS 3.1",
-     "affected": "<= 3.1.10",
-     "fixed": ">= 3.1.10"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 4.0",
-    "PAN-OS 3.1"
-   ],
-   "problem": "A vulnerability exists whereby an authenticated user can execute arbitrary code as root using the device management command line interface.  (Ref #35249)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.\nThis issue affects PAN-OS 4.0.8 and earlier; PAN-OS 3.1.10 and earlier.",
-   "solution": "PAN-OS 4.0.9 and later; PAN-OS 3.1.10 and later.",
-   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2012-6604"
   },
   {
    "id": "CVE-2012-6603",
@@ -81479,86 +81479,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2011-4108"
   },
   {
-   "id": "CVE-2012-6594",
-   "title": "Command Injection Vulnerability",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.4,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2012-04-27T23:30:00.000Z",
-   "updated": "2012-04-27T23:30:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 4.1",
-     "affected": "<= 4.1.0",
-     "fixed": ">= 4.1.1"
-    },
-    {
-     "product": "PAN-OS 4.0",
-     "affected": "<= 4.0.7",
-     "fixed": ">= 4.0.8"
-    },
-    {
-     "product": "PAN-OS 3.1",
-     "affected": "<= 3.1.10",
-     "fixed": ">= 3.1.11"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 4.1",
-    "PAN-OS 4.0",
-    "PAN-OS 3.1"
-   ],
-   "problem": "A vulnerability exists whereby an authenticated user can inject arbitrary shell commands using the device management command line interface.  (Ref #34299)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.  The attacker must still be an authenticated administrator of the device.\nThis issue affects PAN-OS 4.1.0 and earlier; PAN-OS 4.0.7 and earlier; PAN-OS 3.1.10 and earlier.",
-   "solution": "PAN-OS 4.1.1 and later; PAN-OS 4.0.8 and later; PAN-OS 3.1.11 and later.",
-   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2012-6594"
-  },
-  {
    "id": "CVE-2012-6595",
    "title": "Command Injection Vulnerability",
    "severity": "HIGH",
@@ -81645,6 +81565,86 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6595"
   },
   {
+   "id": "CVE-2012-6594",
+   "title": "Command Injection Vulnerability",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.4,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2012-04-27T23:30:00.000Z",
+   "updated": "2012-04-27T23:30:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 4.1",
+     "affected": "<= 4.1.0",
+     "fixed": ">= 4.1.1"
+    },
+    {
+     "product": "PAN-OS 4.0",
+     "affected": "<= 4.0.7",
+     "fixed": ">= 4.0.8"
+    },
+    {
+     "product": "PAN-OS 3.1",
+     "affected": "<= 3.1.10",
+     "fixed": ">= 3.1.11"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 4.1",
+    "PAN-OS 4.0",
+    "PAN-OS 3.1"
+   ],
+   "problem": "A vulnerability exists whereby an authenticated user can inject arbitrary shell commands using the device management command line interface.  (Ref #34299)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.  The attacker must still be an authenticated administrator of the device.\nThis issue affects PAN-OS 4.1.0 and earlier; PAN-OS 4.0.7 and earlier; PAN-OS 3.1.10 and earlier.",
+   "solution": "PAN-OS 4.1.1 and later; PAN-OS 4.0.8 and later; PAN-OS 3.1.11 and later.",
+   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "LOCAL"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2012-6594"
+  },
+  {
    "id": "CVE-2012-6602",
    "title": "Command Injection Vulnerability",
    "severity": "HIGH",
@@ -81719,5 +81719,5 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6602"
   }
  ],
- "generatedAt": "2026-12-19T21:39:30Z"
+ "generatedAt": "2026-12-20T00:00:22Z"
 }
