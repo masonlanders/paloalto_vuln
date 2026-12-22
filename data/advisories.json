@@ -56,17 +56,21 @@
     }
    ],
    "affectedList": [
+    "PAN-OS 12.2.4-h3",
     "PAN-OS 12.2.4-h2",
     "PAN-OS 12.2.4-h1",
     "PAN-OS 12.2.4",
     "PAN-OS 12.2.3",
     "PAN-OS 12.2.2",
+    "PAN-OS 12.1.11",
+    "PAN-OS 12.1.10-h6",
     "PAN-OS 12.1.10-h4",
     "PAN-OS 12.1.10-h3",
     "PAN-OS 12.1.10-h2",
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
     "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
@@ -79,6 +83,7 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
     "PAN-OS 12.1.4-h14",
     "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
@@ -96,9 +101,11 @@
     "PAN-OS 12.1.3-h1",
     "PAN-OS 12.1.3",
     "PAN-OS 12.1.2",
+    "PAN-OS 11.2.16-h3",
     "PAN-OS 11.2.16-h1",
     "PAN-OS 11.2.16",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -106,6 +113,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -125,6 +133,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -147,6 +156,7 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
     "PAN-OS 11.2.4-h24",
     "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
@@ -181,6 +191,7 @@
     "PAN-OS 11.2.1",
     "PAN-OS 11.2.0-h1",
     "PAN-OS 11.2.0",
+    "PAN-OS 11.1.16-h6",
     "PAN-OS 11.1.16-h4",
     "PAN-OS 11.1.16-h3",
     "PAN-OS 11.1.16-h2",
@@ -188,6 +199,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -204,6 +216,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -224,6 +237,7 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
     "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
@@ -253,6 +267,7 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
     "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
@@ -321,6 +336,7 @@
     "PAN-OS 11.1.0-h2",
     "PAN-OS 11.1.0-h1",
     "PAN-OS 11.1.0",
+    "PAN-OS 10.2.18-h15",
     "PAN-OS 10.2.18-h14",
     "PAN-OS 10.2.18-h13",
     "PAN-OS 10.2.18-h12",
@@ -333,6 +349,7 @@
     "PAN-OS 10.2.18-h1",
     "PAN-OS 10.2.18",
     "PAN-OS 10.2.17",
+    "PAN-OS 10.2.16-h14",
     "PAN-OS 10.2.16-h13",
     "PAN-OS 10.2.16-h12",
     "PAN-OS 10.2.16-h11",
@@ -347,6 +364,7 @@
     "PAN-OS 10.2.15",
     "PAN-OS 10.2.14-h1",
     "PAN-OS 10.2.14",
+    "PAN-OS 10.2.13-h29",
     "PAN-OS 10.2.13-h28",
     "PAN-OS 10.2.13-h27",
     "PAN-OS 10.2.13-h26",
@@ -386,6 +404,7 @@
     "PAN-OS 10.2.11-h2",
     "PAN-OS 10.2.11-h1",
     "PAN-OS 10.2.11",
+    "PAN-OS 10.2.10-h45",
     "PAN-OS 10.2.10-h43",
     "PAN-OS 10.2.10-h42",
     "PAN-OS 10.2.10-h41",
@@ -460,6 +479,7 @@
     "PAN-OS 10.2.8-h2",
     "PAN-OS 10.2.8-h1",
     "PAN-OS 10.2.8",
+    "PAN-OS 10.2.7-h41",
     "PAN-OS 10.2.7-h40",
     "PAN-OS 10.2.7-h39",
     "PAN-OS 10.2.7-h38",
@@ -4196,6 +4216,7 @@
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
     "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
@@ -4208,6 +4229,7 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
     "PAN-OS 12.1.4-h14",
     "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
@@ -4228,6 +4250,7 @@
     "PAN-OS 11.2.16-h1",
     "PAN-OS 11.2.16",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -4235,6 +4258,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -4254,6 +4278,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -4276,6 +4301,7 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
     "PAN-OS 11.2.4-h24",
     "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
@@ -4317,6 +4343,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -4333,6 +4360,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -4353,6 +4381,7 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
     "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
@@ -4382,6 +4411,7 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
     "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
@@ -4585,6 +4615,7 @@
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
     "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
@@ -4597,6 +4628,7 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
     "PAN-OS 12.1.4-h14",
     "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
@@ -4617,6 +4649,7 @@
     "PAN-OS 11.2.16-h1",
     "PAN-OS 11.2.16",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -4624,6 +4657,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -4643,6 +4677,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -4665,6 +4700,7 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
     "PAN-OS 11.2.4-h24",
     "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
@@ -4706,6 +4742,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -4722,6 +4759,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -4742,6 +4780,7 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
     "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
@@ -4771,6 +4810,7 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
     "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
@@ -4979,6 +5019,7 @@
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
     "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
@@ -4991,6 +5032,7 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
     "PAN-OS 12.1.4-h14",
     "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
@@ -5011,6 +5053,7 @@
     "PAN-OS 11.2.16-h1",
     "PAN-OS 11.2.16",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -5018,6 +5061,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -5037,6 +5081,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -5059,6 +5104,7 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
     "PAN-OS 11.2.4-h24",
     "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
@@ -5100,6 +5146,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -5116,6 +5163,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -5136,6 +5184,7 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
     "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
@@ -5165,6 +5214,7 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
     "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
@@ -9108,6 +9158,8 @@
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -9119,6 +9171,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -9135,6 +9190,7 @@
     "PAN-OS 12.1.3",
     "PAN-OS 12.1.2",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -9142,6 +9198,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -9161,6 +9218,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -9183,6 +9241,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -9220,6 +9281,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -9236,6 +9298,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -9256,6 +9319,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -9284,6 +9349,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -9482,6 +9549,8 @@
     "PAN-OS 12.1.10",
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -9493,6 +9562,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -9509,6 +9581,7 @@
     "PAN-OS 12.1.3",
     "PAN-OS 12.1.2",
     "PAN-OS 11.2.15",
+    "PAN-OS 11.2.13-h6",
     "PAN-OS 11.2.13-h4",
     "PAN-OS 11.2.13-h3",
     "PAN-OS 11.2.13-h2",
@@ -9516,6 +9589,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -9535,6 +9609,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -9557,6 +9632,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -9594,6 +9672,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -9610,6 +9689,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -9630,6 +9710,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -9658,6 +9740,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -11015,6 +11099,8 @@
    "affectedList": [
     "PAN-OS 12.1.9",
     "PAN-OS 12.1.8",
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -11026,6 +11112,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -11045,6 +11134,7 @@
     "PAN-OS 11.2.13",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -11064,6 +11154,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -11086,6 +11177,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -11122,6 +11216,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -11138,6 +11233,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -11158,6 +11254,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -11186,6 +11284,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -11397,6 +11497,7 @@
     "PAN-OS 11.1.16",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -11413,6 +11514,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -11433,6 +11535,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -11461,6 +11565,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -11528,6 +11634,9 @@
     "PAN-OS 11.1.0-h2",
     "PAN-OS 11.1.0-h1",
     "PAN-OS 11.1.0",
+    "PAN-OS 10.2.7-h41",
+    "PAN-OS 10.2.7-h40",
+    "PAN-OS 10.2.7-h39",
     "PAN-OS 10.2.7-h38",
     "PAN-OS 10.2.7-h37",
     "PAN-OS 10.2.7-h36",
@@ -14946,6 +15055,8 @@
     }
    ],
    "affectedList": [
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -14957,6 +15068,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -14974,6 +15088,7 @@
     "PAN-OS 12.1.2",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -14993,6 +15108,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -15015,6 +15131,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -15049,6 +15168,7 @@
     "PAN-OS 11.2.0",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -15065,6 +15185,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -15085,6 +15206,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -15113,6 +15236,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -15180,6 +15305,8 @@
     "PAN-OS 11.1.0-h2",
     "PAN-OS 11.1.0-h1",
     "PAN-OS 11.1.0",
+    "PAN-OS 10.2.18-h15",
+    "PAN-OS 10.2.18-h14",
     "PAN-OS 10.2.18-h13",
     "PAN-OS 10.2.18-h12",
     "PAN-OS 10.2.18-h10",
@@ -15191,6 +15318,8 @@
     "PAN-OS 10.2.18-h1",
     "PAN-OS 10.2.18",
     "PAN-OS 10.2.17",
+    "PAN-OS 10.2.16-h14",
+    "PAN-OS 10.2.16-h13",
     "PAN-OS 10.2.16-h12",
     "PAN-OS 10.2.16-h11",
     "PAN-OS 10.2.16-h10",
@@ -15204,6 +15333,8 @@
     "PAN-OS 10.2.15",
     "PAN-OS 10.2.14-h1",
     "PAN-OS 10.2.14",
+    "PAN-OS 10.2.13-h29",
+    "PAN-OS 10.2.13-h28",
     "PAN-OS 10.2.13-h27",
     "PAN-OS 10.2.13-h26",
     "PAN-OS 10.2.13-h24",
@@ -15242,6 +15373,9 @@
     "PAN-OS 10.2.11-h2",
     "PAN-OS 10.2.11-h1",
     "PAN-OS 10.2.11",
+    "PAN-OS 10.2.10-h45",
+    "PAN-OS 10.2.10-h43",
+    "PAN-OS 10.2.10-h42",
     "PAN-OS 10.2.10-h41",
     "PAN-OS 10.2.10-h40",
     "PAN-OS 10.2.10-h39",
@@ -15314,6 +15448,9 @@
     "PAN-OS 10.2.8-h2",
     "PAN-OS 10.2.8-h1",
     "PAN-OS 10.2.8",
+    "PAN-OS 10.2.7-h41",
+    "PAN-OS 10.2.7-h40",
+    "PAN-OS 10.2.7-h39",
     "PAN-OS 10.2.7-h38",
     "PAN-OS 10.2.7-h37",
     "PAN-OS 10.2.7-h36",
@@ -15552,6 +15689,8 @@
     }
    ],
    "affectedList": [
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -15563,6 +15702,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -15580,6 +15722,7 @@
     "PAN-OS 12.1.2",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -15599,6 +15742,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -15621,6 +15765,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -15655,6 +15802,7 @@
     "PAN-OS 11.2.0",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -15671,6 +15819,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -15691,6 +15840,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -15719,6 +15870,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -15786,6 +15939,8 @@
     "PAN-OS 11.1.0-h2",
     "PAN-OS 11.1.0-h1",
     "PAN-OS 11.1.0",
+    "PAN-OS 10.2.18-h15",
+    "PAN-OS 10.2.18-h14",
     "PAN-OS 10.2.18-h13",
     "PAN-OS 10.2.18-h12",
     "PAN-OS 10.2.18-h10",
@@ -15797,6 +15952,8 @@
     "PAN-OS 10.2.18-h1",
     "PAN-OS 10.2.18",
     "PAN-OS 10.2.17",
+    "PAN-OS 10.2.16-h14",
+    "PAN-OS 10.2.16-h13",
     "PAN-OS 10.2.16-h12",
     "PAN-OS 10.2.16-h11",
     "PAN-OS 10.2.16-h10",
@@ -15810,6 +15967,8 @@
     "PAN-OS 10.2.15",
     "PAN-OS 10.2.14-h1",
     "PAN-OS 10.2.14",
+    "PAN-OS 10.2.13-h29",
+    "PAN-OS 10.2.13-h28",
     "PAN-OS 10.2.13-h27",
     "PAN-OS 10.2.13-h26",
     "PAN-OS 10.2.13-h24",
@@ -15848,6 +16007,9 @@
     "PAN-OS 10.2.11-h2",
     "PAN-OS 10.2.11-h1",
     "PAN-OS 10.2.11",
+    "PAN-OS 10.2.10-h45",
+    "PAN-OS 10.2.10-h43",
+    "PAN-OS 10.2.10-h42",
     "PAN-OS 10.2.10-h41",
     "PAN-OS 10.2.10-h40",
     "PAN-OS 10.2.10-h39",
@@ -15920,6 +16082,9 @@
     "PAN-OS 10.2.8-h2",
     "PAN-OS 10.2.8-h1",
     "PAN-OS 10.2.8",
+    "PAN-OS 10.2.7-h41",
+    "PAN-OS 10.2.7-h40",
+    "PAN-OS 10.2.7-h39",
     "PAN-OS 10.2.7-h38",
     "PAN-OS 10.2.7-h37",
     "PAN-OS 10.2.7-h36",
@@ -16697,6 +16862,8 @@
     }
    ],
    "affectedList": [
+    "PAN-OS 12.1.7-h15",
+    "PAN-OS 12.1.7-h12",
     "PAN-OS 12.1.7-h11",
     "PAN-OS 12.1.7-h9",
     "PAN-OS 12.1.7-h8",
@@ -16708,6 +16875,9 @@
     "PAN-OS 12.1.7",
     "PAN-OS 12.1.6",
     "PAN-OS 12.1.5",
+    "PAN-OS 12.1.4-h15",
+    "PAN-OS 12.1.4-h14",
+    "PAN-OS 12.1.4-h13",
     "PAN-OS 12.1.4-h12",
     "PAN-OS 12.1.4-h11",
     "PAN-OS 12.1.4-h10",
@@ -16725,6 +16895,7 @@
     "PAN-OS 12.1.2",
     "PAN-OS 11.2.12",
     "PAN-OS 11.2.11",
+    "PAN-OS 11.2.10-h19",
     "PAN-OS 11.2.10-h17",
     "PAN-OS 11.2.10-h16",
     "PAN-OS 11.2.10-h15",
@@ -16744,6 +16915,7 @@
     "PAN-OS 11.2.10",
     "PAN-OS 11.2.9",
     "PAN-OS 11.2.8",
+    "PAN-OS 11.2.7-h25",
     "PAN-OS 11.2.7-h23",
     "PAN-OS 11.2.7-h21",
     "PAN-OS 11.2.7-h20",
@@ -16766,6 +16938,9 @@
     "PAN-OS 11.2.7",
     "PAN-OS 11.2.6",
     "PAN-OS 11.2.5",
+    "PAN-OS 11.2.4-h25",
+    "PAN-OS 11.2.4-h24",
+    "PAN-OS 11.2.4-h23",
     "PAN-OS 11.2.4-h22",
     "PAN-OS 11.2.4-h21",
     "PAN-OS 11.2.4-h20",
@@ -16800,6 +16975,7 @@
     "PAN-OS 11.2.0",
     "PAN-OS 11.1.15",
     "PAN-OS 11.1.14",
+    "PAN-OS 11.1.13-h18",
     "PAN-OS 11.1.13-h16",
     "PAN-OS 11.1.13-h15",
     "PAN-OS 11.1.13-h12",
@@ -16816,6 +16992,7 @@
     "PAN-OS 11.1.13",
     "PAN-OS 11.1.12",
     "PAN-OS 11.1.11",
+    "PAN-OS 11.1.10-h38",
     "PAN-OS 11.1.10-h36",
     "PAN-OS 11.1.10-h35",
     "PAN-OS 11.1.10-h33",
@@ -16836,6 +17013,8 @@
     "PAN-OS 11.1.10",
     "PAN-OS 11.1.9",
     "PAN-OS 11.1.8",
+    "PAN-OS 11.1.6-h42",
+    "PAN-OS 11.1.6-h41",
     "PAN-OS 11.1.6-h40",
     "PAN-OS 11.1.6-h39",
     "PAN-OS 11.1.6-h38",
@@ -16864,6 +17043,8 @@
     "PAN-OS 11.1.6",
     "PAN-OS 11.1.5-h1",
     "PAN-OS 11.1.5",
+    "PAN-OS 11.1.4-h40",
+    "PAN-OS 11.1.4-h39",
     "PAN-OS 11.1.4-h38",
     "PAN-OS 11.1.4-h37",
     "PAN-OS 11.1.4-h36",
@@ -16931,6 +17112,8 @@
     "PAN-OS 11.1.0-h2",
     "PAN-OS 11.1.0-h1",
     "PAN-OS 11.1.0",
+    "PAN-OS 10.2.18-h15",
+    "PAN-OS 10.2.18-h14",
     "PAN-OS 10.2.18-h13",
     "PAN-OS 10.2.18-h12",
     "PAN-OS 10.2.18-h10",
@@ -16942,6 +17125,8 @@
     "PAN-OS 10.2.18-h1",
     "PAN-OS 10.2.18",
     "PAN-OS 10.2.17",
+    "PAN-OS 10.2.16-h14",
+    "PAN-OS 10.2.16-h13",
     "PAN-OS 10.2.16-h12",
     "PAN-OS 10.2.16-h11",
     "PAN-OS 10.2.16-h10",
@@ -16955,6 +17140,8 @@
     "PAN-OS 10.2.15",
     "PAN-OS 10.2.14-h1",
     "PAN-OS 10.2.14",
+    "PAN-OS 10.2.13-h29",
+    "PAN-OS 10.2.13-h28",
     "PAN-OS 10.2.13-h27",
     "PAN-OS 10.2.13-h26",
     "PAN-OS 10.2.13-h24",
@@ -16993,6 +17180,9 @@
     "PAN-OS 10.2.11-h2",
     "PAN-OS 10.2.11-h1",
     "PAN-OS 10.2.11",
+    "PAN-OS 10.2.10-h45",
+    "PAN-OS 10.2.10-h43",
+    "PAN-OS 10.2.10-h42",
     "PAN-OS 10.2.10-h41",
     "PAN-OS 10.2.10-h40",
     "PAN-OS 10.2.10-h39",
@@ -17065,6 +17255,9 @@
     "PAN-OS 10.2.8-h2",
     "PAN-OS 10.2.8-h1",
     "PAN-OS 10.2.8",
+    "PAN-OS 10.2.7-h41",
+    "PAN-OS 10.2.7-h40",
+    "PAN-OS 10.2.7-h39",
     "PAN-OS 10.2.7-h38",
     "PAN-OS 10.2.7-h37",
     "PAN-OS 10.2.7-h36",
@@ -38588,6 +38781,299 @@
    "url": "https://security.paloaltonetworks.com/CVE-2024-2552"
   },
   {
+   "id": "CVE-2024-2551",
+   "title": "PAN-OS: Firewall Denial of Service (DoS) Using a Specially Crafted Packet",
+   "severity": "MEDIUM",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.7,
+   "threatSeverity": "MEDIUM",
+   "threatScore": 6.6,
+   "products": [
+    "Cloud NGFW",
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2024-11-13T18:00:00.000Z",
+   "updated": "2024-11-13T18:00:00.000Z",
+   "branches": [
+    {
+     "product": "Cloud NGFW",
+     "affected": "None",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.2",
+     "affected": "None",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.1",
+     "affected": "None",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.0",
+     "affected": "< 11.0.5",
+     "fixed": ">= 11.0.5"
+    },
+    {
+     "product": "PAN-OS 10.2",
+     "affected": "< 10.2.4-h6, < 10.2.5",
+     "fixed": ">= 10.2.4-h6, >= 10.2.5"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.14",
+     "fixed": ">= 10.1.14"
+    },
+    {
+     "product": "Prisma Access",
+     "affected": "None",
+     "fixed": "All"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 11.0.4-h6",
+    "PAN-OS 11.0.4-h5",
+    "PAN-OS 11.0.4-h4",
+    "PAN-OS 11.0.4-h3",
+    "PAN-OS 11.0.4-h2",
+    "PAN-OS 11.0.4-h1",
+    "PAN-OS 11.0.4",
+    "PAN-OS 11.0.3-h13",
+    "PAN-OS 11.0.3-h12",
+    "PAN-OS 11.0.3-h11",
+    "PAN-OS 11.0.3-h10",
+    "PAN-OS 11.0.3-h9",
+    "PAN-OS 11.0.3-h8",
+    "PAN-OS 11.0.3-h7",
+    "PAN-OS 11.0.3-h6",
+    "PAN-OS 11.0.3-h5",
+    "PAN-OS 11.0.3-h4",
+    "PAN-OS 11.0.3-h3",
+    "PAN-OS 11.0.3-h2",
+    "PAN-OS 11.0.3-h1",
+    "PAN-OS 11.0.3",
+    "PAN-OS 11.0.2-h5",
+    "PAN-OS 11.0.2-h4",
+    "PAN-OS 11.0.2-h3",
+    "PAN-OS 11.0.2-h2",
+    "PAN-OS 11.0.2-h1",
+    "PAN-OS 11.0.2",
+    "PAN-OS 11.0.1-h5",
+    "PAN-OS 11.0.1-h4",
+    "PAN-OS 11.0.1-h3",
+    "PAN-OS 11.0.1-h2",
+    "PAN-OS 11.0.1-h1",
+    "PAN-OS 11.0.1",
+    "PAN-OS 11.0.0-h4",
+    "PAN-OS 11.0.0-h3",
+    "PAN-OS 11.0.0-h2",
+    "PAN-OS 11.0.0-h1",
+    "PAN-OS 11.0.0",
+    "PAN-OS 10.2.4-h5",
+    "PAN-OS 10.2.4-h4",
+    "PAN-OS 10.2.4-h3",
+    "PAN-OS 10.2.4-h2",
+    "PAN-OS 10.2.4-h1",
+    "PAN-OS 10.2.4",
+    "PAN-OS 10.2.3-h14",
+    "PAN-OS 10.2.3-h13",
+    "PAN-OS 10.2.3-h12",
+    "PAN-OS 10.2.3-h11",
+    "PAN-OS 10.2.3-h10",
+    "PAN-OS 10.2.3-h9",
+    "PAN-OS 10.2.3-h8",
+    "PAN-OS 10.2.3-h7",
+    "PAN-OS 10.2.3-h6",
+    "PAN-OS 10.2.3-h5",
+    "PAN-OS 10.2.3-h4",
+    "PAN-OS 10.2.3-h3",
+    "PAN-OS 10.2.3-h2",
+    "PAN-OS 10.2.3-h1",
+    "PAN-OS 10.2.3",
+    "PAN-OS 10.2.2-h6",
+    "PAN-OS 10.2.2-h5",
+    "PAN-OS 10.2.2-h4",
+    "PAN-OS 10.2.2-h3",
+    "PAN-OS 10.2.2-h2",
+    "PAN-OS 10.2.2-h1",
+    "PAN-OS 10.2.2",
+    "PAN-OS 10.2.1-h3",
+    "PAN-OS 10.2.1-h2",
+    "PAN-OS 10.2.1-h1",
+    "PAN-OS 10.2.1",
+    "PAN-OS 10.2.0-h4",
+    "PAN-OS 10.2.0-h3",
+    "PAN-OS 10.2.0-h2",
+    "PAN-OS 10.2.0-h1",
+    "PAN-OS 10.2.0",
+    "PAN-OS 10.1.13-h5",
+    "PAN-OS 10.1.13-h4",
+    "PAN-OS 10.1.13-h3",
+    "PAN-OS 10.1.13-h2",
+    "PAN-OS 10.1.13-h1",
+    "PAN-OS 10.1.13",
+    "PAN-OS 10.1.12-h3",
+    "PAN-OS 10.1.12-h2",
+    "PAN-OS 10.1.12-h1",
+    "PAN-OS 10.1.12",
+    "PAN-OS 10.1.11-h10",
+    "PAN-OS 10.1.11-h9",
+    "PAN-OS 10.1.11-h8",
+    "PAN-OS 10.1.11-h7",
+    "PAN-OS 10.1.11-h6",
+    "PAN-OS 10.1.11-h5",
+    "PAN-OS 10.1.11-h4",
+    "PAN-OS 10.1.11-h3",
+    "PAN-OS 10.1.11-h2",
+    "PAN-OS 10.1.11-h1",
+    "PAN-OS 10.1.11",
+    "PAN-OS 10.1.10-h9",
+    "PAN-OS 10.1.10-h8",
+    "PAN-OS 10.1.10-h7",
+    "PAN-OS 10.1.10-h6",
+    "PAN-OS 10.1.10-h5",
+    "PAN-OS 10.1.10-h4",
+    "PAN-OS 10.1.10-h3",
+    "PAN-OS 10.1.10-h2",
+    "PAN-OS 10.1.10-h1",
+    "PAN-OS 10.1.10",
+    "PAN-OS 10.1.9-h14",
+    "PAN-OS 10.1.9-h13",
+    "PAN-OS 10.1.9-h12",
+    "PAN-OS 10.1.9-h11",
+    "PAN-OS 10.1.9-h10",
+    "PAN-OS 10.1.9-h9",
+    "PAN-OS 10.1.9-h8",
+    "PAN-OS 10.1.9-h7",
+    "PAN-OS 10.1.9-h6",
+    "PAN-OS 10.1.9-h5",
+    "PAN-OS 10.1.9-h4",
+    "PAN-OS 10.1.9-h3",
+    "PAN-OS 10.1.9-h2",
+    "PAN-OS 10.1.9-h1",
+    "PAN-OS 10.1.9",
+    "PAN-OS 10.1.8-h8",
+    "PAN-OS 10.1.8-h7",
+    "PAN-OS 10.1.8-h6",
+    "PAN-OS 10.1.8-h5",
+    "PAN-OS 10.1.8-h4",
+    "PAN-OS 10.1.8-h3",
+    "PAN-OS 10.1.8-h2",
+    "PAN-OS 10.1.8-h1",
+    "PAN-OS 10.1.8",
+    "PAN-OS 10.1.7-h1",
+    "PAN-OS 10.1.7",
+    "PAN-OS 10.1.6-h9",
+    "PAN-OS 10.1.6-h8",
+    "PAN-OS 10.1.6-h7",
+    "PAN-OS 10.1.6-h6",
+    "PAN-OS 10.1.6-h5",
+    "PAN-OS 10.1.6-h4",
+    "PAN-OS 10.1.6-h3",
+    "PAN-OS 10.1.6-h2",
+    "PAN-OS 10.1.6-h1",
+    "PAN-OS 10.1.6",
+    "PAN-OS 10.1.5-h4",
+    "PAN-OS 10.1.5-h3",
+    "PAN-OS 10.1.5-h2",
+    "PAN-OS 10.1.5-h1",
+    "PAN-OS 10.1.5",
+    "PAN-OS 10.1.4-h6",
+    "PAN-OS 10.1.4-h5",
+    "PAN-OS 10.1.4-h4",
+    "PAN-OS 10.1.4-h3",
+    "PAN-OS 10.1.4-h2",
+    "PAN-OS 10.1.4-h1",
+    "PAN-OS 10.1.4",
+    "PAN-OS 10.1.3-h4",
+    "PAN-OS 10.1.3-h3",
+    "PAN-OS 10.1.3-h2",
+    "PAN-OS 10.1.3-h1",
+    "PAN-OS 10.1.3",
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0"
+   ],
+   "problem": "A null pointer dereference vulnerability in Palo Alto Networks PAN-OS software enables an unauthenticated attacker to stop a core system service on the firewall by sending a crafted packet through the data plane that causes a denial of service (DoS) condition. Repeated attempts to trigger this condition result in the firewall entering maintenance mode.",
+   "solution": "This issue is fixed in PAN-OS 10.1.14, PAN-OS 10.2.4-h6, PAN-OS 10.2.5, PAN-OS 11.0.5, and all later PAN-OS versions.",
+   "workaround": "No workaround or mitigation is available.",
+   "configuration": "No special configuration is required to be affected by this issue.",
+   "cvss": {
+    "version": "4.0",
+    "metrics": [
+     [
+      "Exploit Maturity",
+      "UNREPORTED"
+     ],
+     [
+      "Response Effort",
+      "MODERATE"
+     ],
+     [
+      "Recovery",
+      "USER"
+     ],
+     [
+      "Value Density",
+      "CONCENTRATED"
+     ],
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Attack Requirements",
+      "NONE"
+     ],
+     [
+      "Automatable",
+      "NO"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Product Confidentiality",
+      "NONE"
+     ],
+     [
+      "Product Integrity",
+      "NONE"
+     ],
+     [
+      "Product Availability",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "Subsequent Confidentiality",
+      "NONE"
+     ],
+     [
+      "Subsequent Integrity",
+      "NONE"
+     ],
+     [
+      "Subsequent Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/AU:N/R:U/V:C/RE:M/U:Amber",
+    "scenario": "GENERAL"
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2024-2551"
+  },
+  {
    "id": "CVE-2024-9472",
    "title": "PAN-OS: Firewall Denial of Service (DoS) Using Specially Crafted Traffic",
    "severity": "MEDIUM",
@@ -38890,299 +39376,6 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2024-9472"
-  },
-  {
-   "id": "CVE-2024-2551",
-   "title": "PAN-OS: Firewall Denial of Service (DoS) Using a Specially Crafted Packet",
-   "severity": "MEDIUM",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.7,
-   "threatSeverity": "MEDIUM",
-   "threatScore": 6.6,
-   "products": [
-    "Cloud NGFW",
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2024-11-13T18:00:00.000Z",
-   "updated": "2024-11-13T18:00:00.000Z",
-   "branches": [
-    {
-     "product": "Cloud NGFW",
-     "affected": "None",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.2",
-     "affected": "None",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.1",
-     "affected": "None",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.0",
-     "affected": "< 11.0.5",
-     "fixed": ">= 11.0.5"
-    },
-    {
-     "product": "PAN-OS 10.2",
-     "affected": "< 10.2.4-h6, < 10.2.5",
-     "fixed": ">= 10.2.4-h6, >= 10.2.5"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.14",
-     "fixed": ">= 10.1.14"
-    },
-    {
-     "product": "Prisma Access",
-     "affected": "None",
-     "fixed": "All"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 11.0.4-h6",
-    "PAN-OS 11.0.4-h5",
-    "PAN-OS 11.0.4-h4",
-    "PAN-OS 11.0.4-h3",
-    "PAN-OS 11.0.4-h2",
-    "PAN-OS 11.0.4-h1",
-    "PAN-OS 11.0.4",
-    "PAN-OS 11.0.3-h13",
-    "PAN-OS 11.0.3-h12",
-    "PAN-OS 11.0.3-h11",
-    "PAN-OS 11.0.3-h10",
-    "PAN-OS 11.0.3-h9",
-    "PAN-OS 11.0.3-h8",
-    "PAN-OS 11.0.3-h7",
-    "PAN-OS 11.0.3-h6",
-    "PAN-OS 11.0.3-h5",
-    "PAN-OS 11.0.3-h4",
-    "PAN-OS 11.0.3-h3",
-    "PAN-OS 11.0.3-h2",
-    "PAN-OS 11.0.3-h1",
-    "PAN-OS 11.0.3",
-    "PAN-OS 11.0.2-h5",
-    "PAN-OS 11.0.2-h4",
-    "PAN-OS 11.0.2-h3",
-    "PAN-OS 11.0.2-h2",
-    "PAN-OS 11.0.2-h1",
-    "PAN-OS 11.0.2",
-    "PAN-OS 11.0.1-h5",
-    "PAN-OS 11.0.1-h4",
-    "PAN-OS 11.0.1-h3",
-    "PAN-OS 11.0.1-h2",
-    "PAN-OS 11.0.1-h1",
-    "PAN-OS 11.0.1",
-    "PAN-OS 11.0.0-h4",
-    "PAN-OS 11.0.0-h3",
-    "PAN-OS 11.0.0-h2",
-    "PAN-OS 11.0.0-h1",
-    "PAN-OS 11.0.0",
-    "PAN-OS 10.2.4-h5",
-    "PAN-OS 10.2.4-h4",
-    "PAN-OS 10.2.4-h3",
-    "PAN-OS 10.2.4-h2",
-    "PAN-OS 10.2.4-h1",
-    "PAN-OS 10.2.4",
-    "PAN-OS 10.2.3-h14",
-    "PAN-OS 10.2.3-h13",
-    "PAN-OS 10.2.3-h12",
-    "PAN-OS 10.2.3-h11",
-    "PAN-OS 10.2.3-h10",
-    "PAN-OS 10.2.3-h9",
-    "PAN-OS 10.2.3-h8",
-    "PAN-OS 10.2.3-h7",
-    "PAN-OS 10.2.3-h6",
-    "PAN-OS 10.2.3-h5",
-    "PAN-OS 10.2.3-h4",
-    "PAN-OS 10.2.3-h3",
-    "PAN-OS 10.2.3-h2",
-    "PAN-OS 10.2.3-h1",
-    "PAN-OS 10.2.3",
-    "PAN-OS 10.2.2-h6",
-    "PAN-OS 10.2.2-h5",
-    "PAN-OS 10.2.2-h4",
-    "PAN-OS 10.2.2-h3",
-    "PAN-OS 10.2.2-h2",
-    "PAN-OS 10.2.2-h1",
-    "PAN-OS 10.2.2",
-    "PAN-OS 10.2.1-h3",
-    "PAN-OS 10.2.1-h2",
-    "PAN-OS 10.2.1-h1",
-    "PAN-OS 10.2.1",
-    "PAN-OS 10.2.0-h4",
-    "PAN-OS 10.2.0-h3",
-    "PAN-OS 10.2.0-h2",
-    "PAN-OS 10.2.0-h1",
-    "PAN-OS 10.2.0",
-    "PAN-OS 10.1.13-h5",
-    "PAN-OS 10.1.13-h4",
-    "PAN-OS 10.1.13-h3",
-    "PAN-OS 10.1.13-h2",
-    "PAN-OS 10.1.13-h1",
-    "PAN-OS 10.1.13",
-    "PAN-OS 10.1.12-h3",
-    "PAN-OS 10.1.12-h2",
-    "PAN-OS 10.1.12-h1",
-    "PAN-OS 10.1.12",
-    "PAN-OS 10.1.11-h10",
-    "PAN-OS 10.1.11-h9",
-    "PAN-OS 10.1.11-h8",
-    "PAN-OS 10.1.11-h7",
-    "PAN-OS 10.1.11-h6",
-    "PAN-OS 10.1.11-h5",
-    "PAN-OS 10.1.11-h4",
-    "PAN-OS 10.1.11-h3",
-    "PAN-OS 10.1.11-h2",
-    "PAN-OS 10.1.11-h1",
-    "PAN-OS 10.1.11",
-    "PAN-OS 10.1.10-h9",
-    "PAN-OS 10.1.10-h8",
-    "PAN-OS 10.1.10-h7",
-    "PAN-OS 10.1.10-h6",
-    "PAN-OS 10.1.10-h5",
-    "PAN-OS 10.1.10-h4",
-    "PAN-OS 10.1.10-h3",
-    "PAN-OS 10.1.10-h2",
-    "PAN-OS 10.1.10-h1",
-    "PAN-OS 10.1.10",
-    "PAN-OS 10.1.9-h14",
-    "PAN-OS 10.1.9-h13",
-    "PAN-OS 10.1.9-h12",
-    "PAN-OS 10.1.9-h11",
-    "PAN-OS 10.1.9-h10",
-    "PAN-OS 10.1.9-h9",
-    "PAN-OS 10.1.9-h8",
-    "PAN-OS 10.1.9-h7",
-    "PAN-OS 10.1.9-h6",
-    "PAN-OS 10.1.9-h5",
-    "PAN-OS 10.1.9-h4",
-    "PAN-OS 10.1.9-h3",
-    "PAN-OS 10.1.9-h2",
-    "PAN-OS 10.1.9-h1",
-    "PAN-OS 10.1.9",
-    "PAN-OS 10.1.8-h8",
-    "PAN-OS 10.1.8-h7",
-    "PAN-OS 10.1.8-h6",
-    "PAN-OS 10.1.8-h5",
-    "PAN-OS 10.1.8-h4",
-    "PAN-OS 10.1.8-h3",
-    "PAN-OS 10.1.8-h2",
-    "PAN-OS 10.1.8-h1",
-    "PAN-OS 10.1.8",
-    "PAN-OS 10.1.7-h1",
-    "PAN-OS 10.1.7",
-    "PAN-OS 10.1.6-h9",
-    "PAN-OS 10.1.6-h8",
-    "PAN-OS 10.1.6-h7",
-    "PAN-OS 10.1.6-h6",
-    "PAN-OS 10.1.6-h5",
-    "PAN-OS 10.1.6-h4",
-    "PAN-OS 10.1.6-h3",
-    "PAN-OS 10.1.6-h2",
-    "PAN-OS 10.1.6-h1",
-    "PAN-OS 10.1.6",
-    "PAN-OS 10.1.5-h4",
-    "PAN-OS 10.1.5-h3",
-    "PAN-OS 10.1.5-h2",
-    "PAN-OS 10.1.5-h1",
-    "PAN-OS 10.1.5",
-    "PAN-OS 10.1.4-h6",
-    "PAN-OS 10.1.4-h5",
-    "PAN-OS 10.1.4-h4",
-    "PAN-OS 10.1.4-h3",
-    "PAN-OS 10.1.4-h2",
-    "PAN-OS 10.1.4-h1",
-    "PAN-OS 10.1.4",
-    "PAN-OS 10.1.3-h4",
-    "PAN-OS 10.1.3-h3",
-    "PAN-OS 10.1.3-h2",
-    "PAN-OS 10.1.3-h1",
-    "PAN-OS 10.1.3",
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0"
-   ],
-   "problem": "A null pointer dereference vulnerability in Palo Alto Networks PAN-OS software enables an unauthenticated attacker to stop a core system service on the firewall by sending a crafted packet through the data plane that causes a denial of service (DoS) condition. Repeated attempts to trigger this condition result in the firewall entering maintenance mode.",
-   "solution": "This issue is fixed in PAN-OS 10.1.14, PAN-OS 10.2.4-h6, PAN-OS 10.2.5, PAN-OS 11.0.5, and all later PAN-OS versions.",
-   "workaround": "No workaround or mitigation is available.",
-   "configuration": "No special configuration is required to be affected by this issue.",
-   "cvss": {
-    "version": "4.0",
-    "metrics": [
-     [
-      "Exploit Maturity",
-      "UNREPORTED"
-     ],
-     [
-      "Response Effort",
-      "MODERATE"
-     ],
-     [
-      "Recovery",
-      "USER"
-     ],
-     [
-      "Value Density",
-      "CONCENTRATED"
-     ],
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Attack Requirements",
-      "NONE"
-     ],
-     [
-      "Automatable",
-      "NO"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Product Confidentiality",
-      "NONE"
-     ],
-     [
-      "Product Integrity",
-      "NONE"
-     ],
-     [
-      "Product Availability",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "Subsequent Confidentiality",
-      "NONE"
-     ],
-     [
-      "Subsequent Integrity",
-      "NONE"
-     ],
-     [
-      "Subsequent Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/AU:N/R:U/V:C/RE:M/U:Amber",
-    "scenario": "GENERAL"
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2024-2551"
   },
   {
    "id": "CVE-2024-5917",
@@ -41963,449 +42156,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2024-5911"
   },
   {
-   "id": "CVE-2024-5913",
-   "title": "PAN-OS: Improper Input Validation Vulnerability in PAN-OS",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.4,
-   "threatSeverity": "MEDIUM",
-   "threatScore": 5.4,
-   "products": [
-    "PAN-OS",
-    "Cloud NGFW",
-    "Prisma Access"
-   ],
-   "published": "2024-07-10T16:00:00.000Z",
-   "updated": "2024-07-10T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.14-h2",
-     "fixed": ">= 10.1.14-h2"
-    },
-    {
-     "product": "PAN-OS 10.2",
-     "affected": "< 10.2.10",
-     "fixed": ">= 10.2.10"
-    },
-    {
-     "product": "PAN-OS 11.0",
-     "affected": "< 11.0.5",
-     "fixed": ">= 11.0.5"
-    },
-    {
-     "product": "PAN-OS 11.1",
-     "affected": "< 11.1.4",
-     "fixed": ">= 11.1.4"
-    },
-    {
-     "product": "PAN-OS 11.2",
-     "affected": "< 11.2.1",
-     "fixed": ">= 11.2.1"
-    },
-    {
-     "product": "Cloud NGFW",
-     "affected": "None",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access",
-     "affected": "None",
-     "fixed": "All"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 11.2.0-h1",
-    "PAN-OS 11.2.0",
-    "PAN-OS 11.2",
-    "PAN-OS 11.1.3-h13",
-    "PAN-OS 11.1.3-h12",
-    "PAN-OS 11.1.3-h11",
-    "PAN-OS 11.1.3-h10",
-    "PAN-OS 11.1.3-h9",
-    "PAN-OS 11.1.3-h8",
-    "PAN-OS 11.1.3-h7",
-    "PAN-OS 11.1.3-h6",
-    "PAN-OS 11.1.3-h5",
-    "PAN-OS 11.1.3-h4",
-    "PAN-OS 11.1.3-h3",
-    "PAN-OS 11.1.3-h2",
-    "PAN-OS 11.1.3-h1",
-    "PAN-OS 11.1.3",
-    "PAN-OS 11.1.2-h16",
-    "PAN-OS 11.1.2-h15",
-    "PAN-OS 11.1.2-h14",
-    "PAN-OS 11.1.2-h13",
-    "PAN-OS 11.1.2-h12",
-    "PAN-OS 11.1.2-h11",
-    "PAN-OS 11.1.2-h10",
-    "PAN-OS 11.1.2-h9",
-    "PAN-OS 11.1.2-h8",
-    "PAN-OS 11.1.2-h7",
-    "PAN-OS 11.1.2-h6",
-    "PAN-OS 11.1.2-h5",
-    "PAN-OS 11.1.2-h4",
-    "PAN-OS 11.1.2-h3",
-    "PAN-OS 11.1.2-h2",
-    "PAN-OS 11.1.2-h1",
-    "PAN-OS 11.1.2",
-    "PAN-OS 11.1.1-h2",
-    "PAN-OS 11.1.1-h1",
-    "PAN-OS 11.1.1",
-    "PAN-OS 11.1.0-h4",
-    "PAN-OS 11.1.0-h3",
-    "PAN-OS 11.1.0-h2",
-    "PAN-OS 11.1.0-h1",
-    "PAN-OS 11.1.0",
-    "PAN-OS 11.1",
-    "PAN-OS 11.0.4-h6",
-    "PAN-OS 11.0.4-h5",
-    "PAN-OS 11.0.4-h4",
-    "PAN-OS 11.0.4-h3",
-    "PAN-OS 11.0.4-h2",
-    "PAN-OS 11.0.4-h1",
-    "PAN-OS 11.0.4",
-    "PAN-OS 11.0.3-h13",
-    "PAN-OS 11.0.3-h12",
-    "PAN-OS 11.0.3-h11",
-    "PAN-OS 11.0.3-h10",
-    "PAN-OS 11.0.3-h9",
-    "PAN-OS 11.0.3-h8",
-    "PAN-OS 11.0.3-h7",
-    "PAN-OS 11.0.3-h6",
-    "PAN-OS 11.0.3-h5",
-    "PAN-OS 11.0.3-h4",
-    "PAN-OS 11.0.3-h3",
-    "PAN-OS 11.0.3-h2",
-    "PAN-OS 11.0.3-h1",
-    "PAN-OS 11.0.3",
-    "PAN-OS 11.0.2-h5",
-    "PAN-OS 11.0.2-h4",
-    "PAN-OS 11.0.2-h3",
-    "PAN-OS 11.0.2-h2",
-    "PAN-OS 11.0.2-h1",
-    "PAN-OS 11.0.2",
-    "PAN-OS 11.0.1-h5",
-    "PAN-OS 11.0.1-h4",
-    "PAN-OS 11.0.1-h3",
-    "PAN-OS 11.0.1-h2",
-    "PAN-OS 11.0.1-h1",
-    "PAN-OS 11.0.1",
-    "PAN-OS 11.0.0-h4",
-    "PAN-OS 11.0.0-h3",
-    "PAN-OS 11.0.0-h2",
-    "PAN-OS 11.0.0-h1",
-    "PAN-OS 11.0.0",
-    "PAN-OS 11.0",
-    "PAN-OS 10.2.9-h19",
-    "PAN-OS 10.2.9-h18",
-    "PAN-OS 10.2.9-h17",
-    "PAN-OS 10.2.9-h16",
-    "PAN-OS 10.2.9-h15",
-    "PAN-OS 10.2.9-h14",
-    "PAN-OS 10.2.9-h13",
-    "PAN-OS 10.2.9-h12",
-    "PAN-OS 10.2.9-h11",
-    "PAN-OS 10.2.9-h10",
-    "PAN-OS 10.2.9-h9",
-    "PAN-OS 10.2.9-h8",
-    "PAN-OS 10.2.9-h7",
-    "PAN-OS 10.2.9-h6",
-    "PAN-OS 10.2.9-h5",
-    "PAN-OS 10.2.9-h4",
-    "PAN-OS 10.2.9-h3",
-    "PAN-OS 10.2.9-h2",
-    "PAN-OS 10.2.9-h1",
-    "PAN-OS 10.2.9",
-    "PAN-OS 10.2.8-h19",
-    "PAN-OS 10.2.8-h18",
-    "PAN-OS 10.2.8-h17",
-    "PAN-OS 10.2.8-h16",
-    "PAN-OS 10.2.8-h15",
-    "PAN-OS 10.2.8-h14",
-    "PAN-OS 10.2.8-h13",
-    "PAN-OS 10.2.8-h12",
-    "PAN-OS 10.2.8-h11",
-    "PAN-OS 10.2.8-h10",
-    "PAN-OS 10.2.8-h9",
-    "PAN-OS 10.2.8-h8",
-    "PAN-OS 10.2.8-h7",
-    "PAN-OS 10.2.8-h6",
-    "PAN-OS 10.2.8-h5",
-    "PAN-OS 10.2.8-h4",
-    "PAN-OS 10.2.8-h3",
-    "PAN-OS 10.2.8-h2",
-    "PAN-OS 10.2.8-h1",
-    "PAN-OS 10.2.8",
-    "PAN-OS 10.2.7-h21",
-    "PAN-OS 10.2.7-h20",
-    "PAN-OS 10.2.7-h19",
-    "PAN-OS 10.2.7-h18",
-    "PAN-OS 10.2.7-h17",
-    "PAN-OS 10.2.7-h16",
-    "PAN-OS 10.2.7-h15",
-    "PAN-OS 10.2.7-h14",
-    "PAN-OS 10.2.7-h13",
-    "PAN-OS 10.2.7-h12",
-    "PAN-OS 10.2.7-h11",
-    "PAN-OS 10.2.7-h10",
-    "PAN-OS 10.2.7-h9",
-    "PAN-OS 10.2.7-h8",
-    "PAN-OS 10.2.7-h7",
-    "PAN-OS 10.2.7-h6",
-    "PAN-OS 10.2.7-h5",
-    "PAN-OS 10.2.7-h4",
-    "PAN-OS 10.2.7-h3",
-    "PAN-OS 10.2.7-h2",
-    "PAN-OS 10.2.7-h1",
-    "PAN-OS 10.2.7",
-    "PAN-OS 10.2.6-h6",
-    "PAN-OS 10.2.6-h5",
-    "PAN-OS 10.2.6-h4",
-    "PAN-OS 10.2.6-h3",
-    "PAN-OS 10.2.6-h2",
-    "PAN-OS 10.2.6-h1",
-    "PAN-OS 10.2.6",
-    "PAN-OS 10.2.5-h9",
-    "PAN-OS 10.2.5-h8",
-    "PAN-OS 10.2.5-h7",
-    "PAN-OS 10.2.5-h6",
-    "PAN-OS 10.2.5-h5",
-    "PAN-OS 10.2.5-h4",
-    "PAN-OS 10.2.5-h3",
-    "PAN-OS 10.2.5-h2",
-    "PAN-OS 10.2.5-h1",
-    "PAN-OS 10.2.5",
-    "PAN-OS 10.2.4-h32",
-    "PAN-OS 10.2.4-h31",
-    "PAN-OS 10.2.4-h30",
-    "PAN-OS 10.2.4-h29",
-    "PAN-OS 10.2.4-h28",
-    "PAN-OS 10.2.4-h27",
-    "PAN-OS 10.2.4-h26",
-    "PAN-OS 10.2.4-h25",
-    "PAN-OS 10.2.4-h24",
-    "PAN-OS 10.2.4-h23",
-    "PAN-OS 10.2.4-h22",
-    "PAN-OS 10.2.4-h21",
-    "PAN-OS 10.2.4-h20",
-    "PAN-OS 10.2.4-h19",
-    "PAN-OS 10.2.4-h18",
-    "PAN-OS 10.2.4-h17",
-    "PAN-OS 10.2.4-h16",
-    "PAN-OS 10.2.4-h15",
-    "PAN-OS 10.2.4-h14",
-    "PAN-OS 10.2.4-h13",
-    "PAN-OS 10.2.4-h12",
-    "PAN-OS 10.2.4-h11",
-    "PAN-OS 10.2.4-h10",
-    "PAN-OS 10.2.4-h9",
-    "PAN-OS 10.2.4-h8",
-    "PAN-OS 10.2.4-h7",
-    "PAN-OS 10.2.4-h6",
-    "PAN-OS 10.2.4-h5",
-    "PAN-OS 10.2.4-h4",
-    "PAN-OS 10.2.4-h3",
-    "PAN-OS 10.2.4-h2",
-    "PAN-OS 10.2.4-h1",
-    "PAN-OS 10.2.4",
-    "PAN-OS 10.2.3-h14",
-    "PAN-OS 10.2.3-h13",
-    "PAN-OS 10.2.3-h12",
-    "PAN-OS 10.2.3-h11",
-    "PAN-OS 10.2.3-h10",
-    "PAN-OS 10.2.3-h9",
-    "PAN-OS 10.2.3-h8",
-    "PAN-OS 10.2.3-h7",
-    "PAN-OS 10.2.3-h6",
-    "PAN-OS 10.2.3-h5",
-    "PAN-OS 10.2.3-h4",
-    "PAN-OS 10.2.3-h3",
-    "PAN-OS 10.2.3-h2",
-    "PAN-OS 10.2.3-h1",
-    "PAN-OS 10.2.3",
-    "PAN-OS 10.2.2-h6",
-    "PAN-OS 10.2.2-h5",
-    "PAN-OS 10.2.2-h4",
-    "PAN-OS 10.2.2-h3",
-    "PAN-OS 10.2.2-h2",
-    "PAN-OS 10.2.2-h1",
-    "PAN-OS 10.2.2",
-    "PAN-OS 10.2.1-h3",
-    "PAN-OS 10.2.1-h2",
-    "PAN-OS 10.2.1-h1",
-    "PAN-OS 10.2.1",
-    "PAN-OS 10.2.0-h4",
-    "PAN-OS 10.2.0-h3",
-    "PAN-OS 10.2.0-h2",
-    "PAN-OS 10.2.0-h1",
-    "PAN-OS 10.2.0",
-    "PAN-OS 10.2",
-    "PAN-OS 10.1.14-h1",
-    "PAN-OS 10.1.14",
-    "PAN-OS 10.1.13-h5",
-    "PAN-OS 10.1.13-h4",
-    "PAN-OS 10.1.13-h3",
-    "PAN-OS 10.1.13-h2",
-    "PAN-OS 10.1.13-h1",
-    "PAN-OS 10.1.13",
-    "PAN-OS 10.1.12-h3",
-    "PAN-OS 10.1.12-h2",
-    "PAN-OS 10.1.12-h1",
-    "PAN-OS 10.1.12",
-    "PAN-OS 10.1.11-h10",
-    "PAN-OS 10.1.11-h9",
-    "PAN-OS 10.1.11-h8",
-    "PAN-OS 10.1.11-h7",
-    "PAN-OS 10.1.11-h6",
-    "PAN-OS 10.1.11-h5",
-    "PAN-OS 10.1.11-h4",
-    "PAN-OS 10.1.11-h3",
-    "PAN-OS 10.1.11-h2",
-    "PAN-OS 10.1.11-h1",
-    "PAN-OS 10.1.11",
-    "PAN-OS 10.1.10-h9",
-    "PAN-OS 10.1.10-h8",
-    "PAN-OS 10.1.10-h7",
-    "PAN-OS 10.1.10-h6",
-    "PAN-OS 10.1.10-h5",
-    "PAN-OS 10.1.10-h4",
-    "PAN-OS 10.1.10-h3",
-    "PAN-OS 10.1.10-h2",
-    "PAN-OS 10.1.10-h1",
-    "PAN-OS 10.1.10",
-    "PAN-OS 10.1.9-h14",
-    "PAN-OS 10.1.9-h13",
-    "PAN-OS 10.1.9-h12",
-    "PAN-OS 10.1.9-h11",
-    "PAN-OS 10.1.9-h10",
-    "PAN-OS 10.1.9-h9",
-    "PAN-OS 10.1.9-h8",
-    "PAN-OS 10.1.9-h7",
-    "PAN-OS 10.1.9-h6",
-    "PAN-OS 10.1.9-h5",
-    "PAN-OS 10.1.9-h4",
-    "PAN-OS 10.1.9-h3",
-    "PAN-OS 10.1.9-h2",
-    "PAN-OS 10.1.9-h1",
-    "PAN-OS 10.1.9",
-    "PAN-OS 10.1.8-h8",
-    "PAN-OS 10.1.8-h7",
-    "PAN-OS 10.1.8-h6",
-    "PAN-OS 10.1.8-h5",
-    "PAN-OS 10.1.8-h4",
-    "PAN-OS 10.1.8-h3",
-    "PAN-OS 10.1.8-h2",
-    "PAN-OS 10.1.8-h1",
-    "PAN-OS 10.1.8",
-    "PAN-OS 10.1.7-h1",
-    "PAN-OS 10.1.7",
-    "PAN-OS 10.1.6-h9",
-    "PAN-OS 10.1.6-h8",
-    "PAN-OS 10.1.6-h7",
-    "PAN-OS 10.1.6-h6",
-    "PAN-OS 10.1.6-h5",
-    "PAN-OS 10.1.6-h4",
-    "PAN-OS 10.1.6-h3",
-    "PAN-OS 10.1.6-h2",
-    "PAN-OS 10.1.6-h1",
-    "PAN-OS 10.1.6",
-    "PAN-OS 10.1.5-h4",
-    "PAN-OS 10.1.5-h3",
-    "PAN-OS 10.1.5-h2",
-    "PAN-OS 10.1.5-h1",
-    "PAN-OS 10.1.5",
-    "PAN-OS 10.1.4-h6",
-    "PAN-OS 10.1.4-h5",
-    "PAN-OS 10.1.4-h4",
-    "PAN-OS 10.1.4-h3",
-    "PAN-OS 10.1.4-h2",
-    "PAN-OS 10.1.4-h1",
-    "PAN-OS 10.1.4",
-    "PAN-OS 10.1.3-h4",
-    "PAN-OS 10.1.3-h3",
-    "PAN-OS 10.1.3-h2",
-    "PAN-OS 10.1.3-h1",
-    "PAN-OS 10.1.3",
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1"
-   ],
-   "problem": "An improper input validation vulnerability in Palo Alto Networks PAN-OS software enables an attacker with the ability to tamper with the physical file system to elevate privileges.",
-   "solution": "This issue is fixed in PAN-OS 10.1.14-h2, PAN-OS 10.2.10, PAN-OS 11.0.5, PAN-OS 11.1.4, PAN-OS 11.2.1, and all later PAN-OS versions.",
-   "workaround": "",
-   "configuration": "",
-   "cvss": {
-    "version": "4.0",
-    "metrics": [
-     [
-      "Response Effort",
-      "MODERATE"
-     ],
-     [
-      "Recovery",
-      "USER"
-     ],
-     [
-      "Value Density",
-      "DIFFUSE"
-     ],
-     [
-      "Attack Vector",
-      "PHYSICAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Attack Requirements",
-      "PRESENT"
-     ],
-     [
-      "Automatable",
-      "NO"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Product Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Product Integrity",
-      "HIGH"
-     ],
-     [
-      "Product Availability",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "HIGH"
-     ],
-     [
-      "Subsequent Confidentiality",
-      "NONE"
-     ],
-     [
-      "Subsequent Integrity",
-      "NONE"
-     ],
-     [
-      "Subsequent Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/AU:N/R:U/V:D/RE:M/U:Amber",
-    "scenario": "GENERAL"
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2024-5913"
-  },
-  {
    "id": "CVE-2024-3596",
    "title": "PAN-OS: CHAP and PAP When Used with RADIUS Authentication Lead to Privilege Escalation",
    "severity": "MEDIUM",
@@ -42862,6 +42612,449 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2024-3596"
+  },
+  {
+   "id": "CVE-2024-5913",
+   "title": "PAN-OS: Improper Input Validation Vulnerability in PAN-OS",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 5.4,
+   "threatSeverity": "MEDIUM",
+   "threatScore": 5.4,
+   "products": [
+    "PAN-OS",
+    "Cloud NGFW",
+    "Prisma Access"
+   ],
+   "published": "2024-07-10T16:00:00.000Z",
+   "updated": "2024-07-10T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.14-h2",
+     "fixed": ">= 10.1.14-h2"
+    },
+    {
+     "product": "PAN-OS 10.2",
+     "affected": "< 10.2.10",
+     "fixed": ">= 10.2.10"
+    },
+    {
+     "product": "PAN-OS 11.0",
+     "affected": "< 11.0.5",
+     "fixed": ">= 11.0.5"
+    },
+    {
+     "product": "PAN-OS 11.1",
+     "affected": "< 11.1.4",
+     "fixed": ">= 11.1.4"
+    },
+    {
+     "product": "PAN-OS 11.2",
+     "affected": "< 11.2.1",
+     "fixed": ">= 11.2.1"
+    },
+    {
+     "product": "Cloud NGFW",
+     "affected": "None",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access",
+     "affected": "None",
+     "fixed": "All"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 11.2.0-h1",
+    "PAN-OS 11.2.0",
+    "PAN-OS 11.2",
+    "PAN-OS 11.1.3-h13",
+    "PAN-OS 11.1.3-h12",
+    "PAN-OS 11.1.3-h11",
+    "PAN-OS 11.1.3-h10",
+    "PAN-OS 11.1.3-h9",
+    "PAN-OS 11.1.3-h8",
+    "PAN-OS 11.1.3-h7",
+    "PAN-OS 11.1.3-h6",
+    "PAN-OS 11.1.3-h5",
+    "PAN-OS 11.1.3-h4",
+    "PAN-OS 11.1.3-h3",
+    "PAN-OS 11.1.3-h2",
+    "PAN-OS 11.1.3-h1",
+    "PAN-OS 11.1.3",
+    "PAN-OS 11.1.2-h16",
+    "PAN-OS 11.1.2-h15",
+    "PAN-OS 11.1.2-h14",
+    "PAN-OS 11.1.2-h13",
+    "PAN-OS 11.1.2-h12",
+    "PAN-OS 11.1.2-h11",
+    "PAN-OS 11.1.2-h10",
+    "PAN-OS 11.1.2-h9",
+    "PAN-OS 11.1.2-h8",
+    "PAN-OS 11.1.2-h7",
+    "PAN-OS 11.1.2-h6",
+    "PAN-OS 11.1.2-h5",
+    "PAN-OS 11.1.2-h4",
+    "PAN-OS 11.1.2-h3",
+    "PAN-OS 11.1.2-h2",
+    "PAN-OS 11.1.2-h1",
+    "PAN-OS 11.1.2",
+    "PAN-OS 11.1.1-h2",
+    "PAN-OS 11.1.1-h1",
+    "PAN-OS 11.1.1",
+    "PAN-OS 11.1.0-h4",
+    "PAN-OS 11.1.0-h3",
+    "PAN-OS 11.1.0-h2",
+    "PAN-OS 11.1.0-h1",
+    "PAN-OS 11.1.0",
+    "PAN-OS 11.1",
+    "PAN-OS 11.0.4-h6",
+    "PAN-OS 11.0.4-h5",
+    "PAN-OS 11.0.4-h4",
+    "PAN-OS 11.0.4-h3",
+    "PAN-OS 11.0.4-h2",
+    "PAN-OS 11.0.4-h1",
+    "PAN-OS 11.0.4",
+    "PAN-OS 11.0.3-h13",
+    "PAN-OS 11.0.3-h12",
+    "PAN-OS 11.0.3-h11",
+    "PAN-OS 11.0.3-h10",
+    "PAN-OS 11.0.3-h9",
+    "PAN-OS 11.0.3-h8",
+    "PAN-OS 11.0.3-h7",
+    "PAN-OS 11.0.3-h6",
+    "PAN-OS 11.0.3-h5",
+    "PAN-OS 11.0.3-h4",
+    "PAN-OS 11.0.3-h3",
+    "PAN-OS 11.0.3-h2",
+    "PAN-OS 11.0.3-h1",
+    "PAN-OS 11.0.3",
+    "PAN-OS 11.0.2-h5",
+    "PAN-OS 11.0.2-h4",
+    "PAN-OS 11.0.2-h3",
+    "PAN-OS 11.0.2-h2",
+    "PAN-OS 11.0.2-h1",
+    "PAN-OS 11.0.2",
+    "PAN-OS 11.0.1-h5",
+    "PAN-OS 11.0.1-h4",
+    "PAN-OS 11.0.1-h3",
+    "PAN-OS 11.0.1-h2",
+    "PAN-OS 11.0.1-h1",
+    "PAN-OS 11.0.1",
+    "PAN-OS 11.0.0-h4",
+    "PAN-OS 11.0.0-h3",
+    "PAN-OS 11.0.0-h2",
+    "PAN-OS 11.0.0-h1",
+    "PAN-OS 11.0.0",
+    "PAN-OS 11.0",
+    "PAN-OS 10.2.9-h19",
+    "PAN-OS 10.2.9-h18",
+    "PAN-OS 10.2.9-h17",
+    "PAN-OS 10.2.9-h16",
+    "PAN-OS 10.2.9-h15",
+    "PAN-OS 10.2.9-h14",
+    "PAN-OS 10.2.9-h13",
+    "PAN-OS 10.2.9-h12",
+    "PAN-OS 10.2.9-h11",
+    "PAN-OS 10.2.9-h10",
+    "PAN-OS 10.2.9-h9",
+    "PAN-OS 10.2.9-h8",
+    "PAN-OS 10.2.9-h7",
+    "PAN-OS 10.2.9-h6",
+    "PAN-OS 10.2.9-h5",
+    "PAN-OS 10.2.9-h4",
+    "PAN-OS 10.2.9-h3",
+    "PAN-OS 10.2.9-h2",
+    "PAN-OS 10.2.9-h1",
+    "PAN-OS 10.2.9",
+    "PAN-OS 10.2.8-h19",
+    "PAN-OS 10.2.8-h18",
+    "PAN-OS 10.2.8-h17",
+    "PAN-OS 10.2.8-h16",
+    "PAN-OS 10.2.8-h15",
+    "PAN-OS 10.2.8-h14",
+    "PAN-OS 10.2.8-h13",
+    "PAN-OS 10.2.8-h12",
+    "PAN-OS 10.2.8-h11",
+    "PAN-OS 10.2.8-h10",
+    "PAN-OS 10.2.8-h9",
+    "PAN-OS 10.2.8-h8",
+    "PAN-OS 10.2.8-h7",
+    "PAN-OS 10.2.8-h6",
+    "PAN-OS 10.2.8-h5",
+    "PAN-OS 10.2.8-h4",
+    "PAN-OS 10.2.8-h3",
+    "PAN-OS 10.2.8-h2",
+    "PAN-OS 10.2.8-h1",
+    "PAN-OS 10.2.8",
+    "PAN-OS 10.2.7-h21",
+    "PAN-OS 10.2.7-h20",
+    "PAN-OS 10.2.7-h19",
+    "PAN-OS 10.2.7-h18",
+    "PAN-OS 10.2.7-h17",
+    "PAN-OS 10.2.7-h16",
+    "PAN-OS 10.2.7-h15",
+    "PAN-OS 10.2.7-h14",
+    "PAN-OS 10.2.7-h13",
+    "PAN-OS 10.2.7-h12",
+    "PAN-OS 10.2.7-h11",
+    "PAN-OS 10.2.7-h10",
+    "PAN-OS 10.2.7-h9",
+    "PAN-OS 10.2.7-h8",
+    "PAN-OS 10.2.7-h7",
+    "PAN-OS 10.2.7-h6",
+    "PAN-OS 10.2.7-h5",
+    "PAN-OS 10.2.7-h4",
+    "PAN-OS 10.2.7-h3",
+    "PAN-OS 10.2.7-h2",
+    "PAN-OS 10.2.7-h1",
+    "PAN-OS 10.2.7",
+    "PAN-OS 10.2.6-h6",
+    "PAN-OS 10.2.6-h5",
+    "PAN-OS 10.2.6-h4",
+    "PAN-OS 10.2.6-h3",
+    "PAN-OS 10.2.6-h2",
+    "PAN-OS 10.2.6-h1",
+    "PAN-OS 10.2.6",
+    "PAN-OS 10.2.5-h9",
+    "PAN-OS 10.2.5-h8",
+    "PAN-OS 10.2.5-h7",
+    "PAN-OS 10.2.5-h6",
+    "PAN-OS 10.2.5-h5",
+    "PAN-OS 10.2.5-h4",
+    "PAN-OS 10.2.5-h3",
+    "PAN-OS 10.2.5-h2",
+    "PAN-OS 10.2.5-h1",
+    "PAN-OS 10.2.5",
+    "PAN-OS 10.2.4-h32",
+    "PAN-OS 10.2.4-h31",
+    "PAN-OS 10.2.4-h30",
+    "PAN-OS 10.2.4-h29",
+    "PAN-OS 10.2.4-h28",
+    "PAN-OS 10.2.4-h27",
+    "PAN-OS 10.2.4-h26",
+    "PAN-OS 10.2.4-h25",
+    "PAN-OS 10.2.4-h24",
+    "PAN-OS 10.2.4-h23",
+    "PAN-OS 10.2.4-h22",
+    "PAN-OS 10.2.4-h21",
+    "PAN-OS 10.2.4-h20",
+    "PAN-OS 10.2.4-h19",
+    "PAN-OS 10.2.4-h18",
+    "PAN-OS 10.2.4-h17",
+    "PAN-OS 10.2.4-h16",
+    "PAN-OS 10.2.4-h15",
+    "PAN-OS 10.2.4-h14",
+    "PAN-OS 10.2.4-h13",
+    "PAN-OS 10.2.4-h12",
+    "PAN-OS 10.2.4-h11",
+    "PAN-OS 10.2.4-h10",
+    "PAN-OS 10.2.4-h9",
+    "PAN-OS 10.2.4-h8",
+    "PAN-OS 10.2.4-h7",
+    "PAN-OS 10.2.4-h6",
+    "PAN-OS 10.2.4-h5",
+    "PAN-OS 10.2.4-h4",
+    "PAN-OS 10.2.4-h3",
+    "PAN-OS 10.2.4-h2",
+    "PAN-OS 10.2.4-h1",
+    "PAN-OS 10.2.4",
+    "PAN-OS 10.2.3-h14",
+    "PAN-OS 10.2.3-h13",
+    "PAN-OS 10.2.3-h12",
+    "PAN-OS 10.2.3-h11",
+    "PAN-OS 10.2.3-h10",
+    "PAN-OS 10.2.3-h9",
+    "PAN-OS 10.2.3-h8",
+    "PAN-OS 10.2.3-h7",
+    "PAN-OS 10.2.3-h6",
+    "PAN-OS 10.2.3-h5",
+    "PAN-OS 10.2.3-h4",
+    "PAN-OS 10.2.3-h3",
+    "PAN-OS 10.2.3-h2",
+    "PAN-OS 10.2.3-h1",
+    "PAN-OS 10.2.3",
+    "PAN-OS 10.2.2-h6",
+    "PAN-OS 10.2.2-h5",
+    "PAN-OS 10.2.2-h4",
+    "PAN-OS 10.2.2-h3",
+    "PAN-OS 10.2.2-h2",
+    "PAN-OS 10.2.2-h1",
+    "PAN-OS 10.2.2",
+    "PAN-OS 10.2.1-h3",
+    "PAN-OS 10.2.1-h2",
+    "PAN-OS 10.2.1-h1",
+    "PAN-OS 10.2.1",
+    "PAN-OS 10.2.0-h4",
+    "PAN-OS 10.2.0-h3",
+    "PAN-OS 10.2.0-h2",
+    "PAN-OS 10.2.0-h1",
+    "PAN-OS 10.2.0",
+    "PAN-OS 10.2",
+    "PAN-OS 10.1.14-h1",
+    "PAN-OS 10.1.14",
+    "PAN-OS 10.1.13-h5",
+    "PAN-OS 10.1.13-h4",
+    "PAN-OS 10.1.13-h3",
+    "PAN-OS 10.1.13-h2",
+    "PAN-OS 10.1.13-h1",
+    "PAN-OS 10.1.13",
+    "PAN-OS 10.1.12-h3",
+    "PAN-OS 10.1.12-h2",
+    "PAN-OS 10.1.12-h1",
+    "PAN-OS 10.1.12",
+    "PAN-OS 10.1.11-h10",
+    "PAN-OS 10.1.11-h9",
+    "PAN-OS 10.1.11-h8",
+    "PAN-OS 10.1.11-h7",
+    "PAN-OS 10.1.11-h6",
+    "PAN-OS 10.1.11-h5",
+    "PAN-OS 10.1.11-h4",
+    "PAN-OS 10.1.11-h3",
+    "PAN-OS 10.1.11-h2",
+    "PAN-OS 10.1.11-h1",
+    "PAN-OS 10.1.11",
+    "PAN-OS 10.1.10-h9",
+    "PAN-OS 10.1.10-h8",
+    "PAN-OS 10.1.10-h7",
+    "PAN-OS 10.1.10-h6",
+    "PAN-OS 10.1.10-h5",
+    "PAN-OS 10.1.10-h4",
+    "PAN-OS 10.1.10-h3",
+    "PAN-OS 10.1.10-h2",
+    "PAN-OS 10.1.10-h1",
+    "PAN-OS 10.1.10",
+    "PAN-OS 10.1.9-h14",
+    "PAN-OS 10.1.9-h13",
+    "PAN-OS 10.1.9-h12",
+    "PAN-OS 10.1.9-h11",
+    "PAN-OS 10.1.9-h10",
+    "PAN-OS 10.1.9-h9",
+    "PAN-OS 10.1.9-h8",
+    "PAN-OS 10.1.9-h7",
+    "PAN-OS 10.1.9-h6",
+    "PAN-OS 10.1.9-h5",
+    "PAN-OS 10.1.9-h4",
+    "PAN-OS 10.1.9-h3",
+    "PAN-OS 10.1.9-h2",
+    "PAN-OS 10.1.9-h1",
+    "PAN-OS 10.1.9",
+    "PAN-OS 10.1.8-h8",
+    "PAN-OS 10.1.8-h7",
+    "PAN-OS 10.1.8-h6",
+    "PAN-OS 10.1.8-h5",
+    "PAN-OS 10.1.8-h4",
+    "PAN-OS 10.1.8-h3",
+    "PAN-OS 10.1.8-h2",
+    "PAN-OS 10.1.8-h1",
+    "PAN-OS 10.1.8",
+    "PAN-OS 10.1.7-h1",
+    "PAN-OS 10.1.7",
+    "PAN-OS 10.1.6-h9",
+    "PAN-OS 10.1.6-h8",
+    "PAN-OS 10.1.6-h7",
+    "PAN-OS 10.1.6-h6",
+    "PAN-OS 10.1.6-h5",
+    "PAN-OS 10.1.6-h4",
+    "PAN-OS 10.1.6-h3",
+    "PAN-OS 10.1.6-h2",
+    "PAN-OS 10.1.6-h1",
+    "PAN-OS 10.1.6",
+    "PAN-OS 10.1.5-h4",
+    "PAN-OS 10.1.5-h3",
+    "PAN-OS 10.1.5-h2",
+    "PAN-OS 10.1.5-h1",
+    "PAN-OS 10.1.5",
+    "PAN-OS 10.1.4-h6",
+    "PAN-OS 10.1.4-h5",
+    "PAN-OS 10.1.4-h4",
+    "PAN-OS 10.1.4-h3",
+    "PAN-OS 10.1.4-h2",
+    "PAN-OS 10.1.4-h1",
+    "PAN-OS 10.1.4",
+    "PAN-OS 10.1.3-h4",
+    "PAN-OS 10.1.3-h3",
+    "PAN-OS 10.1.3-h2",
+    "PAN-OS 10.1.3-h1",
+    "PAN-OS 10.1.3",
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1"
+   ],
+   "problem": "An improper input validation vulnerability in Palo Alto Networks PAN-OS software enables an attacker with the ability to tamper with the physical file system to elevate privileges.",
+   "solution": "This issue is fixed in PAN-OS 10.1.14-h2, PAN-OS 10.2.10, PAN-OS 11.0.5, PAN-OS 11.1.4, PAN-OS 11.2.1, and all later PAN-OS versions.",
+   "workaround": "",
+   "configuration": "",
+   "cvss": {
+    "version": "4.0",
+    "metrics": [
+     [
+      "Response Effort",
+      "MODERATE"
+     ],
+     [
+      "Recovery",
+      "USER"
+     ],
+     [
+      "Value Density",
+      "DIFFUSE"
+     ],
+     [
+      "Attack Vector",
+      "PHYSICAL"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Attack Requirements",
+      "PRESENT"
+     ],
+     [
+      "Automatable",
+      "NO"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Product Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Product Integrity",
+      "HIGH"
+     ],
+     [
+      "Product Availability",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "HIGH"
+     ],
+     [
+      "Subsequent Confidentiality",
+      "NONE"
+     ],
+     [
+      "Subsequent Integrity",
+      "NONE"
+     ],
+     [
+      "Subsequent Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:4.0/AV:P/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/AU:N/R:U/V:D/RE:M/U:Amber",
+    "scenario": "GENERAL"
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2024-5913"
   },
   {
    "id": "CVE-2024-6387",
@@ -44620,209 +44813,6 @@
    "url": "https://security.paloaltonetworks.com/PAN-SA-2024-0004"
   },
   {
-   "id": "CVE-2024-3383",
-   "title": "PAN-OS: Improper Group Membership Change Vulnerability in Cloud Identity Engine (CIE)",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.3,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Cloud NGFW",
-    "Prisma Access"
-   ],
-   "published": "2024-04-10T16:00:00.000Z",
-   "updated": "2024-04-10T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.0",
-     "affected": "< 11.0.3",
-     "fixed": ">= 11.0.3"
-    },
-    {
-     "product": "PAN-OS 10.2",
-     "affected": "< 10.2.5",
-     "fixed": ">= 10.2.5"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.11",
-     "fixed": ">= 10.1.11"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Cloud NGFW",
-     "affected": "",
-     "fixed": "All"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 11.0.2-h2",
-    "PAN-OS 11.0.2-h1",
-    "PAN-OS 11.0.2",
-    "PAN-OS 11.0.1-h2",
-    "PAN-OS 11.0.1-h1",
-    "PAN-OS 11.0.1",
-    "PAN-OS 11.0.0-h1",
-    "PAN-OS 11.0.0",
-    "PAN-OS 11.0",
-    "PAN-OS 10.2.4-h4",
-    "PAN-OS 10.2.4-h3",
-    "PAN-OS 10.2.4-h2",
-    "PAN-OS 10.2.4-h1",
-    "PAN-OS 10.2.4",
-    "PAN-OS 10.2.3-h11",
-    "PAN-OS 10.2.3-h10",
-    "PAN-OS 10.2.3-h9",
-    "PAN-OS 10.2.3-h8",
-    "PAN-OS 10.2.3-h7",
-    "PAN-OS 10.2.3-h6",
-    "PAN-OS 10.2.3-h5",
-    "PAN-OS 10.2.3-h4",
-    "PAN-OS 10.2.3-h3",
-    "PAN-OS 10.2.3-h2",
-    "PAN-OS 10.2.3-h1",
-    "PAN-OS 10.2.3",
-    "PAN-OS 10.2.2-h2",
-    "PAN-OS 10.2.2-h1",
-    "PAN-OS 10.2.2",
-    "PAN-OS 10.2.1",
-    "PAN-OS 10.2.0",
-    "PAN-OS 10.2",
-    "PAN-OS 10.1.10-h2",
-    "PAN-OS 10.1.10-h1",
-    "PAN-OS 10.1.10",
-    "PAN-OS 10.1.9-h3",
-    "PAN-OS 10.1.9-h2",
-    "PAN-OS 10.1.9-h1",
-    "PAN-OS 10.1.9",
-    "PAN-OS 10.1.8-h6",
-    "PAN-OS 10.1.8-h5",
-    "PAN-OS 10.1.8-h4",
-    "PAN-OS 10.1.8-h3",
-    "PAN-OS 10.1.8-h2",
-    "PAN-OS 10.1.8-h1",
-    "PAN-OS 10.1.8",
-    "PAN-OS 10.1.7",
-    "PAN-OS 10.1.6-h7",
-    "PAN-OS 10.1.6-h6",
-    "PAN-OS 10.1.6-h5",
-    "PAN-OS 10.1.6-h4",
-    "PAN-OS 10.1.6-h3",
-    "PAN-OS 10.1.6-h2",
-    "PAN-OS 10.1.6-h1",
-    "PAN-OS 10.1.6",
-    "PAN-OS 10.1.5-h3",
-    "PAN-OS 10.1.5-h2",
-    "PAN-OS 10.1.5-h1",
-    "PAN-OS 10.1.5",
-    "PAN-OS 10.1.4-h4",
-    "PAN-OS 10.1.4-h3",
-    "PAN-OS 10.1.4-h2",
-    "PAN-OS 10.1.4-h1",
-    "PAN-OS 10.1.4",
-    "PAN-OS 10.1.3-h2",
-    "PAN-OS 10.1.3-h1",
-    "PAN-OS 10.1.3",
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1"
-   ],
-   "problem": "A vulnerability in how Palo Alto Networks PAN-OS software processes data received from Cloud Identity Engine (CIE) agents enables modification of User-ID groups. This impacts user access to network resources where users may be inappropriately denied or allowed access to resources based on your existing Security Policy rules.",
-   "solution": "This issue is fixed in PAN-OS 10.1.11, PAN-OS 10.2.5, PAN-OS 11.0.3, and all later PAN-OS versions.",
-   "workaround": "",
-   "configuration": "This issue applies only to PAN-OS firewall configurations with Cloud Identity Engine (CIE) enabled. You should verify whether CIE is configured on your firewall web interface (Device > User Identification > Cloud Identity Engine).",
-   "cvss": {
-    "version": "4.0",
-    "metrics": [
-     [
-      "Response Effort",
-      "LOW"
-     ],
-     [
-      "Recovery",
-      "USER"
-     ],
-     [
-      "Value Density",
-      "DIFFUSE"
-     ],
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Attack Requirements",
-      "PRESENT"
-     ],
-     [
-      "Automatable",
-      "YES"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Product Confidentiality",
-      "NONE"
-     ],
-     [
-      "Product Integrity",
-      "HIGH"
-     ],
-     [
-      "Product Availability",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "Subsequent Confidentiality",
-      "NONE"
-     ],
-     [
-      "Subsequent Integrity",
-      "NONE"
-     ],
-     [
-      "Subsequent Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/AU:Y/R:U/V:D/RE:L/U:Amber",
-    "scenario": "GENERAL"
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2024-3383"
-  },
-  {
    "id": "CVE-2024-3387",
    "title": "PAN-OS: Weak Certificate Strength in Panorama Software Leads to Sensitive Information Disclosure",
    "severity": "MEDIUM",
@@ -45044,6 +45034,209 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2024-3387"
+  },
+  {
+   "id": "CVE-2024-3383",
+   "title": "PAN-OS: Improper Group Membership Change Vulnerability in Cloud Identity Engine (CIE)",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.3,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Cloud NGFW",
+    "Prisma Access"
+   ],
+   "published": "2024-04-10T16:00:00.000Z",
+   "updated": "2024-04-10T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.0",
+     "affected": "< 11.0.3",
+     "fixed": ">= 11.0.3"
+    },
+    {
+     "product": "PAN-OS 10.2",
+     "affected": "< 10.2.5",
+     "fixed": ">= 10.2.5"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.11",
+     "fixed": ">= 10.1.11"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Cloud NGFW",
+     "affected": "",
+     "fixed": "All"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 11.0.2-h2",
+    "PAN-OS 11.0.2-h1",
+    "PAN-OS 11.0.2",
+    "PAN-OS 11.0.1-h2",
+    "PAN-OS 11.0.1-h1",
+    "PAN-OS 11.0.1",
+    "PAN-OS 11.0.0-h1",
+    "PAN-OS 11.0.0",
+    "PAN-OS 11.0",
+    "PAN-OS 10.2.4-h4",
+    "PAN-OS 10.2.4-h3",
+    "PAN-OS 10.2.4-h2",
+    "PAN-OS 10.2.4-h1",
+    "PAN-OS 10.2.4",
+    "PAN-OS 10.2.3-h11",
+    "PAN-OS 10.2.3-h10",
+    "PAN-OS 10.2.3-h9",
+    "PAN-OS 10.2.3-h8",
+    "PAN-OS 10.2.3-h7",
+    "PAN-OS 10.2.3-h6",
+    "PAN-OS 10.2.3-h5",
+    "PAN-OS 10.2.3-h4",
+    "PAN-OS 10.2.3-h3",
+    "PAN-OS 10.2.3-h2",
+    "PAN-OS 10.2.3-h1",
+    "PAN-OS 10.2.3",
+    "PAN-OS 10.2.2-h2",
+    "PAN-OS 10.2.2-h1",
+    "PAN-OS 10.2.2",
+    "PAN-OS 10.2.1",
+    "PAN-OS 10.2.0",
+    "PAN-OS 10.2",
+    "PAN-OS 10.1.10-h2",
+    "PAN-OS 10.1.10-h1",
+    "PAN-OS 10.1.10",
+    "PAN-OS 10.1.9-h3",
+    "PAN-OS 10.1.9-h2",
+    "PAN-OS 10.1.9-h1",
+    "PAN-OS 10.1.9",
+    "PAN-OS 10.1.8-h6",
+    "PAN-OS 10.1.8-h5",
+    "PAN-OS 10.1.8-h4",
+    "PAN-OS 10.1.8-h3",
+    "PAN-OS 10.1.8-h2",
+    "PAN-OS 10.1.8-h1",
+    "PAN-OS 10.1.8",
+    "PAN-OS 10.1.7",
+    "PAN-OS 10.1.6-h7",
+    "PAN-OS 10.1.6-h6",
+    "PAN-OS 10.1.6-h5",
+    "PAN-OS 10.1.6-h4",
+    "PAN-OS 10.1.6-h3",
+    "PAN-OS 10.1.6-h2",
+    "PAN-OS 10.1.6-h1",
+    "PAN-OS 10.1.6",
+    "PAN-OS 10.1.5-h3",
+    "PAN-OS 10.1.5-h2",
+    "PAN-OS 10.1.5-h1",
+    "PAN-OS 10.1.5",
+    "PAN-OS 10.1.4-h4",
+    "PAN-OS 10.1.4-h3",
+    "PAN-OS 10.1.4-h2",
+    "PAN-OS 10.1.4-h1",
+    "PAN-OS 10.1.4",
+    "PAN-OS 10.1.3-h2",
+    "PAN-OS 10.1.3-h1",
+    "PAN-OS 10.1.3",
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1"
+   ],
+   "problem": "A vulnerability in how Palo Alto Networks PAN-OS software processes data received from Cloud Identity Engine (CIE) agents enables modification of User-ID groups. This impacts user access to network resources where users may be inappropriately denied or allowed access to resources based on your existing Security Policy rules.",
+   "solution": "This issue is fixed in PAN-OS 10.1.11, PAN-OS 10.2.5, PAN-OS 11.0.3, and all later PAN-OS versions.",
+   "workaround": "",
+   "configuration": "This issue applies only to PAN-OS firewall configurations with Cloud Identity Engine (CIE) enabled. You should verify whether CIE is configured on your firewall web interface (Device > User Identification > Cloud Identity Engine).",
+   "cvss": {
+    "version": "4.0",
+    "metrics": [
+     [
+      "Response Effort",
+      "LOW"
+     ],
+     [
+      "Recovery",
+      "USER"
+     ],
+     [
+      "Value Density",
+      "DIFFUSE"
+     ],
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Attack Requirements",
+      "PRESENT"
+     ],
+     [
+      "Automatable",
+      "YES"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Product Confidentiality",
+      "NONE"
+     ],
+     [
+      "Product Integrity",
+      "HIGH"
+     ],
+     [
+      "Product Availability",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "Subsequent Confidentiality",
+      "NONE"
+     ],
+     [
+      "Subsequent Integrity",
+      "NONE"
+     ],
+     [
+      "Subsequent Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/AU:Y/R:U/V:D/RE:L/U:Amber",
+    "scenario": "GENERAL"
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2024-3383"
   },
   {
    "id": "CVE-2024-3382",
@@ -46292,6 +46485,248 @@
    "url": "https://security.paloaltonetworks.com/PAN-SA-2024-0001"
   },
   {
+   "id": "CVE-2024-0010",
+   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) Vulnerability in GlobalProtect Portal",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 5.1,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access",
+    "Cloud NGFW"
+   ],
+   "published": "2024-02-14T17:00:00.000Z",
+   "updated": "2024-02-14T17:00:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 11.0",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.11-h1, < 10.1.12",
+     "fixed": ">= 10.1.11-h1, >= 10.1.12"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.17",
+     "fixed": ">= 9.1.17"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.17-h4",
+     "fixed": ">= 9.0.17-h4"
+    },
+    {
+     "product": "Cloud NGFW",
+     "affected": "",
+     "fixed": "All"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.1.11-h1",
+    "PAN-OS 10.1.11",
+    "PAN-OS 10.1.10-h2",
+    "PAN-OS 10.1.10-h1",
+    "PAN-OS 10.1.10",
+    "PAN-OS 10.1.9-h3",
+    "PAN-OS 10.1.9-h2",
+    "PAN-OS 10.1.9-h1",
+    "PAN-OS 10.1.9",
+    "PAN-OS 10.1.8-h2",
+    "PAN-OS 10.1.8-h1",
+    "PAN-OS 10.1.8",
+    "PAN-OS 10.1.7",
+    "PAN-OS 10.1.6-h6",
+    "PAN-OS 10.1.6-h5",
+    "PAN-OS 10.1.6-h4",
+    "PAN-OS 10.1.6-h3",
+    "PAN-OS 10.1.6-h2",
+    "PAN-OS 10.1.6-h1",
+    "PAN-OS 10.1.6",
+    "PAN-OS 10.1.5-h2",
+    "PAN-OS 10.1.5-h1",
+    "PAN-OS 10.1.5",
+    "PAN-OS 10.1.4-h4",
+    "PAN-OS 10.1.4-h3",
+    "PAN-OS 10.1.4-h2",
+    "PAN-OS 10.1.4-h1",
+    "PAN-OS 10.1.4",
+    "PAN-OS 10.1.3",
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
+    "PAN-OS 9.1.16-h3",
+    "PAN-OS 9.1.16-h2",
+    "PAN-OS 9.1.16-h1",
+    "PAN-OS 9.1.16",
+    "PAN-OS 9.1.15-h1",
+    "PAN-OS 9.1.15",
+    "PAN-OS 9.1.14-h4",
+    "PAN-OS 9.1.14-h3",
+    "PAN-OS 9.1.14-h2",
+    "PAN-OS 9.1.14-h1",
+    "PAN-OS 9.1.14",
+    "PAN-OS 9.1.13-h3",
+    "PAN-OS 9.1.13-h2",
+    "PAN-OS 9.1.13-h1",
+    "PAN-OS 9.1.13",
+    "PAN-OS 9.1.12-h3",
+    "PAN-OS 9.1.12-h2",
+    "PAN-OS 9.1.12-h1",
+    "PAN-OS 9.1.12",
+    "PAN-OS 9.1.11-h3",
+    "PAN-OS 9.1.11-h2",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.17-h3",
+    "PAN-OS 9.0.17-h2",
+    "PAN-OS 9.0.17-h1",
+    "PAN-OS 9.0.17",
+    "PAN-OS 9.0.16-h3",
+    "PAN-OS 9.0.16-h2",
+    "PAN-OS 9.0.16-h1",
+    "PAN-OS 9.0.16",
+    "PAN-OS 9.0.15",
+    "PAN-OS 9.0.14-h4",
+    "PAN-OS 9.0.14-h3",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0"
+   ],
+   "problem": "A reflected cross-site scripting (XSS) vulnerability in the GlobalProtect portal feature of Palo Alto Networks PAN-OS software enables execution of malicious JavaScript in the context of a user’s browser if that user clicks on a malicious link, allowing phishing attacks that could lead to credential theft.",
+   "solution": "This issue is fixed in PAN-OS 9.0.17-h4, PAN-OS 9.1.17, PAN-OS 10.1.11-h1, PAN-OS 10.1.12, and all later PAN-OS versions.",
+   "workaround": "Customers with a Threat Prevention subscription can block attacks for this vulnerability by enabling Threat ID 94972 (Applications and Threats content update 8810).",
+   "configuration": "This issue is applicable only to PAN-OS firewall configurations with a GlobalProtect portal enabled. You can verify whether you have a GlobalProtect portal configured by checking for entries in your firewall web interface (Network > GlobalProtect > Portals).",
+   "cvss": {
+    "version": "4.0",
+    "metrics": [
+     [
+      "Response Effort",
+      "LOW"
+     ],
+     [
+      "Recovery",
+      "AUTOMATIC"
+     ],
+     [
+      "Value Density",
+      "DIFFUSE"
+     ],
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Attack Requirements",
+      "NONE"
+     ],
+     [
+      "Automatable",
+      "NO"
+     ],
+     [
+      "User Interaction",
+      "ACTIVE"
+     ],
+     [
+      "Product Confidentiality",
+      "NONE"
+     ],
+     [
+      "Product Integrity",
+      "LOW"
+     ],
+     [
+      "Product Availability",
+      "NONE"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "Subsequent Confidentiality",
+      "NONE"
+     ],
+     [
+      "Subsequent Integrity",
+      "NONE"
+     ],
+     [
+      "Subsequent Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/AU:N/R:A/V:D/RE:L/U:Green",
+    "scenario": "GENERAL"
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2024-0010"
+  },
+  {
    "id": "CVE-2024-0008",
    "title": "PAN-OS: Insufficient Session Expiration Vulnerability in the Web Interface",
    "severity": "MEDIUM",
@@ -46575,248 +47010,6 @@
     "scenario": "GENERAL"
    },
    "url": "https://security.paloaltonetworks.com/CVE-2024-0008"
-  },
-  {
-   "id": "CVE-2024-0010",
-   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) Vulnerability in GlobalProtect Portal",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.1,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access",
-    "Cloud NGFW"
-   ],
-   "published": "2024-02-14T17:00:00.000Z",
-   "updated": "2024-02-14T17:00:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 11.0",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.11-h1, < 10.1.12",
-     "fixed": ">= 10.1.11-h1, >= 10.1.12"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.17",
-     "fixed": ">= 9.1.17"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.17-h4",
-     "fixed": ">= 9.0.17-h4"
-    },
-    {
-     "product": "Cloud NGFW",
-     "affected": "",
-     "fixed": "All"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.11-h1",
-    "PAN-OS 10.1.11",
-    "PAN-OS 10.1.10-h2",
-    "PAN-OS 10.1.10-h1",
-    "PAN-OS 10.1.10",
-    "PAN-OS 10.1.9-h3",
-    "PAN-OS 10.1.9-h2",
-    "PAN-OS 10.1.9-h1",
-    "PAN-OS 10.1.9",
-    "PAN-OS 10.1.8-h2",
-    "PAN-OS 10.1.8-h1",
-    "PAN-OS 10.1.8",
-    "PAN-OS 10.1.7",
-    "PAN-OS 10.1.6-h6",
-    "PAN-OS 10.1.6-h5",
-    "PAN-OS 10.1.6-h4",
-    "PAN-OS 10.1.6-h3",
-    "PAN-OS 10.1.6-h2",
-    "PAN-OS 10.1.6-h1",
-    "PAN-OS 10.1.6",
-    "PAN-OS 10.1.5-h2",
-    "PAN-OS 10.1.5-h1",
-    "PAN-OS 10.1.5",
-    "PAN-OS 10.1.4-h4",
-    "PAN-OS 10.1.4-h3",
-    "PAN-OS 10.1.4-h2",
-    "PAN-OS 10.1.4-h1",
-    "PAN-OS 10.1.4",
-    "PAN-OS 10.1.3",
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 9.1.16-h3",
-    "PAN-OS 9.1.16-h2",
-    "PAN-OS 9.1.16-h1",
-    "PAN-OS 9.1.16",
-    "PAN-OS 9.1.15-h1",
-    "PAN-OS 9.1.15",
-    "PAN-OS 9.1.14-h4",
-    "PAN-OS 9.1.14-h3",
-    "PAN-OS 9.1.14-h2",
-    "PAN-OS 9.1.14-h1",
-    "PAN-OS 9.1.14",
-    "PAN-OS 9.1.13-h3",
-    "PAN-OS 9.1.13-h2",
-    "PAN-OS 9.1.13-h1",
-    "PAN-OS 9.1.13",
-    "PAN-OS 9.1.12-h3",
-    "PAN-OS 9.1.12-h2",
-    "PAN-OS 9.1.12-h1",
-    "PAN-OS 9.1.12",
-    "PAN-OS 9.1.11-h3",
-    "PAN-OS 9.1.11-h2",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.17-h3",
-    "PAN-OS 9.0.17-h2",
-    "PAN-OS 9.0.17-h1",
-    "PAN-OS 9.0.17",
-    "PAN-OS 9.0.16-h3",
-    "PAN-OS 9.0.16-h2",
-    "PAN-OS 9.0.16-h1",
-    "PAN-OS 9.0.16",
-    "PAN-OS 9.0.15",
-    "PAN-OS 9.0.14-h4",
-    "PAN-OS 9.0.14-h3",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0"
-   ],
-   "problem": "A reflected cross-site scripting (XSS) vulnerability in the GlobalProtect portal feature of Palo Alto Networks PAN-OS software enables execution of malicious JavaScript in the context of a user’s browser if that user clicks on a malicious link, allowing phishing attacks that could lead to credential theft.",
-   "solution": "This issue is fixed in PAN-OS 9.0.17-h4, PAN-OS 9.1.17, PAN-OS 10.1.11-h1, PAN-OS 10.1.12, and all later PAN-OS versions.",
-   "workaround": "Customers with a Threat Prevention subscription can block attacks for this vulnerability by enabling Threat ID 94972 (Applications and Threats content update 8810).",
-   "configuration": "This issue is applicable only to PAN-OS firewall configurations with a GlobalProtect portal enabled. You can verify whether you have a GlobalProtect portal configured by checking for entries in your firewall web interface (Network > GlobalProtect > Portals).",
-   "cvss": {
-    "version": "4.0",
-    "metrics": [
-     [
-      "Response Effort",
-      "LOW"
-     ],
-     [
-      "Recovery",
-      "AUTOMATIC"
-     ],
-     [
-      "Value Density",
-      "DIFFUSE"
-     ],
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Attack Requirements",
-      "NONE"
-     ],
-     [
-      "Automatable",
-      "NO"
-     ],
-     [
-      "User Interaction",
-      "ACTIVE"
-     ],
-     [
-      "Product Confidentiality",
-      "NONE"
-     ],
-     [
-      "Product Integrity",
-      "LOW"
-     ],
-     [
-      "Product Availability",
-      "NONE"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "Subsequent Confidentiality",
-      "NONE"
-     ],
-     [
-      "Subsequent Integrity",
-      "NONE"
-     ],
-     [
-      "Subsequent Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/AU:N/R:A/V:D/RE:L/U:Green",
-    "scenario": "GENERAL"
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2024-0010"
   },
   {
    "id": "CVE-2024-0009",
@@ -54812,200 +55005,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-41617"
   },
   {
-   "id": "CVE-2021-3060",
-   "title": "PAN-OS: OS Command Injection in Simple Certificate Enrollment Protocol (SCEP)",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.1,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2022-08-06T00:15:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access 2.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access 2.1",
-     "affected": "Preferred, Innovation",
-     "fixed": ""
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.3",
-     "fixed": ">= 10.1.3"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8",
-     "fixed": ">= 10.0.8"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11-h2",
-     "fixed": ">= 9.1.11-h2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14-h3",
-     "fixed": ">= 9.0.14-h3"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20-h1",
-     "fixed": ">= 8.1.20-h1"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 10.0.7",
-    "PAN-OS 10.0.6",
-    "PAN-OS 10.0.5",
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.20",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An OS command injection vulnerability in the Simple Certificate Enrollment Protocol (SCEP) feature of PAN-OS software allows an unauthenticated network-based attacker with specific knowledge of the firewall configuration to execute arbitrary code with root user privileges. The attacker must have network access to the GlobalProtect interfaces to exploit this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers with Prisma Access 2.1 Preferred and Prisma Access 2.1 Innovation firewalls are impacted by this issue.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.\n\nThis issue is fixed in Prisma Access 2.2 Preferred and all later Prisma Access versions.",
-   "workaround": "Changing the master key for the firewall prevents exploitation of this vulnerability. This is a security best practice for both PAN-OS and Prisma Access customers.\n\nDocumentation for configuring the master key is available at: https://docs.paloaltonetworks.com/pan-os/10-0/pan-os-admin/certificate-management/configure-the-master-key.html. Please note the special requirements for high-availability (HA) and Panorama-managed environments.\n\nAdditional information is available for Prisma Access customers at: https://docs.paloaltonetworks.com/prisma/prisma-access/prisma-access-panorama-admin/prepare-the-prisma-access-infrastructure/get-started-with-prisma-access-overview.\n\nRemove all configured SCEP profiles from the firewall to completely eliminate any risk of exploitation related to this issue. You can view any existing SCEP profiles configured on the firewall by selecting 'Device > Certificate Management > SCEP' from the web interface.\n\nThis issue requires the attacker to have network access to the GlobalProtect interface.\n\nIn addition to these workarounds, you should enable signatures for Unique Threat ID 91526 on traffic destined for GlobalProtect interfaces to further mitigate the risk of attacks against CVE-2021-3060. SSL decryption is not necessary to detect attacks against this issue.",
-   "configuration": "This issue is applicable only to GlobalProtect portal and gateway configurations that are configured with a SCEP profile and when the default master key was not changed.\n\nYou can determine if your configuration has a SCEP profile by selecting 'Device > Certificate Management > SCEP' from the web interface.\n\nNote: The SCEP profile does not need to be enabled for the firewall to be at risk; it need only exist in the configuration to be a risk even if disabled.\n\nYou know you are using the default master key when the master key was not explicitly configured on the firewall. Review the master key configuration by selecting 'Device > Master Key and Diagnostics' from the web interface and change the key if needed.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3060"
-  },
-  {
    "id": "CVE-2021-3056",
    "title": "PAN-OS: Memory Corruption Vulnerability in GlobalProtect Clientless VPN During SAML Authentication",
    "severity": "HIGH",
@@ -55365,6 +55364,200 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3062"
   },
   {
+   "id": "CVE-2021-3060",
+   "title": "PAN-OS: OS Command Injection in Simple Certificate Enrollment Protocol (SCEP)",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.1,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2021-11-10T17:00:00.000Z",
+   "updated": "2022-08-06T00:15:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access 2.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access 2.1",
+     "affected": "Preferred, Innovation",
+     "fixed": ""
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.3",
+     "fixed": ">= 10.1.3"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.8",
+     "fixed": ">= 10.0.8"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.11-h2",
+     "fixed": ">= 9.1.11-h2"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14-h3",
+     "fixed": ">= 9.0.14-h3"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20-h1",
+     "fixed": ">= 8.1.20-h1"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
+    "PAN-OS 10.0.7",
+    "PAN-OS 10.0.6",
+    "PAN-OS 10.0.5",
+    "PAN-OS 10.0.4",
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.20",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An OS command injection vulnerability in the Simple Certificate Enrollment Protocol (SCEP) feature of PAN-OS software allows an unauthenticated network-based attacker with specific knowledge of the firewall configuration to execute arbitrary code with root user privileges. The attacker must have network access to the GlobalProtect interfaces to exploit this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers with Prisma Access 2.1 Preferred and Prisma Access 2.1 Innovation firewalls are impacted by this issue.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.\n\nThis issue is fixed in Prisma Access 2.2 Preferred and all later Prisma Access versions.",
+   "workaround": "Changing the master key for the firewall prevents exploitation of this vulnerability. This is a security best practice for both PAN-OS and Prisma Access customers.\n\nDocumentation for configuring the master key is available at: https://docs.paloaltonetworks.com/pan-os/10-0/pan-os-admin/certificate-management/configure-the-master-key.html. Please note the special requirements for high-availability (HA) and Panorama-managed environments.\n\nAdditional information is available for Prisma Access customers at: https://docs.paloaltonetworks.com/prisma/prisma-access/prisma-access-panorama-admin/prepare-the-prisma-access-infrastructure/get-started-with-prisma-access-overview.\n\nRemove all configured SCEP profiles from the firewall to completely eliminate any risk of exploitation related to this issue. You can view any existing SCEP profiles configured on the firewall by selecting 'Device > Certificate Management > SCEP' from the web interface.\n\nThis issue requires the attacker to have network access to the GlobalProtect interface.\n\nIn addition to these workarounds, you should enable signatures for Unique Threat ID 91526 on traffic destined for GlobalProtect interfaces to further mitigate the risk of attacks against CVE-2021-3060. SSL decryption is not necessary to detect attacks against this issue.",
+   "configuration": "This issue is applicable only to GlobalProtect portal and gateway configurations that are configured with a SCEP profile and when the default master key was not changed.\n\nYou can determine if your configuration has a SCEP profile by selecting 'Device > Certificate Management > SCEP' from the web interface.\n\nNote: The SCEP profile does not need to be enabled for the firewall to be at risk; it need only exist in the configuration to be a risk even if disabled.\n\nYou know you are using the default master key when the master key was not explicitly configured on the firewall. Review the master key configuration by selecting 'Device > Master Key and Diagnostics' from the web interface and change the key if needed.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3060"
+  },
+  {
    "id": "CVE-2021-3059",
    "title": "PAN-OS: OS Command Injection Vulnerability When Performing Dynamic Updates",
    "severity": "HIGH",
@@ -55557,6 +55750,394 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3059"
+  },
+  {
+   "id": "CVE-2021-3058",
+   "title": "PAN-OS: OS Command Injection Vulnerability in Web Interface XML API",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.8,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2021-11-10T17:00:00.000Z",
+   "updated": "2021-11-10T18:00:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access 2.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access 2.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.3",
+     "fixed": ">= 10.1.3"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.8",
+     "fixed": ">= 10.0.8"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.11-h2",
+     "fixed": ">= 9.1.11-h2"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14-h3",
+     "fixed": ">= 9.0.14-h3"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20-h1",
+     "fixed": ">= 8.1.20-h1"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
+    "PAN-OS 10.0.7",
+    "PAN-OS 10.0.6",
+    "PAN-OS 10.0.5",
+    "PAN-OS 10.0.4",
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.20",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS web interface enables an authenticated administrator with permissions to use XML API the ability to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nThis issue does not impact Prisma Access firewalls.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
+   "workaround": "Enable signatures for Unique Threat ID 91715 on traffic processed by the firewall to block attacks against CVE-2021-3058.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "This vulnerability is only applicable to PAN-OS firewalls configured to use the XML API.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3058"
+  },
+  {
+   "id": "CVE-2021-3061",
+   "title": "PAN-OS: OS Command Injection Vulnerability in the Command Line Interface (CLI)",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 6.4,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS",
+    "Prisma Access"
+   ],
+   "published": "2021-11-10T17:00:00.000Z",
+   "updated": "2021-11-23T18:00:00.000Z",
+   "branches": [
+    {
+     "product": "Prisma Access 2.2",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "Prisma Access 2.1",
+     "affected": "",
+     "fixed": "All"
+    },
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "< 10.1.3",
+     "fixed": ">= 10.1.3"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.8",
+     "fixed": ">= 10.0.8"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.11-h2",
+     "fixed": ">= 9.1.11-h2"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14-h3",
+     "fixed": ">= 9.0.14-h3"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20-h1",
+     "fixed": ">= 8.1.20-h1"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.1.2",
+    "PAN-OS 10.1.1",
+    "PAN-OS 10.1.0",
+    "PAN-OS 10.1",
+    "PAN-OS 10.0.7",
+    "PAN-OS 10.0.6",
+    "PAN-OS 10.0.5",
+    "PAN-OS 10.0.4",
+    "PAN-OS 10.0.3",
+    "PAN-OS 10.0.2",
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.11-h1",
+    "PAN-OS 9.1.11",
+    "PAN-OS 9.1.10",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.14-h2",
+    "PAN-OS 9.0.14-h1",
+    "PAN-OS 9.0.14",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.20",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS command line interface (CLI) enables an authenticated administrator with access to the CLI to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
+   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
+   "workaround": "This issue requires the attacker to have authenticated access to the PAN-OS CLI. You can mitigate the impact of this issue by following best practices for securing PAN-OS software. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "LOCAL"
+     ],
+     [
+      "Attack Complexity",
+      "HIGH"
+     ],
+     [
+      "Privileges Required",
+      "HIGH"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3061"
   },
   {
    "id": "CVE-2021-3063",
@@ -55760,200 +56341,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3063"
   },
   {
-   "id": "CVE-2021-3058",
-   "title": "PAN-OS: OS Command Injection Vulnerability in Web Interface XML API",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.8,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2021-11-10T18:00:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access 2.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access 2.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.3",
-     "fixed": ">= 10.1.3"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8",
-     "fixed": ">= 10.0.8"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11-h2",
-     "fixed": ">= 9.1.11-h2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14-h3",
-     "fixed": ">= 9.0.14-h3"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20-h1",
-     "fixed": ">= 8.1.20-h1"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 10.0.7",
-    "PAN-OS 10.0.6",
-    "PAN-OS 10.0.5",
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.20",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS web interface enables an authenticated administrator with permissions to use XML API the ability to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nThis issue does not impact Prisma Access firewalls.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
-   "workaround": "Enable signatures for Unique Threat ID 91715 on traffic processed by the firewall to block attacks against CVE-2021-3058.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "This vulnerability is only applicable to PAN-OS firewalls configured to use the XML API.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3058"
-  },
-  {
    "id": "CVE-2021-3064",
    "title": "PAN-OS: Memory Corruption Vulnerability in GlobalProtect Portal and Gateway Interfaces",
    "severity": "CRITICAL",
@@ -56084,200 +56471,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3064"
-  },
-  {
-   "id": "CVE-2021-3061",
-   "title": "PAN-OS: OS Command Injection Vulnerability in the Command Line Interface (CLI)",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 6.4,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS",
-    "Prisma Access"
-   ],
-   "published": "2021-11-10T17:00:00.000Z",
-   "updated": "2021-11-23T18:00:00.000Z",
-   "branches": [
-    {
-     "product": "Prisma Access 2.2",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "Prisma Access 2.1",
-     "affected": "",
-     "fixed": "All"
-    },
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "< 10.1.3",
-     "fixed": ">= 10.1.3"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.8",
-     "fixed": ">= 10.0.8"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.11-h2",
-     "fixed": ">= 9.1.11-h2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14-h3",
-     "fixed": ">= 9.0.14-h3"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20-h1",
-     "fixed": ">= 8.1.20-h1"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.1.2",
-    "PAN-OS 10.1.1",
-    "PAN-OS 10.1.0",
-    "PAN-OS 10.1",
-    "PAN-OS 10.0.7",
-    "PAN-OS 10.0.6",
-    "PAN-OS 10.0.5",
-    "PAN-OS 10.0.4",
-    "PAN-OS 10.0.3",
-    "PAN-OS 10.0.2",
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.11-h1",
-    "PAN-OS 9.1.11",
-    "PAN-OS 9.1.10",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.14-h2",
-    "PAN-OS 9.0.14-h1",
-    "PAN-OS 9.0.14",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.20",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An OS command injection vulnerability in the Palo Alto Networks PAN-OS command line interface (CLI) enables an authenticated administrator with access to the CLI to execute arbitrary OS commands to escalate privileges.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.20-h1;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.14-h3;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.11-h2;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.8;\nPAN-OS 10.1 versions earlier than PAN-OS 10.1.3.\n\nPrisma Access customers are not impacted by this issue.",
-   "solution": "This issue is fixed in PAN-OS 8.1.20-h1, PAN-OS 9.0.14-h3, PAN-OS 9.1.11-h2, PAN-OS 10.0.8, PAN-OS 10.1.3, and all later PAN-OS versions.",
-   "workaround": "This issue requires the attacker to have authenticated access to the PAN-OS CLI. You can mitigate the impact of this issue by following best practices for securing PAN-OS software. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "HIGH"
-     ],
-     [
-      "Privileges Required",
-      "HIGH"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3061"
   },
   {
    "id": "CVE-2020-1968",
@@ -56664,6 +56857,172 @@
    "url": "https://security.paloaltonetworks.com/CVE-2021-3055"
   },
   {
+   "id": "CVE-2021-3052",
+   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) in Web Interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.0,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2021-09-08T16:00:00.000Z",
+   "updated": "2021-09-12T16:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.1",
+     "affected": "",
+     "fixed": "10.1.*"
+    },
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.2",
+     "fixed": ">= 10.0.2"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.10",
+     "fixed": ">= 9.1.10"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.14",
+     "fixed": ">= 9.0.14"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.20",
+     "fixed": ">= 8.1.20"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.1",
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.9",
+    "PAN-OS 9.1.8",
+    "PAN-OS 9.1.7",
+    "PAN-OS 9.1.6",
+    "PAN-OS 9.1.5",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.13",
+    "PAN-OS 9.0.12",
+    "PAN-OS 9.0.11",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.19",
+    "PAN-OS 8.1.18",
+    "PAN-OS 8.1.17",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "A reflected cross-site scripting (XSS) vulnerability in the Palo Alto Network PAN-OS web interface enables an authenticated network-based attacker to mislead another authenticated PAN-OS administrator to click on a specially crafted link that performs arbitrary actions in the PAN-OS web interface as the targeted authenticated administrator.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than 8.1.20;\nPAN-OS 9.0 versions earlier than 9.0.14;\nPAN-OS 9.1 versions earlier than 9.1.10;\nPAN-OS 10.0 versions earlier than 10.0.2.\n\nThis issue does not affect Prisma Access.",
+   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 8.1.20, PAN-OS 9.1.10, PAN-OS 10.0.2, PAN-OS 10.1.0, and all later PAN-OS versions.",
+   "workaround": "Enable signatures for Unique Threat IDs 91573, 91574, 91575, 91576 on traffic destined for the web interface to block attacks against CVE-2021-3052.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2021-3052"
+  },
+  {
    "id": "CVE-2021-3053",
    "title": "PAN-OS: Exceptional Condition Denial-of-Service (DoS)",
    "severity": "HIGH",
@@ -56830,172 +57189,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2021-3053"
-  },
-  {
-   "id": "CVE-2021-3052",
-   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) in Web Interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.0,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2021-09-08T16:00:00.000Z",
-   "updated": "2021-09-12T16:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.1",
-     "affected": "",
-     "fixed": "10.1.*"
-    },
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.2",
-     "fixed": ">= 10.0.2"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.10",
-     "fixed": ">= 9.1.10"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.14",
-     "fixed": ">= 9.0.14"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.20",
-     "fixed": ">= 8.1.20"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.1",
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.9",
-    "PAN-OS 9.1.8",
-    "PAN-OS 9.1.7",
-    "PAN-OS 9.1.6",
-    "PAN-OS 9.1.5",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.13",
-    "PAN-OS 9.0.12",
-    "PAN-OS 9.0.11",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.19",
-    "PAN-OS 8.1.18",
-    "PAN-OS 8.1.17",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "A reflected cross-site scripting (XSS) vulnerability in the Palo Alto Network PAN-OS web interface enables an authenticated network-based attacker to mislead another authenticated PAN-OS administrator to click on a specially crafted link that performs arbitrary actions in the PAN-OS web interface as the targeted authenticated administrator.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than 8.1.20;\nPAN-OS 9.0 versions earlier than 9.0.14;\nPAN-OS 9.1 versions earlier than 9.1.10;\nPAN-OS 10.0 versions earlier than 10.0.2.\n\nThis issue does not affect Prisma Access.",
-   "solution": "This issue is fixed in PAN-OS 9.0.14, PAN-OS 8.1.20, PAN-OS 9.1.10, PAN-OS 10.0.2, PAN-OS 10.1.0, and all later PAN-OS versions.",
-   "workaround": "Enable signatures for Unique Threat IDs 91573, 91574, 91575, 91576 on traffic destined for the web interface to block attacks against CVE-2021-3052.\n\nThis issue requires the attacker to have authenticated access to the PAN-OS web interface. You can mitigate the impact of this issue by following best practices for securing the PAN-OS web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "REQUIRED"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2021-3052"
   },
   {
    "id": "CVE-2020-10188",
@@ -59286,148 +59479,6 @@
    "url": "https://security.paloaltonetworks.com/PAN-SA-2020-0011"
   },
   {
-   "id": "CVE-2020-2048",
-   "title": "PAN-OS: System proxy passwords may be logged in clear text while viewing system state",
-   "severity": "LOW",
-   "baseSeverity": "LOW",
-   "baseScore": 3.3,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-11-11T17:00:00.000Z",
-   "updated": "2020-11-11T17:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "",
-     "fixed": "10.0.*"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.2",
-     "fixed": ">= 9.1.2"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.11",
-     "fixed": ">= 9.0.11"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.17",
-     "fixed": ">= 8.1.17"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.10",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.16",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "An information exposure through log file vulnerability exists where the password for the configured system proxy server for a PAN-OS appliance may be displayed in cleartext when using the CLI in Palo Alto Networks PAN-OS software.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.2.",
-   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.2, and all later PAN-OS versions.",
-   "workaround": "This issue impacts the management web interface. You can mitigate the impact of this issue by following best practices for securing the interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "This issue is only applicable when a system proxy server is configured on the firewall. You can verify this in the management web interface: Setup -> Services -> Proxy Server.",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "LOW"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2048"
-  },
-  {
    "id": "CVE-2020-2000",
    "title": "PAN-OS: OS command injection and memory corruption vulnerability",
    "severity": "HIGH",
@@ -59572,6 +59623,155 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2020-2000"
+  },
+  {
+   "id": "CVE-2020-2050",
+   "title": "PAN-OS: Authentication bypass vulnerability in GlobalProtect client certificate verification",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.2,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-11-11T17:00:00.000Z",
+   "updated": "2020-11-19T21:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.1",
+     "fixed": ">= 10.0.1"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.5",
+     "fixed": ">= 9.1.5"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.11",
+     "fixed": ">= 9.0.11"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.17",
+     "fixed": ">= 8.1.17"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.4",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.10",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.16",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An authentication bypass vulnerability exists in the GlobalProtect SSL VPN component of Palo Alto Networks PAN-OS software that allows an attacker to bypass all client certificate checks with an invalid certificate. A remote attacker can successfully authenticate as any user and gain access to restricted VPN network resources when the gateway or portal is configured to rely entirely on certificate-based authentication.\n\nImpacted features that use SSL VPN with client certificate verification are:\n  GlobalProtect Gateway,\n  GlobalProtect Portal,\n  GlobalProtect Clientless VPN,\n  GlobalProtect Large Scale VPN\n\nIn configurations where client certificate verification is used in conjunction with other authentication methods, the protections added by the certificate check are ignored as a result of this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.5;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
+   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.5, PAN-OS 10.0.1, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59884 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2050.\n\nThis issue can be mitigated by configuring GlobalProtect to require users to authenticate with their credentials. Other authentication methods are not impacted by this issue.",
+   "configuration": "This issue is only applicable to PAN-OS appliances using the GlobalProtect VPN, gateway, or portal configured to allow users to authenticate with client certificate authentication.\n\nThis issue can not be exploited if client certificate authentication is not in use.\n\nOther forms of authentication are not impacted by this issue.",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "LOW"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2050"
   },
   {
    "id": "CVE-2020-1999",
@@ -59796,28 +59996,28 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-1999"
   },
   {
-   "id": "CVE-2020-2050",
-   "title": "PAN-OS: Authentication bypass vulnerability in GlobalProtect client certificate verification",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.2,
+   "id": "CVE-2020-2048",
+   "title": "PAN-OS: System proxy passwords may be logged in clear text while viewing system state",
+   "severity": "LOW",
+   "baseSeverity": "LOW",
+   "baseScore": 3.3,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
     "PAN-OS"
    ],
    "published": "2020-11-11T17:00:00.000Z",
-   "updated": "2020-11-19T21:00:00.000Z",
+   "updated": "2020-11-11T17:00:00.000Z",
    "branches": [
     {
      "product": "PAN-OS 10.0",
-     "affected": "< 10.0.1",
-     "fixed": ">= 10.0.1"
+     "affected": "",
+     "fixed": "10.0.*"
     },
     {
      "product": "PAN-OS 9.1",
-     "affected": "< 9.1.5",
-     "fixed": ">= 9.1.5"
+     "affected": "< 9.1.2",
+     "fixed": ">= 9.1.2"
     },
     {
      "product": "PAN-OS 9.0",
@@ -59831,13 +60031,6 @@
     }
    ],
    "affectedList": [
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.4",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
     "PAN-OS 9.1.1",
     "PAN-OS 9.1.0-h3",
     "PAN-OS 9.1.0-h2",
@@ -59899,16 +60092,16 @@
     "PAN-OS 8.1.0",
     "PAN-OS 8.1"
    ],
-   "problem": "An authentication bypass vulnerability exists in the GlobalProtect SSL VPN component of Palo Alto Networks PAN-OS software that allows an attacker to bypass all client certificate checks with an invalid certificate. A remote attacker can successfully authenticate as any user and gain access to restricted VPN network resources when the gateway or portal is configured to rely entirely on certificate-based authentication.\n\nImpacted features that use SSL VPN with client certificate verification are:\n  GlobalProtect Gateway,\n  GlobalProtect Portal,\n  GlobalProtect Clientless VPN,\n  GlobalProtect Large Scale VPN\n\nIn configurations where client certificate verification is used in conjunction with other authentication methods, the protections added by the certificate check are ignored as a result of this issue.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.5;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
-   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.5, PAN-OS 10.0.1, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59884 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2050.\n\nThis issue can be mitigated by configuring GlobalProtect to require users to authenticate with their credentials. Other authentication methods are not impacted by this issue.",
-   "configuration": "This issue is only applicable to PAN-OS appliances using the GlobalProtect VPN, gateway, or portal configured to allow users to authenticate with client certificate authentication.\n\nThis issue can not be exploited if client certificate authentication is not in use.\n\nOther forms of authentication are not impacted by this issue.",
+   "problem": "An information exposure through log file vulnerability exists where the password for the configured system proxy server for a PAN-OS appliance may be displayed in cleartext when using the CLI in Palo Alto Networks PAN-OS software.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.17;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.11;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.2.",
+   "solution": "This issue is fixed in PAN-OS 8.1.17, PAN-OS 9.0.11, PAN-OS 9.1.2, and all later PAN-OS versions.",
+   "workaround": "This issue impacts the management web interface. You can mitigate the impact of this issue by following best practices for securing the interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "This issue is only applicable when a system proxy server is configured on the firewall. You can verify this in the management web interface: Setup -> Services -> Proxy Server.",
    "cvss": {
     "version": "3.1",
     "metrics": [
      [
       "Attack Vector",
-      "NETWORK"
+      "LOCAL"
      ],
      [
       "Attack Complexity",
@@ -59916,7 +60109,7 @@
      ],
      [
       "Privileges Required",
-      "NONE"
+      "LOW"
      ],
      [
       "User Interaction",
@@ -59928,21 +60121,21 @@
      ],
      [
       "Confidentiality",
-      "HIGH"
+      "LOW"
      ],
      [
       "Integrity",
-      "LOW"
+      "NONE"
      ],
      [
       "Availability",
       "NONE"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2050"
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2048"
   },
   {
    "id": "CVE-2020-2022",
@@ -60263,6 +60456,138 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2040"
   },
   {
+   "id": "CVE-2020-2036",
+   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) vulnerability in management web interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.8,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-09-09T16:00:00.000Z",
+   "updated": "2021-02-12T20:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "",
+     "fixed": ">= 10.0.0"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "",
+     "fixed": ">= 9.1.0"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.9",
+     "fixed": ">= 9.0.9"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.16",
+     "fixed": ">= 8.1.16"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "A reflected cross-site scripting (XSS) vulnerability exists in the PAN-OS management web interface. A remote attacker able to convince an administrator with an active authenticated session on the firewall management interface to click on a crafted link to that management web interface could potentially execute arbitrary JavaScript code in the administrator's browser and perform administrative actions.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.9.",
+   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.9, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59968 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2036.\n\nAdministrators should use caution when they are authenticated to the firewall management web interface and not click or open links from unsolicited sources.  \n\nThis issue impacts the management web interface of PAN-OS. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. \nPlease review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2036"
+  },
+  {
    "id": "CVE-2020-2041",
    "title": "PAN-OS: Management web interface denial-of-service (DoS)",
    "severity": "HIGH",
@@ -60413,138 +60738,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2041"
   },
   {
-   "id": "CVE-2020-2036",
-   "title": "PAN-OS: Reflected Cross-Site Scripting (XSS) vulnerability in management web interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 8.8,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2021-02-12T20:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "",
-     "fixed": ">= 10.0.0"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "",
-     "fixed": ">= 9.1.0"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.9",
-     "fixed": ">= 9.0.9"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "< 8.1.16",
-     "fixed": ">= 8.1.16"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
-   ],
-   "problem": "A reflected cross-site scripting (XSS) vulnerability exists in the PAN-OS management web interface. A remote attacker able to convince an administrator with an active authenticated session on the firewall management interface to click on a crafted link to that management web interface could potentially execute arbitrary JavaScript code in the administrator's browser and perform administrative actions.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.9.",
-   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.9, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59968 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2036.\n\nAdministrators should use caution when they are authenticated to the firewall management web interface and not click or open links from unsolicited sources.  \n\nThis issue impacts the management web interface of PAN-OS. You can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. \nPlease review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "REQUIRED"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2036"
-  },
-  {
    "id": "CVE-2020-2043",
    "title": "PAN-OS: Passwords may be logged in clear text when using after-change-detail custom syslog field for config logs",
    "severity": "LOW",
@@ -60687,6 +60880,152 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2020-2043"
+  },
+  {
+   "id": "CVE-2020-2039",
+   "title": "PAN-OS: Management web interface denial-of-service (DoS) through unauthenticated file upload",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 5.3,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2020-09-09T16:00:00.000Z",
+   "updated": "2021-02-12T20:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 10.0",
+     "affected": "< 10.0.1",
+     "fixed": ">= 10.0.1"
+    },
+    {
+     "product": "PAN-OS 9.1",
+     "affected": "< 9.1.4",
+     "fixed": ">= 9.1.4"
+    },
+    {
+     "product": "PAN-OS 9.0",
+     "affected": "< 9.0.10",
+     "fixed": ">= 9.0.10"
+    },
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "< 8.1.16",
+     "fixed": ">= 8.1.16"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 10.0.0",
+    "PAN-OS 10.0",
+    "PAN-OS 9.1.3-h1",
+    "PAN-OS 9.1.3",
+    "PAN-OS 9.1.2-h1",
+    "PAN-OS 9.1.2",
+    "PAN-OS 9.1.1",
+    "PAN-OS 9.1.0-h3",
+    "PAN-OS 9.1.0-h2",
+    "PAN-OS 9.1.0-h1",
+    "PAN-OS 9.1.0",
+    "PAN-OS 9.1",
+    "PAN-OS 9.0.9-h1",
+    "PAN-OS 9.0.9",
+    "PAN-OS 9.0.8",
+    "PAN-OS 9.0.7",
+    "PAN-OS 9.0.6",
+    "PAN-OS 9.0.5",
+    "PAN-OS 9.0.4",
+    "PAN-OS 9.0.3-h3",
+    "PAN-OS 9.0.3-h2",
+    "PAN-OS 9.0.3-h1",
+    "PAN-OS 9.0.3",
+    "PAN-OS 9.0.2-h4",
+    "PAN-OS 9.0.2-h3",
+    "PAN-OS 9.0.2-h2",
+    "PAN-OS 9.0.2-h1",
+    "PAN-OS 9.0.2",
+    "PAN-OS 9.0.1",
+    "PAN-OS 9.0.0",
+    "PAN-OS 9.0",
+    "PAN-OS 8.1.15-h3",
+    "PAN-OS 8.1.15-h2",
+    "PAN-OS 8.1.15-h1",
+    "PAN-OS 8.1.15",
+    "PAN-OS 8.1.14-h2",
+    "PAN-OS 8.1.14-h1",
+    "PAN-OS 8.1.14",
+    "PAN-OS 8.1.13",
+    "PAN-OS 8.1.12",
+    "PAN-OS 8.1.11",
+    "PAN-OS 8.1.10",
+    "PAN-OS 8.1.9-h4",
+    "PAN-OS 8.1.9-h3",
+    "PAN-OS 8.1.9-h2",
+    "PAN-OS 8.1.9-h1",
+    "PAN-OS 8.1.9",
+    "PAN-OS 8.1.8-h5",
+    "PAN-OS 8.1.8-h4",
+    "PAN-OS 8.1.8-h3",
+    "PAN-OS 8.1.8-h2",
+    "PAN-OS 8.1.8-h1",
+    "PAN-OS 8.1.8",
+    "PAN-OS 8.1.7",
+    "PAN-OS 8.1.6-h2",
+    "PAN-OS 8.1.6-h1",
+    "PAN-OS 8.1.6",
+    "PAN-OS 8.1.5",
+    "PAN-OS 8.1.4",
+    "PAN-OS 8.1.3",
+    "PAN-OS 8.1.2",
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1"
+   ],
+   "problem": "An uncontrolled resource consumption vulnerability in Palo Alto Networks PAN-OS allows for a remote unauthenticated user to upload temporary files through the management web interface that are not properly deleted after the request is finished. It is possible for an attacker to disrupt the availability of the management web interface by repeatedly uploading files until available disk space is exhausted.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.4;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
+   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59957 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2039.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "NONE"
+     ],
+     [
+      "User Interaction",
+      "NONE"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "NONE"
+     ],
+     [
+      "Integrity",
+      "NONE"
+     ],
+     [
+      "Availability",
+      "LOW"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2039"
   },
   {
    "id": "CVE-2020-2044",
@@ -60861,11 +61200,11 @@
    "url": "https://security.paloaltonetworks.com/CVE-2020-2044"
   },
   {
-   "id": "CVE-2020-2039",
-   "title": "PAN-OS: Management web interface denial-of-service (DoS) through unauthenticated file upload",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.3,
+   "id": "CVE-2020-2038",
+   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 7.2,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
@@ -60891,8 +61230,8 @@
     },
     {
      "product": "PAN-OS 8.1",
-     "affected": "< 8.1.16",
-     "fixed": ">= 8.1.16"
+     "affected": "",
+     "fixed": "8.1.*"
     }
    ],
    "affectedList": [
@@ -60926,44 +61265,11 @@
     "PAN-OS 9.0.2",
     "PAN-OS 9.0.1",
     "PAN-OS 9.0.0",
-    "PAN-OS 9.0",
-    "PAN-OS 8.1.15-h3",
-    "PAN-OS 8.1.15-h2",
-    "PAN-OS 8.1.15-h1",
-    "PAN-OS 8.1.15",
-    "PAN-OS 8.1.14-h2",
-    "PAN-OS 8.1.14-h1",
-    "PAN-OS 8.1.14",
-    "PAN-OS 8.1.13",
-    "PAN-OS 8.1.12",
-    "PAN-OS 8.1.11",
-    "PAN-OS 8.1.10",
-    "PAN-OS 8.1.9-h4",
-    "PAN-OS 8.1.9-h3",
-    "PAN-OS 8.1.9-h2",
-    "PAN-OS 8.1.9-h1",
-    "PAN-OS 8.1.9",
-    "PAN-OS 8.1.8-h5",
-    "PAN-OS 8.1.8-h4",
-    "PAN-OS 8.1.8-h3",
-    "PAN-OS 8.1.8-h2",
-    "PAN-OS 8.1.8-h1",
-    "PAN-OS 8.1.8",
-    "PAN-OS 8.1.7",
-    "PAN-OS 8.1.6-h2",
-    "PAN-OS 8.1.6-h1",
-    "PAN-OS 8.1.6",
-    "PAN-OS 8.1.5",
-    "PAN-OS 8.1.4",
-    "PAN-OS 8.1.3",
-    "PAN-OS 8.1.2",
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1"
+    "PAN-OS 9.0"
    ],
-   "problem": "An uncontrolled resource consumption vulnerability in Palo Alto Networks PAN-OS allows for a remote unauthenticated user to upload temporary files through the management web interface that are not properly deleted after the request is finished. It is possible for an attacker to disrupt the availability of the management web interface by repeatedly uploading files until available disk space is exhausted.\n\nThis issue impacts:\nPAN-OS 8.1 versions earlier than PAN-OS 8.1.16;\nPAN-OS 9.0 versions earlier than PAN-OS 9.0.10;\nPAN-OS 9.1 versions earlier than PAN-OS 9.1.4;\nPAN-OS 10.0 versions earlier than PAN-OS 10.0.1.",
-   "solution": "This issue is fixed in PAN-OS 8.1.16, PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59957 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2039.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
+   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than 9.0.10;\nPAN-OS 9.1 versions earlier than 9.1.4;\nPAN-OS 10.0 versions earlier than 10.0.1.",
+   "solution": "This issue is fixed in PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
+   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59954 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2038.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
    "configuration": "",
    "cvss": {
     "version": "3.1",
@@ -60978,7 +61284,7 @@
      ],
      [
       "Privileges Required",
-      "NONE"
+      "HIGH"
      ],
      [
       "User Interaction",
@@ -60990,21 +61296,21 @@
      ],
      [
       "Confidentiality",
-      "NONE"
+      "HIGH"
      ],
      [
       "Integrity",
-      "NONE"
+      "HIGH"
      ],
      [
       "Availability",
-      "LOW"
+      "HIGH"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2039"
+   "url": "https://security.paloaltonetworks.com/CVE-2020-2038"
   },
   {
    "id": "CVE-2020-2037",
@@ -61147,119 +61453,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2020-2037"
-  },
-  {
-   "id": "CVE-2020-2038",
-   "title": "PAN-OS: OS command injection vulnerability in the management web interface",
-   "severity": "HIGH",
-   "baseSeverity": "HIGH",
-   "baseScore": 7.2,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2020-09-09T16:00:00.000Z",
-   "updated": "2021-02-12T20:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 10.0",
-     "affected": "< 10.0.1",
-     "fixed": ">= 10.0.1"
-    },
-    {
-     "product": "PAN-OS 9.1",
-     "affected": "< 9.1.4",
-     "fixed": ">= 9.1.4"
-    },
-    {
-     "product": "PAN-OS 9.0",
-     "affected": "< 9.0.10",
-     "fixed": ">= 9.0.10"
-    },
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "",
-     "fixed": "8.1.*"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 10.0.0",
-    "PAN-OS 10.0",
-    "PAN-OS 9.1.3-h1",
-    "PAN-OS 9.1.3",
-    "PAN-OS 9.1.2-h1",
-    "PAN-OS 9.1.2",
-    "PAN-OS 9.1.1",
-    "PAN-OS 9.1.0-h3",
-    "PAN-OS 9.1.0-h2",
-    "PAN-OS 9.1.0-h1",
-    "PAN-OS 9.1.0",
-    "PAN-OS 9.1",
-    "PAN-OS 9.0.9-h1",
-    "PAN-OS 9.0.9",
-    "PAN-OS 9.0.8",
-    "PAN-OS 9.0.7",
-    "PAN-OS 9.0.6",
-    "PAN-OS 9.0.5",
-    "PAN-OS 9.0.4",
-    "PAN-OS 9.0.3-h3",
-    "PAN-OS 9.0.3-h2",
-    "PAN-OS 9.0.3-h1",
-    "PAN-OS 9.0.3",
-    "PAN-OS 9.0.2-h4",
-    "PAN-OS 9.0.2-h3",
-    "PAN-OS 9.0.2-h2",
-    "PAN-OS 9.0.2-h1",
-    "PAN-OS 9.0.2",
-    "PAN-OS 9.0.1",
-    "PAN-OS 9.0.0",
-    "PAN-OS 9.0"
-   ],
-   "problem": "An OS Command Injection vulnerability in the PAN-OS management interface that allows authenticated administrators to execute arbitrary OS commands with root privileges.\n\nThis issue impacts:\nPAN-OS 9.0 versions earlier than 9.0.10;\nPAN-OS 9.1 versions earlier than 9.1.4;\nPAN-OS 10.0 versions earlier than 10.0.1.",
-   "solution": "This issue is fixed in PAN-OS 9.0.10, PAN-OS 9.1.4, PAN-OS 10.0.1, and all later PAN-OS versions.",
-   "workaround": "Until PAN-OS software is upgraded to a fixed version, enabling signatures for Unique Threat ID 59954 on traffic destined for the GlobalProtect portal, gateway, or VPN will block attacks against CVE-2020-2038.\n\nThis issue impacts the PAN-OS management web interface but you can mitigate the impact of this issue by following best practices for securing the PAN-OS management web interface. Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at https://docs.paloaltonetworks.com/best-practices.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "HIGH"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2020-2038"
   },
   {
    "id": "CVE-2020-2042",
@@ -72062,6 +72255,155 @@
    "url": "https://security.paloaltonetworks.com/CVE-2018-8715"
   },
   {
+   "id": "CVE-2018-9335",
+   "title": "Cross-Site Scripting (XSS) in PAN-OS Management Web Interface",
+   "severity": "MEDIUM",
+   "baseSeverity": "MEDIUM",
+   "baseScore": 5.4,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2018-06-29T00:00:00.000Z",
+   "updated": "2018-06-29T00:00:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 8.1",
+     "affected": "<= 8.1.1",
+     "fixed": ">= 8.1.2"
+    },
+    {
+     "product": "PAN-OS 8.0",
+     "affected": "<= 8.0.9",
+     "fixed": ">= 8.0.10"
+    },
+    {
+     "product": "PAN-OS 7.1",
+     "affected": "<= 7.1.16",
+     "fixed": ">= 7.1.17"
+    },
+    {
+     "product": "PAN-OS 6.1",
+     "affected": "<= 6.1.20",
+     "fixed": ">= 6.1.21"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 8.1.1",
+    "PAN-OS 8.1.0",
+    "PAN-OS 8.1",
+    "PAN-OS 8.0.9",
+    "PAN-OS 8.0.8",
+    "PAN-OS 8.0.7",
+    "PAN-OS 8.0.6-h3",
+    "PAN-OS 8.0.6-h2",
+    "PAN-OS 8.0.6-h1",
+    "PAN-OS 8.0.6",
+    "PAN-OS 8.0.5",
+    "PAN-OS 8.0.4",
+    "PAN-OS 8.0.3-h4",
+    "PAN-OS 8.0.3-h3",
+    "PAN-OS 8.0.3-h2",
+    "PAN-OS 8.0.3-h1",
+    "PAN-OS 8.0.3",
+    "PAN-OS 8.0.2",
+    "PAN-OS 8.0.1",
+    "PAN-OS 8.0.0",
+    "PAN-OS 8.0",
+    "PAN-OS 7.1.16",
+    "PAN-OS 7.1.15",
+    "PAN-OS 7.1.14",
+    "PAN-OS 7.1.13",
+    "PAN-OS 7.1.12",
+    "PAN-OS 7.1.11",
+    "PAN-OS 7.1.10",
+    "PAN-OS 7.1.9-h4",
+    "PAN-OS 7.1.9-h3",
+    "PAN-OS 7.1.9-h2",
+    "PAN-OS 7.1.9-h1",
+    "PAN-OS 7.1.9",
+    "PAN-OS 7.1.8",
+    "PAN-OS 7.1.7",
+    "PAN-OS 7.1.6",
+    "PAN-OS 7.1.5",
+    "PAN-OS 7.1.4-h2",
+    "PAN-OS 7.1.4-h1",
+    "PAN-OS 7.1.4",
+    "PAN-OS 7.1.3",
+    "PAN-OS 7.1.2",
+    "PAN-OS 7.1.1",
+    "PAN-OS 7.1.0",
+    "PAN-OS 7.1",
+    "PAN-OS 6.1.20",
+    "PAN-OS 6.1.19",
+    "PAN-OS 6.1.18",
+    "PAN-OS 6.1.17",
+    "PAN-OS 6.1.16",
+    "PAN-OS 6.1.15",
+    "PAN-OS 6.1.14",
+    "PAN-OS 6.1.13",
+    "PAN-OS 6.1.12",
+    "PAN-OS 6.1.11",
+    "PAN-OS 6.1.10",
+    "PAN-OS 6.1.9",
+    "PAN-OS 6.1.8",
+    "PAN-OS 6.1.7",
+    "PAN-OS 6.1.6",
+    "PAN-OS 6.1.5",
+    "PAN-OS 6.1.4",
+    "PAN-OS 6.1.3",
+    "PAN-OS 6.1.2",
+    "PAN-OS 6.1.1",
+    "PAN-OS 6.1.0",
+    "PAN-OS 6.1"
+   ],
+   "problem": "A Cross-Site Scripting (XSS) vulnerability exists in the PAN-OS session browser. (Ref. # PAN-93244; CVE-2018-9335)\nSuccessful exploitation of this issue may allow an attacker to inject arbitrary JavaScript or HTML.  An attacker would need to successfully authenticate prior to exploiting this issue.\nThis issue affects PAN-OS 6.1.20 and earlier, PAN-OS 7.1.16 and earlier, PAN-OS 8.0.9 and earlier, and PAN-OS 8.1.1 and earlier",
+   "solution": "PAN-OS 6.1.21 and later, PAN-OS 7.1.17 and later, PAN-OS 8.0.10 and later, and PAN-OS 8.1.2 and later",
+   "workaround": "This issue affects the web-based management interface of PAN-OS and is strongly mitigated by following best practices for securing the management interface of PAN-OS.  Our best practices guidelines reduce the exposure of the management interface to potential attackers.  Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at: https://www.paloaltonetworks.com/documentation/80/pan-os/pan-os/getting-started/best-practices-for-securing-administrative-access.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "CHANGED"
+     ],
+     [
+      "Confidentiality",
+      "LOW"
+     ],
+     [
+      "Integrity",
+      "LOW"
+     ],
+     [
+      "Availability",
+      "NONE"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2018-9335"
+  },
+  {
    "id": "CVE-2018-9242",
    "title": "Local Privilege Escalation in Management Web Interface",
    "severity": "MEDIUM",
@@ -72201,151 +72543,6 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2018-9242"
-  },
-  {
-   "id": "CVE-2018-9334",
-   "title": "Information Disclosure in the PAN-OS Management Web Interface",
-   "severity": "MEDIUM",
-   "baseSeverity": "MEDIUM",
-   "baseScore": 5.5,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2018-06-29T00:00:00.000Z",
-   "updated": "2018-06-29T00:00:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 8.1",
-     "affected": "",
-     "fixed": ">= 8.1.1"
-    },
-    {
-     "product": "PAN-OS 8.0",
-     "affected": "<= 8.0.8",
-     "fixed": ">= 8.0.9"
-    },
-    {
-     "product": "PAN-OS 7.1",
-     "affected": "<= 7.1.16",
-     "fixed": ">= 7.1.17"
-    },
-    {
-     "product": "PAN-OS 6.1",
-     "affected": "<= 6.1.20",
-     "fixed": ">= 6.1.21"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 8.0.8",
-    "PAN-OS 8.0.7",
-    "PAN-OS 8.0.6-h3",
-    "PAN-OS 8.0.6-h2",
-    "PAN-OS 8.0.6-h1",
-    "PAN-OS 8.0.6",
-    "PAN-OS 8.0.5",
-    "PAN-OS 8.0.4",
-    "PAN-OS 8.0.3-h4",
-    "PAN-OS 8.0.3-h3",
-    "PAN-OS 8.0.3-h2",
-    "PAN-OS 8.0.3-h1",
-    "PAN-OS 8.0.3",
-    "PAN-OS 8.0.2",
-    "PAN-OS 8.0.1",
-    "PAN-OS 8.0.0",
-    "PAN-OS 8.0",
-    "PAN-OS 7.1.16",
-    "PAN-OS 7.1.15",
-    "PAN-OS 7.1.14",
-    "PAN-OS 7.1.13",
-    "PAN-OS 7.1.12",
-    "PAN-OS 7.1.11",
-    "PAN-OS 7.1.10",
-    "PAN-OS 7.1.9-h4",
-    "PAN-OS 7.1.9-h3",
-    "PAN-OS 7.1.9-h2",
-    "PAN-OS 7.1.9-h1",
-    "PAN-OS 7.1.9",
-    "PAN-OS 7.1.8",
-    "PAN-OS 7.1.7",
-    "PAN-OS 7.1.6",
-    "PAN-OS 7.1.5",
-    "PAN-OS 7.1.4-h2",
-    "PAN-OS 7.1.4-h1",
-    "PAN-OS 7.1.4",
-    "PAN-OS 7.1.3",
-    "PAN-OS 7.1.2",
-    "PAN-OS 7.1.1",
-    "PAN-OS 7.1.0",
-    "PAN-OS 7.1",
-    "PAN-OS 6.1.20",
-    "PAN-OS 6.1.19",
-    "PAN-OS 6.1.18",
-    "PAN-OS 6.1.17",
-    "PAN-OS 6.1.16",
-    "PAN-OS 6.1.15",
-    "PAN-OS 6.1.14",
-    "PAN-OS 6.1.13",
-    "PAN-OS 6.1.12",
-    "PAN-OS 6.1.11",
-    "PAN-OS 6.1.10",
-    "PAN-OS 6.1.9",
-    "PAN-OS 6.1.8",
-    "PAN-OS 6.1.7",
-    "PAN-OS 6.1.6",
-    "PAN-OS 6.1.5",
-    "PAN-OS 6.1.4",
-    "PAN-OS 6.1.3",
-    "PAN-OS 6.1.2",
-    "PAN-OS 6.1.1",
-    "PAN-OS 6.1.0",
-    "PAN-OS 6.1"
-   ],
-   "problem": "A local privilege escalation vulnerability exists in the PAN-OS management web interface that allows the administrator to access the password hashes of local users by manipulating the HTML markup. (Ref. # PAN-91564; CVE-2018-9334)\nSuccessful exploitation of this issue requires the attacker to be authenticated.\nThis issue affects PAN-OS 6.1.20 and earlier, PAN-OS 7.1.16 and earlier, PAN-OS 8.0.8 and earlier, and PAN-OS 8.1.0",
-   "solution": "PAN-OS 6.1.21 and later, PAN-OS 7.1.17 and later, PAN-OS 8.0.9 and later, and PAN-OS 8.1.1 and later",
-   "workaround": "This issue affects the web-based management interface of PAN-OS and is strongly mitigated by following best practices for securing the management interface of PAN-OS.  Our best practices guidelines reduce the exposure of the management interface to potential attackers.  Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at: https://www.paloaltonetworks.com/documentation/80/pan-os/pan-os/getting-started/best-practices-for-securing-administrative-access.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "LOCAL"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "LOW"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "NONE"
-     ],
-     [
-      "Availability",
-      "NONE"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2018-9334"
   },
   {
    "id": "CVE-2018-9337",
@@ -72499,11 +72696,11 @@
    "url": "https://security.paloaltonetworks.com/CVE-2018-9337"
   },
   {
-   "id": "CVE-2018-9335",
-   "title": "Cross-Site Scripting (XSS) in PAN-OS Management Web Interface",
+   "id": "CVE-2018-9334",
+   "title": "Information Disclosure in the PAN-OS Management Web Interface",
    "severity": "MEDIUM",
    "baseSeverity": "MEDIUM",
-   "baseScore": 5.4,
+   "baseScore": 5.5,
    "threatSeverity": null,
    "threatScore": null,
    "products": [
@@ -72514,13 +72711,13 @@
    "branches": [
     {
      "product": "PAN-OS 8.1",
-     "affected": "<= 8.1.1",
-     "fixed": ">= 8.1.2"
+     "affected": "",
+     "fixed": ">= 8.1.1"
     },
     {
      "product": "PAN-OS 8.0",
-     "affected": "<= 8.0.9",
-     "fixed": ">= 8.0.10"
+     "affected": "<= 8.0.8",
+     "fixed": ">= 8.0.9"
     },
     {
      "product": "PAN-OS 7.1",
@@ -72534,10 +72731,6 @@
     }
    ],
    "affectedList": [
-    "PAN-OS 8.1.1",
-    "PAN-OS 8.1.0",
-    "PAN-OS 8.1",
-    "PAN-OS 8.0.9",
     "PAN-OS 8.0.8",
     "PAN-OS 8.0.7",
     "PAN-OS 8.0.6-h3",
@@ -72602,8 +72795,8 @@
     "PAN-OS 6.1.0",
     "PAN-OS 6.1"
    ],
-   "problem": "A Cross-Site Scripting (XSS) vulnerability exists in the PAN-OS session browser. (Ref. # PAN-93244; CVE-2018-9335)\nSuccessful exploitation of this issue may allow an attacker to inject arbitrary JavaScript or HTML.  An attacker would need to successfully authenticate prior to exploiting this issue.\nThis issue affects PAN-OS 6.1.20 and earlier, PAN-OS 7.1.16 and earlier, PAN-OS 8.0.9 and earlier, and PAN-OS 8.1.1 and earlier",
-   "solution": "PAN-OS 6.1.21 and later, PAN-OS 7.1.17 and later, PAN-OS 8.0.10 and later, and PAN-OS 8.1.2 and later",
+   "problem": "A local privilege escalation vulnerability exists in the PAN-OS management web interface that allows the administrator to access the password hashes of local users by manipulating the HTML markup. (Ref. # PAN-91564; CVE-2018-9334)\nSuccessful exploitation of this issue requires the attacker to be authenticated.\nThis issue affects PAN-OS 6.1.20 and earlier, PAN-OS 7.1.16 and earlier, PAN-OS 8.0.8 and earlier, and PAN-OS 8.1.0",
+   "solution": "PAN-OS 6.1.21 and later, PAN-OS 7.1.17 and later, PAN-OS 8.0.9 and later, and PAN-OS 8.1.1 and later",
    "workaround": "This issue affects the web-based management interface of PAN-OS and is strongly mitigated by following best practices for securing the management interface of PAN-OS.  Our best practices guidelines reduce the exposure of the management interface to potential attackers.  Please review the Best Practices for Securing Administrative Access in the PAN-OS technical documentation, available at: https://www.paloaltonetworks.com/documentation/80/pan-os/pan-os/getting-started/best-practices-for-securing-administrative-access.",
    "configuration": "",
    "cvss": {
@@ -72611,7 +72804,7 @@
     "metrics": [
      [
       "Attack Vector",
-      "NETWORK"
+      "LOCAL"
      ],
      [
       "Attack Complexity",
@@ -72623,29 +72816,29 @@
      ],
      [
       "User Interaction",
-      "REQUIRED"
+      "NONE"
      ],
      [
       "Scope",
-      "CHANGED"
+      "UNCHANGED"
      ],
      [
       "Confidentiality",
-      "LOW"
+      "HIGH"
      ],
      [
       "Integrity",
-      "LOW"
+      "NONE"
      ],
      [
       "Availability",
       "NONE"
      ]
     ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
     "scenario": ""
    },
-   "url": "https://security.paloaltonetworks.com/CVE-2018-9335"
+   "url": "https://security.paloaltonetworks.com/CVE-2018-9334"
   },
   {
    "id": "CVE-2018-7636",
@@ -80432,86 +80625,6 @@
    "url": "https://security.paloaltonetworks.com/CVE-2013-5663"
   },
   {
-   "id": "CVE-2012-6603",
-   "title": "Credential Bypass Vulnerability",
-   "severity": "CRITICAL",
-   "baseSeverity": "CRITICAL",
-   "baseScore": 9.8,
-   "threatSeverity": null,
-   "threatScore": null,
-   "products": [
-    "PAN-OS"
-   ],
-   "published": "2012-04-27T23:30:00.000Z",
-   "updated": "2012-04-27T23:30:00.000Z",
-   "branches": [
-    {
-     "product": "PAN-OS 4.1",
-     "affected": "<= 4.1.3",
-     "fixed": ">= 4.1.4"
-    },
-    {
-     "product": "PAN-OS 4.0",
-     "affected": "<= 4.0.9",
-     "fixed": ">= 4.0.10"
-    },
-    {
-     "product": "PAN-OS 3.1",
-     "affected": "<= 3.1.11",
-     "fixed": ">= 3.1.12"
-    }
-   ],
-   "affectedList": [
-    "PAN-OS 4.1",
-    "PAN-OS 4.0",
-    "PAN-OS 3.1"
-   ],
-   "problem": "A vulnerability exists whereby an unauthenticated user can get administrator access to the device via the web management UI without supplying credentials.  (Ref #37034)\nThis vulnerability can result in total compromise of the device.\nThis issue affects PAN-OS 4.1.3 and earlier; PAN-OS 4.0.9 and earlier; PAN-OS 3.1.11 and earlier.",
-   "solution": "PAN-OS 4.1.4 and later; PAN-OS 4.0.10 and later; PAN-OS 3.1.12 and later.",
-   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
-   "configuration": "",
-   "cvss": {
-    "version": "3.1",
-    "metrics": [
-     [
-      "Attack Vector",
-      "NETWORK"
-     ],
-     [
-      "Attack Complexity",
-      "LOW"
-     ],
-     [
-      "Privileges Required",
-      "NONE"
-     ],
-     [
-      "User Interaction",
-      "NONE"
-     ],
-     [
-      "Scope",
-      "UNCHANGED"
-     ],
-     [
-      "Confidentiality",
-      "HIGH"
-     ],
-     [
-      "Integrity",
-      "HIGH"
-     ],
-     [
-      "Availability",
-      "HIGH"
-     ]
-    ],
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "scenario": ""
-   },
-   "url": "https://security.paloaltonetworks.com/CVE-2012-6603"
-  },
-  {
    "id": "CVE-2012-6593",
    "title": "Command Injection Vulnerability",
    "severity": "CRITICAL",
@@ -80658,6 +80771,80 @@
     "scenario": ""
    },
    "url": "https://security.paloaltonetworks.com/CVE-2012-6592"
+  },
+  {
+   "id": "CVE-2012-6591",
+   "title": "Command Injection Vulnerability",
+   "severity": "HIGH",
+   "baseSeverity": "HIGH",
+   "baseScore": 8.0,
+   "threatSeverity": null,
+   "threatScore": null,
+   "products": [
+    "PAN-OS"
+   ],
+   "published": "2012-04-27T23:30:00.000Z",
+   "updated": "2012-04-27T23:30:00.000Z",
+   "branches": [
+    {
+     "product": "PAN-OS 4.0",
+     "affected": "<= 4.0.4",
+     "fixed": ">= 4.0.5"
+    },
+    {
+     "product": "PAN-OS 3.1",
+     "affected": "<= 3.1.9",
+     "fixed": ">= 3.1.10"
+    }
+   ],
+   "affectedList": [
+    "PAN-OS 4.0",
+    "PAN-OS 3.1"
+   ],
+   "problem": "A vulnerability exists whereby an authenticated user can inject arbitrary shell commands using the device management command line interface.  (Ref #31116)\nThis vulnerability can result in arbitrary command execution, and can result in total compromise of the device.  The attacker must still be an authenticated administrator of the device.\nThis issue affects PAN-OS 4.0.4 and earlier; PAN-OS 3.1.9 and earlier.",
+   "solution": "PAN-OS 4.0.5 and later; PAN-OS 3.1.10 and later.",
+   "workaround": "This issue affects the management interface of the device.  Security appliance management best practices dictate that the management interface be isolated and strictly limited only to security administration personnel.",
+   "configuration": "",
+   "cvss": {
+    "version": "3.1",
+    "metrics": [
+     [
+      "Attack Vector",
+      "NETWORK"
+     ],
+     [
+      "Attack Complexity",
+      "LOW"
+     ],
+     [
+      "Privileges Required",
+      "LOW"
+     ],
+     [
+      "User Interaction",
+      "REQUIRED"
+     ],
+     [
+      "Scope",
+      "UNCHANGED"
+     ],
+     [
+      "Confidentiality",
+      "HIGH"
+     ],
+     [
+      "Integrity",
+      "HIGH"
+     ],
+     [
+      "Availability",
+      "HIGH"
+     ]
+    ],
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+    "scenario": ""
+   },
+   "url": "https://security.paloaltonetworks.com/CVE-2012-6591"
   },
   {
    "id": "CVE-2012-6591",
@@ -81726,5 +81913,5 @@
    "url": "https://security.paloaltonetworks.com/CVE-2012-6602"
   }
  ],
- "generatedAt": "2026-12-22T19:37:01Z"
+ "generatedAt": "2026-12-22T23:57:31Z"
 }
