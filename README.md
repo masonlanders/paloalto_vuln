@@ -2,6 +2,8 @@
 
 **<https://paloalto.masonlanders.com>**
 
+Built by [Mason Landers](https://masonlanders.com), network security engineer.
+
 A free tool that checks Palo Alto Networks firewalls and Panorama against every published PAN-OS security advisory. Enter a device model, PAN-OS version and Apps & Threats version. It shows which advisories apply, what to upgrade to and what to do if you can't upgrade yet.
 
 Not affiliated with Palo Alto Networks. Always confirm a result against the linked advisory before acting on it.
